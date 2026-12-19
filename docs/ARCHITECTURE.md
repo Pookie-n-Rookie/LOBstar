@@ -1,8 +1,9 @@
 # LOBSTAR Architecture: System Overview
 
-Status: concepts 01 (order book) and 02 (replay and latency) are implemented; the lock-free
-queue in 02 and concepts 03 and 04 are still planned. Each concept's own document says
-exactly what is built. Diagrams are Mermaid and render on GitHub and in VS Code.
+Status: concepts 01 (order book), 02 (replay and latency) and 03 (signal research) are
+implemented. The lock-free queue in 02, concept 04 (market making) and concept 05 (local
+demo and visualizer) are planned. Each concept's own document says exactly what is built.
+Diagrams are Mermaid and render on GitHub and in VS Code.
 
 Each concept has its own detailed architecture next to its code:
 
@@ -11,8 +12,9 @@ Each concept has its own detailed architecture next to its code:
 | `concepts/00-toolchain` | [build and flags smoke test](../concepts/00-toolchain/ARCHITECTURE.md) |
 | `concepts/01-order-book` | [order book, pool, matching, reference book](../concepts/01-order-book/ARCHITECTURE.md) |
 | `concepts/02-replay-latency` | [event files, replay, timing, histograms, level-2 adapter; queue still planned](../concepts/02-replay-latency/ARCHITECTURE.md) |
-| `concepts/03-signal-research` | [signal research pipeline (Python)](../concepts/03-signal-research/ARCHITECTURE.md) |
+| `concepts/03-signal-research` | [signal research on real data (Python), checked against the C++ features](../concepts/03-signal-research/ARCHITECTURE.md) |
 | `concepts/04-market-making` | [strategy, risk, exchange simulator, PnL](../concepts/04-market-making/ARCHITECTURE.md) |
+| `concepts/05-showcase` | [local demo: live engine view and results dashboard](../concepts/05-showcase/ARCHITECTURE.md) |
 
 ## 1. Hot path: from market data to orders
 
@@ -68,7 +70,31 @@ flowchart TB
     NOTE --> REPORT
 ```
 
-## 3. Which concept owns which part
+## 3. Data sources
+
+Everything is free and needs no account. Raw data stays out of the repository (`data/` is
+ignored); only code and aggregate results are published, with the source credited.
+
+```mermaid
+flowchart LR
+    BV[Binance public data files<br/>bookTicker + aggTrades, USD-M BTCUSDT<br/>days of history] --> F[fetch_binance.py<br/>checksum verified]
+    LV[Binance.US live public stream<br/>depth + trades] --> R[record_feed.py]
+    F --> CB[convert_bookticker.py]
+    R --> CF[convert_feed.py]
+    CB --> EV[(Event files .lobev)]
+    CF --> EV
+    EV --> ENG[C++ replay engine]
+    F --> RES[Python research<br/>concept 03]
+    ENG -. same features, compared row by row .- RES
+```
+
+| Source | Detail | Used for |
+|---|---|---|
+| Binance public data: `bookTicker`, `aggTrades` | Best bid and ask changes and trades, many days, non-commercial licence | Signal research and the market-making study |
+| Binance.US live stream | Deeper book, recorded by us | Demo with real depth, level-2 replay |
+| Synthetic generators | Deterministic, any size | Tests and latency benchmarks |
+
+## 4. Which concept owns which part
 
 ```mermaid
 flowchart LR
@@ -77,10 +103,38 @@ flowchart LR
     C01 --> C04[04 market making]
     C03 --> C04
     C02 --> C04
+    C04 --> C05[05 showcase]
+    C03 --> C05
+    C02 --> C05
     C00[00 toolchain] -.shared build flags.-> C01
     C00 -.-> C02
     C00 -.-> C04
 ```
+
+## 5. Showcase layer (planned)
+
+The demo must not disturb the thing it shows. The engine never waits for the screen:
+a separate thread samples state at a fixed rate and hands it over through a lock-free
+single-producer queue; if the display is slow, frames are dropped, never the engine.
+
+```mermaid
+flowchart LR
+    subgraph ENGP[Engine process, pinned core]
+        E[Replay + book + strategy] -->|state every 33 ms| Q{{SPSC queue}}
+    end
+    subgraph SIDE[Side thread]
+        Q --> S[Frame encoder]
+    end
+    S -->|local WebSocket| UI[Browser<br/>Canvas, no build step]
+    RESJ[(results JSON<br/>from concepts 03 and 04)] --> UI
+```
+
+Two modes: a **live view** of a scaled replay (order book ladder, mid and microprice,
+signal, quotes, fills, inventory, PnL, live per-stage latency histogram) and a **results
+dashboard** (signal decay, latency sweep, PnL split, markout). Details in
+[concept 05](../concepts/05-showcase/ARCHITECTURE.md).
+
+## 6. Rules shared by every concept
 
 ## 4. Rules shared by every concept
 

@@ -123,6 +123,8 @@ include/lobstar/event_gen.hpp     synthetic order-level and level-2 streams
 src/event_file.cpp, src/timing.cpp, src/event_gen.cpp
 tools/gen_events.cpp              write a synthetic event file
 tools/replay_tool.cpp             replay a file and report latency per stage
+tools/feature_dump.cpp            replay and write the engine's features at marked update
+                                  boundaries (used to check the Python research code, concept 03)
 tests/test_events.cpp             layout, round trip, damaged files, generator determinism
 tests/test_histogram.cpp          exactness, error bound, percentiles vs sorted data, merge
 tests/test_replay.cpp             hand-checked stream, adapter, replay vs reference book,
@@ -130,6 +132,7 @@ tests/test_replay.cpp             hand-checked stream, adapter, replay vs refere
 tests/test_convert_feed.py        converter against a hand-written recording
 scripts/record_feed.py            record the public feed (websockets)
 scripts/convert_feed.py           recording to event file (standard library only)
+scripts/convert_bookticker.py     Binance bookTicker files to event file (numpy; used by concept 03)
 ```
 
 ## 8. Verification done
@@ -148,6 +151,11 @@ scripts/convert_feed.py           recording to event file (standard library only
   were real gaps in the tests and one was a weak mutant. After fixing, all 10 are caught.
 - Bugs found by writing the converter tests: ordering the merged timeline by receive timestamp
   instead of file position, and dropping trades that arrived after the last depth update.
+- **Second real-data check (best bid/ask files):** 300,000 updates from a day of Binance futures
+  `bookTicker` data became 608,292 level events. The engine's best prices and sizes match the
+  values computed straight from the CSV on every update, with zero rejected events and zero
+  fills (so the event ordering never crossed the book). The sanitized build gives byte-identical
+  output.
 - **Independent real-data check:** 45 seconds of live Binance.US BTCUSDT depth and trades were
   recorded, converted at the native 0.01 tick, and replayed. The final best bid and best ask
   (price and size) equal those from a separate minimal Python reconstruction.

@@ -11,6 +11,9 @@ target_link_libraries(gen_events PRIVATE lobstar_replay)
 add_executable(replay_tool tools/replay_tool.cpp)
 target_link_libraries(replay_tool PRIVATE lobstar_replay)
 
+add_executable(feature_dump tools/feature_dump.cpp)
+target_link_libraries(feature_dump PRIVATE lobstar_replay)
+
 add_executable(test_events tests/test_events.cpp)
 target_link_libraries(test_events PRIVATE lobstar_replay)
 add_test(NAME test_events COMMAND test_events)

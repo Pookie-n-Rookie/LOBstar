@@ -1,0 +1,44 @@
+{
+  "description": "Predicted mid-price change in ticks over horizon_s seconds: intercept + sum(coef * feature)",
+  "horizon_s": 1.0,
+  "grid_ms": 100,
+  "intercept": 0.007077969186159913,
+  "coefficients": {
+    "ofi": 0.0001282823627825267,
+    "imbalance": 3.596897927633271,
+    "trade_flow": 0.0003390377096207265,
+    "past_ret": -0.3211417679204601,
+    "ofi_w": 1.876916136244469e-05,
+    "trade_flow_w": -2.2325028471737704e-05,
+    "past_ret_w": -0.002339417825142968
+  },
+  "long_window_s": 1.0,
+  "feature_definitions": {
+    "ofi": "sum of order flow imbalance of quote updates over the last grid step, in lots",
+    "imbalance": "(bid_qty - ask_qty) / (bid_qty + ask_qty) at the grid time",
+    "trade_flow": "signed aggressor volume over the last grid step, in lots (+ buy)",
+    "past_ret": "mid change over the last grid step, in ticks",
+    "ofi_w": "like ofi, summed over the last long_window_s seconds",
+    "trade_flow_w": "like trade_flow, over the last long_window_s seconds",
+    "past_ret_w": "like past_ret, over the last long_window_s seconds"
+  },
+  "fitted_on_days": [
+    "2023-06-01",
+    "2023-06-02",
+    "2023-06-03",
+    "2023-06-04",
+    "2023-06-05",
+    "2023-06-06"
+  ],
+  "out_of_sample": {
+    "days": [
+      "2023-06-08",
+      "2023-06-09",
+      "2023-06-10"
+    ],
+    "ic": 0.3794472078107617,
+    "r2": 0.04996345275267955,
+    "mean_abs_pred_ticks": 2.534516694600911
+  },
+  "caveat": "Research estimate on a few days of one instrument. Not a promise of future behaviour."
+}

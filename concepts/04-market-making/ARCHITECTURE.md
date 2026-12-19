@@ -38,6 +38,19 @@ ask         = reservation + half_spread
   widened.
 - Quotes snap to the tick grid and are skipped if they would cross the book.
 
+## 2b. Inputs from earlier concepts
+
+- **Signal:** `concepts/03-signal-research/findings/signal.json`: a linear formula giving the
+  expected mid-price change in ticks over the next second, from book imbalance and flow
+  features. Out-of-sample IC about 0.38, typical size 2.5 ticks. Too small to cross a spread for,
+  so it is used to lean and pull quotes, not to trade on its own.
+- **Market data:** Binance futures `bookTicker` (best bid and ask changes) and `aggTrades`,
+  converted to event files. These have only the best level, so queue position is modelled at the
+  top of the book (volume ahead when we join, reduced by trades at that price) and is an
+  approximation; the simulator says so in its output.
+- **Fees** are parameters, swept over a range that includes zero and a rebate, because the
+  edge per fill is a few ticks.
+
 ## 3. Exchange simulator
 
 ```mermaid

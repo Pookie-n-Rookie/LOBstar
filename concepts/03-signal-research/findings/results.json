@@ -1,0 +1,3772 @@
+{
+  "horizons": {
+    "0.1": {
+      "train_rows": 518394,
+      "train_mean_move_ticks": -0.020129476807216135,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 6.265341658591003e-05
+          },
+          "intercept": -0.023446749290697785,
+          "train_ic": 0.17661914534052536,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.20210999240208843,
+            "r2": 0.026288694291804138,
+            "hit_rate": 0.7595716843409999,
+            "mean_abs_pred_ticks": 0.19167135713442884,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.06550080865195866
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.17825748452826284,
+              "r2": 0.02654354653748192,
+              "hit_rate": 0.7569420546893613,
+              "mean_abs_pred_ticks": 0.1712920871944326,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.05427615397881223
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.1584571648405998,
+              "r2": 0.021280865528802373,
+              "hit_rate": 0.7456199787048688,
+              "mean_abs_pred_ticks": 0.15273989069991392,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.046407944536395095
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.251698100247434,
+              "r2": 0.027651095325735398,
+              "hit_rate": 0.7665271419228253,
+              "mean_abs_pred_ticks": 0.25098213856908136,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.09581834953917237
+            }
+          ],
+          "test_ic_min": 0.1584571648405998,
+          "test_ic_max": 0.251698100247434,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 0.9514826655066263
+          },
+          "intercept": -0.016312848923460212,
+          "train_ic": 0.2368576204640775,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.2701205969487205,
+            "r2": 0.020039001433968306,
+            "hit_rate": 0.8961713262636001,
+            "mean_abs_pred_ticks": 0.5275640327096826,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.5381937585649206
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.2550831621350266,
+              "r2": 0.017804817688437335,
+              "hit_rate": 0.9214336765756942,
+              "mean_abs_pred_ticks": 0.5271810403047195,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.5396121941367309
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.23252165430968094,
+              "r2": 0.013141143645225672,
+              "hit_rate": 0.9181428064401639,
+              "mean_abs_pred_ticks": 0.5121973783421416,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.5199296288151484
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.31409786655664496,
+              "r2": 0.022825975193649484,
+              "hit_rate": 0.8747809025506867,
+              "mean_abs_pred_ticks": 0.5433136972678924,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.5550394738821907
+            }
+          ],
+          "test_ic_min": 0.23252165430968094,
+          "test_ic_max": 0.31409786655664496,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 0.38311173819211186
+          },
+          "intercept": -0.020159031849966657,
+          "train_ic": 0.23700438037044488,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.2700965525704813,
+            "r2": 0.008064014174838041,
+            "hit_rate": 0.8948423082220079,
+            "mean_abs_pred_ticks": 0.11039035658925349,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.0
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.25499904690999414,
+              "r2": 0.007324030999884101,
+              "hit_rate": 0.9203483601132965,
+              "mean_abs_pred_ticks": 0.10788464207987501,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.2325413616947403,
+              "r2": 0.008184421889109839,
+              "hit_rate": 0.9162714161262221,
+              "mean_abs_pred_ticks": 0.1052133014670687,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.31379429650542545,
+              "r2": 0.008289683046786012,
+              "hit_rate": 0.8735513407455854,
+              "mean_abs_pred_ticks": 0.11807313221285494,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.0
+            }
+          ],
+          "test_ic_min": 0.2325413616947403,
+          "test_ic_max": 0.31379429650542545,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.00023087767595960737
+          },
+          "intercept": -0.018639093387403157,
+          "train_ic": 0.1479931065856851,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.16327767192857276,
+            "r2": 0.014849475433376558,
+            "hit_rate": 0.6889753477482441,
+            "mean_abs_pred_ticks": 0.11122720544717624,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.03416708848257386
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.15525548127131789,
+              "r2": 0.014096873128084497,
+              "hit_rate": 0.7038674325647881,
+              "mean_abs_pred_ticks": 0.09543875529615753,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.02869480977188367
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.13488614659180775,
+              "r2": 0.020847844936137783,
+              "hit_rate": 0.690155841641661,
+              "mean_abs_pred_ticks": 0.08464991504814204,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.02395050868644313
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.19016991050692006,
+              "r2": 0.013375124051055676,
+              "hit_rate": 0.6811379986919556,
+              "mean_abs_pred_ticks": 0.15359297675837358,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.04985595881429046
+            }
+          ],
+          "test_ic_min": 0.13488614659180775,
+          "test_ic_max": 0.19016991050692006,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": -0.06909346670769564
+          },
+          "intercept": -0.01995547494615731,
+          "train_ic": -0.2823235769129994,
+          "test": {
+            "rows": 2591968,
+            "ic": -0.33077060602004354,
+            "r2": -0.017350448771158877,
+            "hit_rate": 0.3359730064729376,
+            "mean_abs_pred_ticks": 0.06956376233968774,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.031020058889615922
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": -0.32702725294353713,
+              "r2": -0.01877425219656481,
+              "hit_rate": 0.3453424041083199,
+              "mean_abs_pred_ticks": 0.05514211961576841,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.023500299193623994
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": -0.312523600583867,
+              "r2": -0.020715813181094944,
+              "hit_rate": 0.34682024973381087,
+              "mean_abs_pred_ticks": 0.048539236925026576,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.01908934131182074
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": -0.3391386355692805,
+              "r2": -0.015873185446034777,
+              "hit_rate": 0.32694571615434925,
+              "mean_abs_pred_ticks": 0.10500995481251951,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.05047054997227974
+            }
+          ],
+          "test_ic_min": -0.3391386355692805,
+          "test_ic_max": -0.312523600583867,
+          "test_ic_days_positive": 0
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 1.0413610423288417e-05
+          },
+          "intercept": -0.02166183658584957,
+          "train_ic": 0.181539592219317,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.20647598470346967,
+            "r2": 0.01152137630056993,
+            "hit_rate": 0.7957857044484231,
+            "mean_abs_pred_ticks": 0.23734619471988314,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.14138176088593687
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.20406965194770885,
+              "r2": 0.011876403337691244,
+              "hit_rate": 0.824469915557085,
+              "mean_abs_pred_ticks": 0.2159861102716323,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.12442288038389378
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.18249031700601542,
+              "r2": 0.00939163514545649,
+              "hit_rate": 0.8167650759848998,
+              "mean_abs_pred_ticks": 0.18952861459267184,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.10667253093207098
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.2268211665539144,
+              "r2": 0.012013926427899113,
+              "hit_rate": 0.7731066056245912,
+              "mean_abs_pred_ticks": 0.30652391464047124,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.19304991151507717
+            }
+          ],
+          "test_ic_min": 0.18249031700601542,
+          "test_ic_max": 0.2268211665539144,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 4.619481133238249e-05
+          },
+          "intercept": -0.017730798080395082,
+          "train_ic": 0.14772930665117334,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.15445906724838077,
+            "r2": 0.001168881768749075,
+            "hit_rate": 0.7209819584079328,
+            "mean_abs_pred_ticks": 0.15619380921161524,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.06261149829010235
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.16010402426896697,
+              "r2": 8.78145867588831e-05,
+              "hit_rate": 0.7557773248272759,
+              "mean_abs_pred_ticks": 0.13598612563655202,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.05304581424069056
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.14047672814259027,
+              "r2": -0.0033162469096452707,
+              "hit_rate": 0.74571677475559,
+              "mean_abs_pred_ticks": 0.12131948158485627,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.04557691639949536
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.16294135880501612,
+              "r2": 0.0028501550009421006,
+              "hit_rate": 0.6937606278613473,
+              "mean_abs_pred_ticks": 0.21127586077775648,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.0892117839463234
+            }
+          ],
+          "test_ic_min": 0.14047672814259027,
+          "test_ic_max": 0.16294135880501612,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.011682172455839546
+          },
+          "intercept": -0.02013337541684622,
+          "train_ic": 0.1830384526543211,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.19978205259263263,
+            "r2": 0.004639681089717018,
+            "hit_rate": 0.7063903043657899,
+            "mean_abs_pred_ticks": 0.0846327718761337,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.03269832034963394
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.2113057950999474,
+              "r2": 0.004978666918754482,
+              "hit_rate": 0.7322709585197342,
+              "mean_abs_pred_ticks": 0.07006670245209345,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.023335945249302943
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.19504594249152077,
+              "r2": 0.003819707205997447,
+              "hit_rate": 0.717549123995741,
+              "mean_abs_pred_ticks": 0.06108135955025834,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.017114781421081263
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.19610655658885331,
+              "r2": 0.004758079876789889,
+              "hit_rate": 0.689077828646174,
+              "mean_abs_pred_ticks": 0.12275028088497543,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.05764425241525066
+            }
+          ],
+          "test_ic_min": 0.19504594249152077,
+          "test_ic_max": 0.2113057950999474,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 6.480998124730641e-05,
+            "imbalance": 0.6658920820653847,
+            "trade_flow": 0.00030933731254097067,
+            "past_ret": -0.2524145803871147,
+            "ofi_w": 3.6004767583798505e-06,
+            "trade_flow_w": 2.287513926285493e-05,
+            "past_ret_w": -0.00862886953583063
+          },
+          "intercept": -0.017596475267542256,
+          "train_ic": 0.22220118578100892,
+          "test": {
+            "rows": 2591968,
+            "ic": 0.2329159156682181,
+            "r2": 0.026154945126778628,
+            "hit_rate": 0.8401873020245145,
+            "mean_abs_pred_ticks": 0.6186123886653999,
+            "mean_half_spread_ticks": 0.5106698848133927,
+            "share_pred_beats_half_spread": 0.40979672588550475
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863989,
+              "ic": 0.23833481394946407,
+              "r2": 0.03200389111900803,
+              "hit_rate": 0.8881329909733435,
+              "mean_abs_pred_ticks": 0.5790261123618671,
+              "mean_half_spread_ticks": 0.5019629879547077,
+              "share_pred_beats_half_spread": 0.4005340345768291
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863990,
+              "ic": 0.2185712401772,
+              "r2": 0.025929640757159533,
+              "hit_rate": 0.8906849933856033,
+              "mean_abs_pred_ticks": 0.5387715155968393,
+              "mean_half_spread_ticks": 0.5026846375536754,
+              "share_pred_beats_half_spread": 0.36988622553501777
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863989,
+              "ic": 0.24504364411612156,
+              "r2": 0.02416057888700407,
+              "hit_rate": 0.7960235448005232,
+              "mean_abs_pred_ticks": 0.7380396304470878,
+              "mean_half_spread_ticks": 0.5273620381740971,
+              "share_pred_beats_half_spread": 0.4589699637379643
+            }
+          ],
+          "test_ic_min": 0.2185712401772,
+          "test_ic_max": 0.24504364411612156,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.20210999240208843,
+        "imbalance": 0.2701205969487205,
+        "micro_offset": 0.2700965525704813,
+        "trade_flow": 0.16327767192857276,
+        "past_ret": 0.33077060602004354,
+        "ofi_w": 0.20647598470346967,
+        "trade_flow_w": 0.15445906724838077,
+        "past_ret_w": 0.19978205259263263
+      }
+    },
+    "0.5": {
+      "train_rows": 518394,
+      "train_mean_move_ticks": -0.015301103022025718,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.00013424300057478974
+          },
+          "intercept": -0.022408785829650453,
+          "train_ic": 0.1848229025947079,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.1995096532899433,
+            "r2": 0.02248451023672171,
+            "hit_rate": 0.6605149841548759,
+            "mean_abs_pred_ticks": 0.39518542252758404,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.11267706704897769
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.18487659397381376,
+              "r2": 0.024396158078879737,
+              "hit_rate": 0.6619893695259744,
+              "mean_abs_pred_ticks": 0.35071741359304515,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.09498313049416367
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.164207476293429,
+              "r2": 0.01904726623762376,
+              "hit_rate": 0.6520080242300279,
+              "mean_abs_pred_ticks": 0.31036598225095424,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.08419465130222017
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.23636039873610915,
+              "r2": 0.022802641898046483,
+              "hit_rate": 0.6638852864169134,
+              "mean_abs_pred_ticks": 0.5244729699111056,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.1588534523168805
+            }
+          ],
+          "test_ic_min": 0.164207476293429,
+          "test_ic_max": 0.23636039873610915,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 2.950635747688751
+          },
+          "intercept": -0.003465386957309479,
+          "train_ic": 0.3243706029482761,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.3599208421774191,
+            "r2": 0.03808457152006017,
+            "hit_rate": 0.8311818888703566,
+            "mean_abs_pred_ticks": 1.6342315340985036,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.8658349138642786
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.3630517862906521,
+              "r2": 0.041820807981099994,
+              "hit_rate": 0.8614862606137594,
+              "mean_abs_pred_ticks": 1.633308494348397,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.8658286891554831
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.3419140943019967,
+              "r2": 0.037639840123325774,
+              "hit_rate": 0.8637650945993786,
+              "mean_abs_pred_ticks": 1.586670869237181,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.8603600058334279
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.37712022368018866,
+              "r2": 0.03685204205611914,
+              "hit_rate": 0.7972202510583111,
+              "mean_abs_pred_ticks": 1.6827152937579541,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.8713160529407339
+            }
+          ],
+          "test_ic_min": 0.3419140943019967,
+          "test_ic_max": 0.37712022368018866,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 0.6505329975439823
+          },
+          "intercept": -0.015351288199446044,
+          "train_ic": 0.3239160614428285,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.3595897492257493,
+            "r2": 0.006601036722646114,
+            "hit_rate": 0.8306274857111983,
+            "mean_abs_pred_ticks": 0.18574764042163314,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.0
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.3629142288512537,
+              "r2": 0.008266145090595756,
+              "hit_rate": 0.8604081700875844,
+              "mean_abs_pred_ticks": 0.18160265226772232,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.34186185081136994,
+              "r2": 0.010055688680931985,
+              "hit_rate": 0.8636765920623057,
+              "mean_abs_pred_ticks": 0.17692873197346845,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.37618370027102227,
+              "r2": 0.004971993012611531,
+              "hit_rate": 0.796740646487386,
+              "mean_abs_pred_ticks": 0.1987115472309558,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.0
+            }
+          ],
+          "test_ic_min": 0.34186185081136994,
+          "test_ic_max": 0.37618370027102227,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.00024197120911457646
+          },
+          "intercept": -0.013739107577297412,
+          "train_ic": 0.11924953961903585,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.12672106724419435,
+            "r2": 0.006580164951330181,
+            "hit_rate": 0.5886680933934406,
+            "mean_abs_pred_ticks": 0.11207167367602391,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.035502531678778496
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.127314688088292,
+              "r2": 0.007955630147992276,
+              "hit_rate": 0.598549174299659,
+              "mean_abs_pred_ticks": 0.09541188969622948,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.02979218389208146
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.10798499963512072,
+              "r2": 0.005964236505974108,
+              "hit_rate": 0.5857687920387051,
+              "mean_abs_pred_ticks": 0.08399052462533523,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.024927487250950824
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.14023560674184998,
+              "r2": 0.006260086508162677,
+              "hit_rate": 0.5843247608094551,
+              "mean_abs_pred_ticks": 0.15681263920840122,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.05178793613315046
+            }
+          ],
+          "test_ic_min": 0.10798499963512072,
+          "test_ic_max": 0.14023560674184998,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": -0.055044840376279776
+          },
+          "intercept": -0.015162480586016299,
+          "train_ic": -0.2186668563924556,
+          "test": {
+            "rows": 2591956,
+            "ic": -0.24199198131630537,
+            "r2": -0.004116271322111231,
+            "hit_rate": 0.43423627441077045,
+            "mean_abs_pred_ticks": 0.05472543788805935,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.02611386921691572
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": -0.2483689497131233,
+              "r2": -0.004452224911807967,
+              "hit_rate": 0.443203851039647,
+              "mean_abs_pred_ticks": 0.04322744249358976,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.019542005937603083
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": -0.23051546242305154,
+              "r2": -0.0038903297302179674,
+              "hit_rate": 0.4411556464618652,
+              "mean_abs_pred_ticks": 0.037960928953534936,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.01580349681592063
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": -0.24298165166326074,
+              "r2": -0.004060410948992121,
+              "hit_rate": 0.42554139036386324,
+              "mean_abs_pred_ticks": 0.08298796162075707,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.04299611683073201
+            }
+          ],
+          "test_ic_min": -0.2483689497131233,
+          "test_ic_max": -0.23051546242305154,
+          "test_ic_days_positive": 0
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 2.7583962588312752e-05
+          },
+          "intercept": -0.019360075183221883,
+          "train_ic": 0.23246967387501324,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.26027557342290314,
+            "r2": 0.019861726600988394,
+            "hit_rate": 0.735183223196604,
+            "mean_abs_pred_ticks": 0.6164791546309324,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.2323295611499578
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.26664166976653453,
+              "r2": 0.02220983626794859,
+              "hit_rate": 0.7576385638831317,
+              "mean_abs_pred_ticks": 0.5584701606792211,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.20362969264512695
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.24417391132449942,
+              "r2": 0.019910702936661973,
+              "hit_rate": 0.7533434291783031,
+              "mean_abs_pred_ticks": 0.4878277863864406,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.17941610164979524
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.267431731716664,
+              "r2": 0.01899002524140303,
+              "hit_rate": 0.7129958156948148,
+              "mean_abs_pred_ticks": 0.8031396657317671,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.31394295039844444
+            }
+          ],
+          "test_ic_min": 0.24417391132449942,
+          "test_ic_max": 0.267431731716664,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 3.995615423373311e-05
+          },
+          "intercept": -0.013226368340755421,
+          "train_ic": 0.1621625172642978,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.16788627604387676,
+            "r2": 0.004117898062653835,
+            "hit_rate": 0.6472539424877197,
+            "mean_abs_pred_ticks": 0.13414015312323524,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.052742793473346
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.18254010960700043,
+              "r2": 0.00410716101173747,
+              "hit_rate": 0.6715835394798422,
+              "mean_abs_pred_ticks": 0.11661183220619381,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.04455285682043091
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.1601094059196439,
+              "r2": 0.0015739768894272865,
+              "hit_rate": 0.6623234866066161,
+              "mean_abs_pred_ticks": 0.10388977089827496,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.038205480181391825
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.1640549040766823,
+              "r2": 0.00487377697888014,
+              "hit_rate": 0.6255071328945114,
+              "mean_abs_pred_ticks": 0.18191889127786132,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.07547006024410147
+            }
+          ],
+          "test_ic_min": 0.1601094059196439,
+          "test_ic_max": 0.18254010960700043,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.021197943410448207
+          },
+          "intercept": -0.015308177263268028,
+          "train_ic": 0.21095870656083346,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.22522988820903428,
+            "r2": 0.005284731214954541,
+            "hit_rate": 0.6498239300136487,
+            "mean_abs_pred_ticks": 0.1375094097429947,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.08922528005876643
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.24612034576579783,
+              "r2": 0.00517459489412353,
+              "hit_rate": 0.66681152637561,
+              "mean_abs_pred_ticks": 0.11034598755174511,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.0704491397420094
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.22938435357201525,
+              "r2": 0.00369799804934845,
+              "hit_rate": 0.6591865633481493,
+              "mean_abs_pred_ticks": 0.0935103636129717,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.05673934531346573
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.20924822738858603,
+              "r2": 0.0057939620629332556,
+              "hit_rate": 0.6352166784936502,
+              "mean_abs_pred_ticks": 0.2086719289899733,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.14048739272093844
+            }
+          ],
+          "test_ic_min": 0.20924822738858603,
+          "test_ic_max": 0.24612034576579783,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.00010854910783363392,
+            "imbalance": 2.2803177361734206,
+            "trade_flow": 0.00033390125191454895,
+            "past_ret": -0.2912970391791163,
+            "ofi_w": 1.2719995808263844e-05,
+            "trade_flow_w": 6.302193922014364e-06,
+            "past_ret_w": -0.01738704706354518
+          },
+          "intercept": -0.010551156828451124,
+          "train_ic": 0.32900575396572057,
+          "test": {
+            "rows": 2591956,
+            "ic": 0.3557055965627865,
+            "r2": 0.04716819285518903,
+            "hit_rate": 0.8287951362868613,
+            "mean_abs_pred_ticks": 1.6678630621947057,
+            "mean_half_spread_ticks": 0.5106699342118461,
+            "share_pred_beats_half_spread": 0.8337876877539588
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863985,
+              "ic": 0.3647112212552041,
+              "r2": 0.05657305829114856,
+              "hit_rate": 0.8623052751220165,
+              "mean_abs_pred_ticks": 1.6220492965147328,
+              "mean_half_spread_ticks": 0.5019629970427727,
+              "share_pred_beats_half_spread": 0.8324114423282811
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863986,
+              "ic": 0.3444879468756604,
+              "r2": 0.050106548589795574,
+              "hit_rate": 0.8673838650041301,
+              "mean_abs_pred_ticks": 1.5373115310814642,
+              "mean_half_spread_ticks": 0.5026846499827543,
+              "share_pred_beats_half_spread": 0.8241059461611646
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863985,
+              "ic": 0.36200564458067325,
+              "r2": 0.04286620826818899,
+              "hit_rate": 0.7899674554041158,
+              "mean_abs_pred_ticks": 1.844228510091853,
+              "mean_half_spread_ticks": 0.5273621648523991,
+              "share_pred_beats_half_spread": 0.8448456859783445
+            }
+          ],
+          "test_ic_min": 0.3444879468756604,
+          "test_ic_max": 0.3647112212552041,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.1995096532899433,
+        "imbalance": 0.3599208421774191,
+        "micro_offset": 0.3595897492257493,
+        "trade_flow": 0.12672106724419435,
+        "past_ret": 0.24199198131630537,
+        "ofi_w": 0.26027557342290314,
+        "trade_flow_w": 0.16788627604387676,
+        "past_ret_w": 0.22522988820903428
+      }
+    },
+    "1": {
+      "train_rows": 518389,
+      "train_mean_move_ticks": 0.0003433714835770049,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.00017737131688780485
+          },
+          "intercept": -0.009046265480936011,
+          "train_ic": 0.17548596681975676,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.1822445206318849,
+            "r2": 0.018355007561823178,
+            "hit_rate": 0.6255447350031043,
+            "mean_abs_pred_ticks": 0.5131966861604482,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.13462459214928119
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.1763260884362454,
+              "r2": 0.02056572118765876,
+              "hit_rate": 0.6285213619872764,
+              "mean_abs_pred_ticks": 0.4539859717995943,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.11363920461121785
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.15856543497111847,
+              "r2": 0.016750997574622728,
+              "hit_rate": 0.6244040032101213,
+              "mean_abs_pred_ticks": 0.40009068315329166,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.10261105278935533
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.20474796087969233,
+              "r2": 0.018013100442219487,
+              "hit_rate": 0.6242700874573942,
+              "mean_abs_pred_ticks": 0.6855135344412149,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.18762355610083567
+            }
+          ],
+          "test_ic_min": 0.15856543497111847,
+          "test_ic_max": 0.20474796087969233,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 4.538557906180853
+          },
+          "intercept": 0.018570325572737963,
+          "train_ic": 0.3444303626733742,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.38190543790928394,
+            "r2": 0.04303209088405946,
+            "hit_rate": 0.7902069168223766,
+            "mean_abs_pred_ticks": 2.513006514949616,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.9128741742192434
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.39798261968755777,
+              "r2": 0.05149934504397502,
+              "hit_rate": 0.8205068911294052,
+              "mean_abs_pred_ticks": 2.511716072344756,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.913345216324452
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.37898073746368316,
+              "r2": 0.04947686908794435,
+              "hit_rate": 0.82230444224142,
+              "mean_abs_pred_ticks": 2.4399150665198186,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.9091392056075307
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.3766605633808109,
+              "r2": 0.03808641200448026,
+              "hit_rate": 0.7527677226728671,
+              "mean_abs_pred_ticks": 2.5873884905828177,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.916138105048728
+            }
+          ],
+          "test_ic_min": 0.3766605633808109,
+          "test_ic_max": 0.39798261968755777,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 0.838361569901352
+          },
+          "intercept": 0.0002806834059905091,
+          "train_ic": 0.3438858814746931,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.3814694614430777,
+            "r2": 0.006150617538418834,
+            "hit_rate": 0.790247406416551,
+            "mean_abs_pred_ticks": 0.23839765159378862,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.0
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.3978269784875957,
+              "r2": 0.008137212039371344,
+              "hit_rate": 0.8205891119127637,
+              "mean_abs_pred_ticks": 0.23316855433457223,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.378893863324723,
+              "r2": 0.009697784972873769,
+              "hit_rate": 0.8223398479913138,
+              "mean_abs_pred_ticks": 0.22705567235146987,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.0
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.3755531433163079,
+              "r2": 0.004402421147754354,
+              "hit_rate": 0.7527842365312971,
+              "mean_abs_pred_ticks": 0.2549687412229186,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.0
+            }
+          ],
+          "test_ic_min": 0.3755531433163079,
+          "test_ic_max": 0.3978269784875957,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.0002234466573877426
+          },
+          "intercept": 0.001785820953690145,
+          "train_ic": 0.10357729435747108,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.10714787583620296,
+            "r2": 0.0041742330962390994,
+            "hit_rate": 0.5566284464892522,
+            "mean_abs_pred_ticks": 0.0956633196322908,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.0332465129414597
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.1117829054638674,
+              "r2": 0.004243892014895945,
+              "hit_rate": 0.5609872660561773,
+              "mean_abs_pred_ticks": 0.08005478670975193,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.027946248755758234
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.09597271365625473,
+              "r2": 0.0032493165349448683,
+              "hit_rate": 0.5537931360052872,
+              "mean_abs_pred_ticks": 0.06921789851388943,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.023318799834718587
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.11242688960507781,
+              "r2": 0.004416023593462937,
+              "hit_rate": 0.5554139033476894,
+              "mean_abs_pred_ticks": 0.13771730428206588,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.04847450172457696
+            }
+          ],
+          "test_ic_min": 0.09597271365625473,
+          "test_ic_max": 0.11242688960507781,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": -0.04686643681661908
+          },
+          "intercept": 0.00046139893644330974,
+          "train_ic": -0.17976061551400585,
+          "test": {
+            "rows": 2591941,
+            "ic": -0.19719766539183842,
+            "r2": -0.0020942968296973064,
+            "hit_rate": 0.44603636865325613,
+            "mean_abs_pred_ticks": 0.03484432209345587,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.022831538217883817
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": -0.20707175603943356,
+              "r2": -0.0021509854564520925,
+              "hit_rate": 0.44032826647755885,
+              "mean_abs_pred_ticks": 0.02490923050077596,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.01684645477904581
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": -0.19438271057653897,
+              "r2": -0.001863495468107823,
+              "hit_rate": 0.4505499693150168,
+              "mean_abs_pred_ticks": 0.02032049621971984,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.013632244227592969
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": -0.19329419444548634,
+              "r2": -0.0021403158282968793,
+              "hit_rate": 0.44717877242581977,
+              "mean_abs_pred_ticks": 0.05930325637024458,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.03801592629459015
+            }
+          ],
+          "test_ic_min": -0.20707175603943356,
+          "test_ic_max": -0.19329419444548634,
+          "test_ic_days_positive": 0
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 4.147153632700066e-05
+          },
+          "intercept": -0.005751593302929043,
+          "train_ic": 0.23645777814695182,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.265977046922176,
+            "r2": 0.02104502191141322,
+            "hit_rate": 0.6996541888734595,
+            "mean_abs_pred_ticks": 0.9233976555820165,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.2829323661302476
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.27852655537786597,
+              "r2": 0.024031953678955165,
+              "hit_rate": 0.7186661733419665,
+              "mean_abs_pred_ticks": 0.8357553545454336,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.24772911409986342
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.259964575074757,
+              "r2": 0.023754473463546533,
+              "hit_rate": 0.7170844545154132,
+              "mean_abs_pred_ticks": 0.7292373562734963,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.22358014817455477
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.2607163501520061,
+              "r2": 0.01917443923365525,
+              "hit_rate": 0.6776792083916823,
+              "mean_abs_pred_ticks": 1.2052004806548902,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.3774879048126114
+            }
+          ],
+          "test_ic_min": 0.259964575074757,
+          "test_ic_max": 0.27852655537786597,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 2.9937820409732037e-05
+          },
+          "intercept": 0.0018979441596762474,
+          "train_ic": 0.16229897047423097,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.16395648793083828,
+            "r2": 0.0023385659027062022,
+            "hit_rate": 0.6250813540919984,
+            "mean_abs_pred_ticks": 0.09770257743315422,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.037209566112808894
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.1813389955686687,
+              "r2": 0.00246241605424824,
+              "hit_rate": 0.6448216322881016,
+              "mean_abs_pred_ticks": 0.08439924713351238,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.030894233662816267
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.16264138201890946,
+              "r2": 0.000260350938376841,
+              "hit_rate": 0.6367016003398952,
+              "mean_abs_pred_ticks": 0.07476122478067952,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.026955453881508967
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.15276789211313066,
+              "r2": 0.0028937491151925787,
+              "hit_rate": 0.6058901630248105,
+              "mean_abs_pred_ticks": 0.13394728693837687,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.05377902266256163
+            }
+          ],
+          "test_ic_min": 0.15276789211313066,
+          "test_ic_max": 0.1813389955686687,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.03749472379794966
+          },
+          "intercept": 0.00033259441491513233,
+          "train_ic": 0.20905680045727498,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.22262326966535978,
+            "r2": 0.006319811886652094,
+            "hit_rate": 0.6103596375731437,
+            "mean_abs_pred_ticks": 0.22326602579092705,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.14749332642988403
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.24771858127614121,
+              "r2": 0.005928791599416283,
+              "hit_rate": 0.6219693933133948,
+              "mean_abs_pred_ticks": 0.1742848960189767,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.12198777749484942
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.232630322430751,
+              "r2": 0.004078327244590785,
+              "hit_rate": 0.6100469716281924,
+              "mean_abs_pred_ticks": 0.1438294685240157,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.10271059201533367
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.200065885509901,
+              "r2": 0.007109691272020879,
+              "hit_rate": 0.6030728987766534,
+              "mean_abs_pred_ticks": 0.3516838047723769,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.21778166161253731
+            }
+          ],
+          "test_ic_min": 0.200065885509901,
+          "test_ic_max": 0.24771858127614121,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.0001282823627825267,
+            "imbalance": 3.596897927633271,
+            "trade_flow": 0.0003390377096207265,
+            "past_ret": -0.3211417679204601,
+            "ofi_w": 1.876916136244469e-05,
+            "trade_flow_w": -2.2325028471737704e-05,
+            "past_ret_w": -0.002339417825142968
+          },
+          "intercept": 0.007077969186159913,
+          "train_ic": 0.3494061809988899,
+          "test": {
+            "rows": 2591941,
+            "ic": 0.3794472078107617,
+            "r2": 0.04996345275267955,
+            "hit_rate": 0.790716785786053,
+            "mean_abs_pred_ticks": 2.534516694600911,
+            "mean_half_spread_ticks": 0.5106699959605562,
+            "share_pred_beats_half_spread": 0.8956241673710937
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863980,
+              "ic": 0.3984694463504109,
+              "r2": 0.061234028231790916,
+              "hit_rate": 0.8221718619924151,
+              "mean_abs_pred_ticks": 2.479081988377116,
+              "mean_half_spread_ticks": 0.5019630084029723,
+              "share_pred_beats_half_spread": 0.8946711729438181
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863981,
+              "ic": 0.38111164371788103,
+              "r2": 0.059945065754553495,
+              "hit_rate": 0.825945333522164,
+              "mean_abs_pred_ticks": 2.354080658961115,
+              "mean_half_spread_ticks": 0.5026846655192649,
+              "share_pred_beats_half_spread": 0.8893818266836886
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863980,
+              "ic": 0.3672397049000657,
+              "r2": 0.042975078803694666,
+              "hit_rate": 0.7507827568895817,
+              "mean_abs_pred_ticks": 2.770387645307339,
+              "mean_half_spread_ticks": 0.527362323201926,
+              "share_pred_beats_half_spread": 0.902819509710873
+            }
+          ],
+          "test_ic_min": 0.3672397049000657,
+          "test_ic_max": 0.3984694463504109,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.1822445206318849,
+        "imbalance": 0.38190543790928394,
+        "micro_offset": 0.3814694614430777,
+        "trade_flow": 0.10714787583620296,
+        "past_ret": 0.19719766539183842,
+        "ofi_w": 0.265977046922176,
+        "trade_flow_w": 0.16395648793083828,
+        "past_ret_w": 0.22262326966535978
+      }
+    },
+    "5": {
+      "train_rows": 518365,
+      "train_mean_move_ticks": 0.0017748111851687517,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.00028507436270577293
+          },
+          "intercept": -0.013335766136795596,
+          "train_ic": 0.11521637479784615,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.11515358017554132,
+            "r2": 0.006743348952926609,
+            "hit_rate": 0.555620620327536,
+            "mean_abs_pred_ticks": 0.8244290297970394,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.18521533701594362
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.1224303919246701,
+              "r2": 0.008713102061728928,
+              "hit_rate": 0.5590911741187445,
+              "mean_abs_pred_ticks": 0.7292362937360822,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.159214760284279
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.10844772785675492,
+              "r2": 0.007400043674547274,
+              "hit_rate": 0.5570628453436488,
+              "mean_abs_pred_ticks": 0.6425771505078348,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.14723459125102292
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.11455878306800212,
+              "r2": 0.005852912975998881,
+              "hit_rate": 0.5517920389068034,
+              "mean_abs_pred_ticks": 1.1014738556385304,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.24919670347477835
+            }
+          ],
+          "test_ic_min": 0.10844772785675492,
+          "test_ic_max": 0.1224303919246701,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 10.233630166717202
+          },
+          "intercept": 0.04297379690639696,
+          "train_ic": 0.312142520476552,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.3214372557499646,
+            "r2": 0.034017468681780016,
+            "hit_rate": 0.67923913255646,
+            "mean_abs_pred_ticks": 5.666362578659098,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.9611149844067164
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.35633970278376575,
+              "r2": 0.0497205285715695,
+              "hit_rate": 0.7032280768974478,
+              "mean_abs_pred_ticks": 5.663317871850615,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.9609116373822256
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.3325855761836923,
+              "r2": 0.049321341720238165,
+              "hit_rate": 0.6917640386208852,
+              "mean_abs_pred_ticks": 5.501726372807187,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.9597900782576588
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.2840508558463675,
+              "r2": 0.024226685778083956,
+              "hit_rate": 0.650869588201089,
+              "mean_abs_pred_ticks": 5.83404368188389,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.9626432391138273
+            }
+          ],
+          "test_ic_min": 0.2840508558463675,
+          "test_ic_max": 0.35633970278376575,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 1.084970677172682
+          },
+          "intercept": 0.0016989053341245751,
+          "train_ic": 0.3115010059876895,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.32103834515027657,
+            "r2": 0.002826325811029151,
+            "hit_rate": 0.6792508442154165,
+            "mean_abs_pred_ticks": 0.30848572330840596,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.13375152064899543
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.35620322454632375,
+              "r2": 0.004363775006285486,
+              "hit_rate": 0.7032280768974478,
+              "mean_abs_pred_ticks": 0.3017181890891089,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.1319941199620344
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.3324659159770978,
+              "r2": 0.0048625884126883845,
+              "hit_rate": 0.6918017024029492,
+              "mean_abs_pred_ticks": 0.2938193720080623,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.11210834999149248
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.2831846582192612,
+              "r2": 0.0017239112893874253,
+              "hit_rate": 0.6508712401543585,
+              "mean_abs_pred_ticks": 0.3299196258041692,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.15715211704516518
+            }
+          ],
+          "test_ic_min": 0.2831846582192612,
+          "test_ic_max": 0.35620322454632375,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.00025440613978584576
+          },
+          "intercept": 0.0034156143478726157,
+          "train_ic": 0.0654156505761649,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.0612031730284034,
+            "r2": 0.000938034985410674,
+            "hit_rate": 0.5164900158107396,
+            "mean_abs_pred_ticks": 0.10983885099640991,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.037707465137445835
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.07050517829002988,
+              "r2": 0.0008834608356240725,
+              "hit_rate": 0.5208298627307256,
+              "mean_abs_pred_ticks": 0.0920851614026589,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.03170474801490844
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.056507198621315466,
+              "r2": 0.0007062350433898468,
+              "hit_rate": 0.5115849362595877,
+              "mean_abs_pred_ticks": 0.07979197563746074,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.026649967995499693
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.05797828279463184,
+              "r2": 0.0010198190933842222,
+              "hit_rate": 0.5167045514616483,
+              "mean_abs_pred_ticks": 0.15763945072800142,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.05476769220084728
+            }
+          ],
+          "test_ic_min": 0.056507198621315466,
+          "test_ic_max": 0.07050517829002988,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": 0.042117672406415105
+          },
+          "intercept": 0.0016687380102307966,
+          "train_ic": 0.09559878523881751,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.10020861226026949,
+            "r2": 0.00035555549594079583,
+            "hit_rate": 0.5063900112562055,
+            "mean_abs_pred_ticks": 0.032498884659696754,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.021077458667091594
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.1137346506986062,
+              "r2": 0.0003813384798067032,
+              "hit_rate": 0.5052142333577664,
+              "mean_abs_pred_ticks": 0.023584276219062502,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.015524226219413385
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.10180951067722381,
+              "r2": 0.00032380860238945264,
+              "hit_rate": 0.5009836893668497,
+              "mean_abs_pred_ticks": 0.019471234750011616,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.012519373429435574
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.09260070827824365,
+              "r2": 0.00035468695831575303,
+              "hit_rate": 0.511353874821589,
+              "mean_abs_pred_ticks": 0.05444115808936182,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.035188786258304974
+            }
+          ],
+          "test_ic_min": 0.09260070827824365,
+          "test_ic_max": 0.1137346506986062,
+          "test_ic_days_positive": 3
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 7.64044070891206e-05
+          },
+          "intercept": -0.009411528924128314,
+          "train_ic": 0.18147714686894856,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.192895801190404,
+            "r2": 0.010441467970373708,
+            "hit_rate": 0.6019421834436182,
+            "mean_abs_pred_ticks": 1.7012031652879915,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.37858092823539896
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.21976683878702216,
+              "r2": 0.015171640447229962,
+              "hit_rate": 0.6175139101752516,
+              "mean_abs_pred_ticks": 1.5397167905333946,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.3358798064680418
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.1953386248253837,
+              "r2": 0.013039065055701626,
+              "hit_rate": 0.6058817534484515,
+              "mean_abs_pred_ticks": 1.3434574187917605,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.3149636375632132
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.16898510470879624,
+              "r2": 0.008030282625152929,
+              "hit_rate": 0.5866515568007612,
+              "mean_abs_pred_ticks": 2.2204357006251523,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.484899414311179
+            }
+          ],
+          "test_ic_min": 0.16898510470879624,
+          "test_ic_max": 0.21976683878702216,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 4.73112641038227e-05
+          },
+          "intercept": 0.004231000653968838,
+          "train_ic": 0.12666974788112606,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.10865971398009039,
+            "r2": 0.0009376740961649643,
+            "hit_rate": 0.5594854677831782,
+            "mean_abs_pred_ticks": 0.15468049023696617,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.06429070526089571
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.13038931203904933,
+              "r2": 0.0005573220343155771,
+              "hit_rate": 0.5726765009662158,
+              "mean_abs_pred_ticks": 0.13366410572912216,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.05431742945111929
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.10552945513120966,
+              "r2": 0.0004533111696976011,
+              "hit_rate": 0.5579911467956984,
+              "mean_abs_pred_ticks": 0.11847485953123385,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.04684926401224158
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.0938520354882587,
+              "r2": 0.0012052173700951574,
+              "hit_rate": 0.5501351297774488,
+              "mean_abs_pred_ticks": 0.211902547358118,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.09170544250758154
+            }
+          ],
+          "test_ic_min": 0.0938520354882587,
+          "test_ic_max": 0.13038931203904933,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.0818962856583675
+          },
+          "intercept": 0.0017523766601459279,
+          "train_ic": 0.1525653221190913,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.1479867533568628,
+            "r2": 0.0028291123302215393,
+            "hit_rate": 0.5472949321049104,
+            "mean_abs_pred_ticks": 0.48844041702884194,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.20016698684052642
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.18059538045004397,
+              "r2": 0.003027253579731881,
+              "hit_rate": 0.5564070100619711,
+              "mean_abs_pred_ticks": 0.38148043228346507,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.1697004421603352
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.14971830485926907,
+              "r2": 0.0017941874513026645,
+              "hit_rate": 0.5382686180936809,
+              "mean_abs_pred_ticks": 0.3149899953800526,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.14671256486264686
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.12388923613800742,
+              "r2": 0.003033921345494406,
+              "hit_rate": 0.5467965322196966,
+              "mean_abs_pred_ticks": 0.7688510241897529,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.28408801537143785
+            }
+          ],
+          "test_ic_min": 0.12388923613800742,
+          "test_ic_max": 0.18059538045004397,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.00014727248713974398,
+            "imbalance": 8.925516847766476,
+            "trade_flow": 0.00032308284894340866,
+            "past_ret": -0.2977787745042554,
+            "ofi_w": 2.8506786510772846e-05,
+            "trade_flow_w": -2.4777426236331325e-05,
+            "past_ret_w": -0.010111978856020607
+          },
+          "intercept": 0.02727771144349739,
+          "train_ic": 0.3126638429384718,
+          "test": {
+            "rows": 2591821,
+            "ic": 0.3200344896285433,
+            "r2": 0.035342473491461246,
+            "hit_rate": 0.6803100987032591,
+            "mean_abs_pred_ticks": 5.637968274018309,
+            "mean_half_spread_ticks": 0.5106704899759668,
+            "share_pred_beats_half_spread": 0.9570051326847031
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863940,
+              "ic": 0.3560410855803267,
+              "r2": 0.05227665061260345,
+              "hit_rate": 0.7042317751715866,
+              "mean_abs_pred_ticks": 5.579828258628953,
+              "mean_half_spread_ticks": 0.5019630992893025,
+              "share_pred_beats_half_spread": 0.9565154987614881
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863941,
+              "ic": 0.33279045831253484,
+              "r2": 0.051390951005705454,
+              "hit_rate": 0.693425676064888,
+              "mean_abs_pred_ticks": 5.351189943214298,
+              "mean_half_spread_ticks": 0.5026847898178232,
+              "share_pred_beats_half_spread": 0.955220321758083
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863940,
+              "ic": 0.2804805590909549,
+              "r2": 0.024905810192795586,
+              "hit_rate": 0.651553496854681,
+              "mean_abs_pred_ticks": 5.982886952154092,
+              "mean_half_spread_ticks": 0.5273635900641248,
+              "share_pred_beats_half_spread": 0.9592795796004352
+            }
+          ],
+          "test_ic_min": 0.2804805590909549,
+          "test_ic_max": 0.3560410855803267,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.11515358017554132,
+        "imbalance": 0.3214372557499646,
+        "micro_offset": 0.32103834515027657,
+        "trade_flow": 0.0612031730284034,
+        "past_ret": 0.10020861226026949,
+        "ofi_w": 0.192895801190404,
+        "trade_flow_w": 0.10865971398009039,
+        "past_ret_w": 0.1479867533568628
+      }
+    },
+    "10": {
+      "train_rows": 518335,
+      "train_mean_move_ticks": 0.0037041681538001487,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.00031350552522242073
+          },
+          "intercept": -0.012892363207385217,
+          "train_ic": 0.08852132637467813,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.08492257189235929,
+            "r2": 0.003776684062306024,
+            "hit_rate": 0.5368625000899135,
+            "mean_abs_pred_ticks": 0.9060932062995315,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.19854680628829816
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.09020886697546075,
+              "r2": 0.0045831293679333696,
+              "hit_rate": 0.5382194598361301,
+              "mean_abs_pred_ticks": 0.801368260701435,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.1707601662248666
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.08010882453947007,
+              "r2": 0.0036965911286029884,
+              "hit_rate": 0.5379590185988913,
+              "mean_abs_pred_ticks": 0.7060110585616529,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.15847716899469957
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.0844453951795082,
+              "r2": 0.003517428866628647,
+              "hit_rate": 0.5347921901331341,
+              "mean_abs_pred_ticks": 1.2109005312415533,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.2664031300281286
+            }
+          ],
+          "test_ic_min": 0.08010882453947007,
+          "test_ic_max": 0.09020886697546075,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 12.72986588580848
+          },
+          "intercept": 0.055095644886598044,
+          "train_ic": 0.25790114887107146,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.24912949545390106,
+            "r2": 0.023053476138920503,
+            "hit_rate": 0.6307574214643681,
+            "mean_abs_pred_ticks": 7.048500117583803,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.9686974156827777
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.28120126727837647,
+              "r2": 0.0361985698872771,
+              "hit_rate": 0.6493944390834459,
+              "mean_abs_pred_ticks": 7.0444194706751,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.9685550243665282
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.2594368120826794,
+              "r2": 0.033749794018992585,
+              "hit_rate": 0.6385106848783945,
+              "mean_abs_pred_ticks": 6.843958418473429,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.9676706899365777
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.21378076465835585,
+              "r2": 0.015757326165095065,
+              "hit_rate": 0.6083523872829022,
+              "mean_abs_pred_ticks": 7.2571227003711005,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.9698665339337185
+            }
+          ],
+          "test_ic_min": 0.21378076465835585,
+          "test_ic_max": 0.28120126727837647,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 1.9082095901824945
+          },
+          "intercept": 0.003581158236426283,
+          "train_ic": 0.2574141115990474,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.24881276059179436,
+            "r2": 0.0026131567747859075,
+            "hit_rate": 0.6307527973389699,
+            "mean_abs_pred_ticks": 0.5425395796952541,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.5400079716908512
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.2810702340450907,
+              "r2": 0.004477798847731584,
+              "hit_rate": 0.6493687491068719,
+              "mean_abs_pred_ticks": 0.5306170851001071,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.5409392399495306
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.2593488622094464,
+              "r2": 0.0049088150933138675,
+              "hit_rate": 0.6385223833453939,
+              "mean_abs_pred_ticks": 0.5167644390538599,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.5202971208173254
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.21312025395520234,
+              "r2": 0.001379069635882857,
+              "hit_rate": 0.6083523872829022,
+              "mean_abs_pred_ticks": 0.5802372447679326,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.5587875771220873
+            }
+          ],
+          "test_ic_min": 0.21312025395520234,
+          "test_ic_max": 0.2810702340450907,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.00028304994832443185
+          },
+          "intercept": 0.005543803056740152,
+          "train_ic": 0.04561204634662011,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.04275316947224102,
+            "r2": 0.000650992762348257,
+            "hit_rate": 0.5080274816910324,
+            "mean_abs_pred_ticks": 0.12341062230526709,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.04188919041035687
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.04752030774041778,
+              "r2": 0.00035841262559332954,
+              "hit_rate": 0.5114505042460714,
+              "mean_abs_pred_ticks": 0.10368228563575159,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.03545127273148202
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.03807643994136078,
+              "r2": 0.00029448158274880676,
+              "hit_rate": 0.5032998032986334,
+              "mean_abs_pred_ticks": 0.0900588186260087,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.029897290283149146
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.04306088175128856,
+              "r2": 0.0008436864105468844,
+              "hit_rate": 0.5089886834709171,
+              "mean_abs_pred_ticks": 0.17649080126058078,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.060319022097720776
+            }
+          ],
+          "test_ic_min": 0.03807643994136078,
+          "test_ic_max": 0.04752030774041778,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": 0.13122733769080747
+          },
+          "intercept": 0.0033739067166732193,
+          "train_ic": 0.06520785688488076,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.06763257454016465,
+            "r2": 0.0005627793765797806,
+            "hit_rate": 0.5006155224696529,
+            "mean_abs_pred_ticks": 0.09954025996907306,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.04120083143269342
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.07523677813572623,
+              "r2": 0.00047810233248635203,
+              "hit_rate": 0.5019259454312786,
+              "mean_abs_pred_ticks": 0.07174173109227376,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.03189179177904594
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.06385759752128178,
+              "r2": 0.00039608707592297954,
+              "hit_rate": 0.4955838287077038,
+              "mean_abs_pred_ticks": 0.05891057699220245,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.02593614240685457
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.06617116039818627,
+              "r2": 0.0006347954311186621,
+              "hit_rate": 0.5036420854628249,
+              "mean_abs_pred_ticks": 0.16796851885382674,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.06577457778189352
+            }
+          ],
+          "test_ic_min": 0.06385759752128178,
+          "test_ic_max": 0.07523677813572623,
+          "test_ic_days_positive": 3
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 8.866514798468538e-05
+          },
+          "intercept": -0.009222184247744684,
+          "train_ic": 0.13909603627089512,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.14219575996663286,
+            "r2": 0.006349004164240224,
+            "hit_rate": 0.5692005503736807,
+            "mean_abs_pred_ticks": 1.9742085219176337,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.40542298771719093
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.1636502374002971,
+              "r2": 0.008139103630291356,
+              "hit_rate": 0.5789477064470602,
+              "mean_abs_pred_ticks": 1.7867883815153174,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.36167451874659967
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.14226854465387345,
+              "r2": 0.006850893066386199,
+              "hit_rate": 0.5702885677566852,
+              "mean_abs_pred_ticks": 1.5589998306751893,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.3421565915144387
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.12451189272859399,
+              "r2": 0.005599652281804368,
+              "hit_rate": 0.5599309920649149,
+              "mean_abs_pred_ticks": 2.5768378341892006,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.5124379261248538
+            }
+          ],
+          "test_ic_min": 0.12451189272859399,
+          "test_ic_max": 0.1636502374002971,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 6.125628870108556e-05
+          },
+          "intercept": 0.006887872096487127,
+          "train_ic": 0.09413590064418187,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.07629826652665626,
+            "r2": 0.0008198907176004688,
+            "hit_rate": 0.5370695581494045,
+            "mean_abs_pred_ticks": 0.20064567195810787,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.08640371405166783
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.09073245005000925,
+              "r2": 0.00015656575617584156,
+              "hit_rate": 0.546676278999568,
+              "mean_abs_pred_ticks": 0.17344797694850286,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.07446434152496267
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.07051644371868951,
+              "r2": 1.6575006528851688e-05,
+              "hit_rate": 0.5327465159458461,
+              "mean_abs_pred_ticks": 0.15382685600640927,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.06398260891709719
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.06915444310097742,
+              "r2": 0.001255490842064555,
+              "hit_rate": 0.5323857383600824,
+              "mean_abs_pred_ticks": 0.2746622371147557,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.12076421766660107
+            }
+          ],
+          "test_ic_min": 0.06915444310097742,
+          "test_ic_max": 0.09073245005000925,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.10752041847687274
+          },
+          "intercept": 0.003691307231911821,
+          "train_ic": 0.1115607752496234,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.10066689158255124,
+            "r2": 0.0024051976846716228,
+            "hit_rate": 0.5270228750345525,
+            "mean_abs_pred_ticks": 0.6423311143167095,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.2160540438967755
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.12574114068485476,
+              "r2": 0.001501800120017438,
+              "hit_rate": 0.5359057563209385,
+              "mean_abs_pred_ticks": 0.5019374188997054,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.18487191656345137
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.09350659633387245,
+              "r2": 0.0008620186853773859,
+              "hit_rate": 0.5170053929932867,
+              "mean_abs_pred_ticks": 0.4146836592989738,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.15993452877735734
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.08714874538236483,
+              "r2": 0.003113345496449371,
+              "hit_rate": 0.5276597153077914,
+              "mean_abs_pred_ticks": 1.0103725282658493,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.3033557513109308
+            }
+          ],
+          "test_ic_min": 0.08714874538236483,
+          "test_ic_max": 0.12574114068485476,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.0001273584347630377,
+            "imbalance": 11.413061543849356,
+            "trade_flow": 0.00029406599498239046,
+            "past_ret": -0.21196176283102694,
+            "ofi_w": 2.918098689364602e-05,
+            "trade_flow_w": -1.9898073314836283e-05,
+            "past_ret_w": -0.009377015936400121
+          },
+          "intercept": 0.04019480665151876,
+          "train_ic": 0.25709617237582755,
+          "test": {
+            "rows": 2591671,
+            "ic": 0.24782744282931257,
+            "r2": 0.023640994564898765,
+            "hit_rate": 0.63140685418694,
+            "mean_abs_pred_ticks": 7.009648795360785,
+            "mean_half_spread_ticks": 0.5106711075595629,
+            "share_pred_beats_half_spread": 0.9662553618881409
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863890,
+              "ic": 0.28015581837439935,
+              "r2": 0.03670511059882109,
+              "hit_rate": 0.6498793373912792,
+              "mean_abs_pred_ticks": 6.953924978580708,
+              "mean_half_spread_ticks": 0.5019632129090509,
+              "share_pred_beats_half_spread": 0.9656923913924227
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863891,
+              "ic": 0.25836617940150236,
+              "r2": 0.034195030911526314,
+              "hit_rate": 0.639269414023788,
+              "mean_abs_pred_ticks": 6.68652902748757,
+              "mean_half_spread_ticks": 0.5026849452072079,
+              "share_pred_beats_half_spread": 0.9651900529117678
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863890,
+              "ic": 0.2123254481975571,
+              "r2": 0.016409332701118662,
+              "hit_rate": 0.609052947455229,
+              "mean_abs_pred_ticks": 7.388492754042909,
+              "mean_half_spread_ticks": 0.5273651738068504,
+              "share_pred_beats_half_spread": 0.9678836425933858
+            }
+          ],
+          "test_ic_min": 0.2123254481975571,
+          "test_ic_max": 0.28015581837439935,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.08492257189235929,
+        "imbalance": 0.24912949545390106,
+        "micro_offset": 0.24881276059179436,
+        "trade_flow": 0.04275316947224102,
+        "past_ret": 0.06763257454016465,
+        "ofi_w": 0.14219575996663286,
+        "trade_flow_w": 0.07629826652665626,
+        "past_ret_w": 0.10066689158255124
+      }
+    },
+    "30": {
+      "train_rows": 518215,
+      "train_mean_move_ticks": 0.013625618710380826,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.0003292667253756656
+          },
+          "intercept": -0.0037944714878274995,
+          "train_ic": 0.050628412050631816,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.049249959768887464,
+            "r2": 0.001339632025301296,
+            "hit_rate": 0.5182644220198567,
+            "mean_abs_pred_ticks": 0.9490047215314035,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.20751882136768926
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.051344901084172535,
+              "r2": 0.0015477611689684867,
+              "hit_rate": 0.5157858587497022,
+              "mean_abs_pred_ticks": 0.838840290797445,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.1782618763676782
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.049767634556061965,
+              "r2": 0.001360880188255864,
+              "hit_rate": 0.5199091156251213,
+              "mean_abs_pred_ticks": 0.7384071881420637,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.16611728036994713
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.04755985681090764,
+              "r2": 0.0012627922435339833,
+              "hit_rate": 0.5190850660629995,
+              "mean_abs_pred_ticks": 1.2697669294893332,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.27817735530109183
+            }
+          ],
+          "test_ic_min": 0.04755985681090764,
+          "test_ic_max": 0.051344901084172535,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 14.141435958628264
+          },
+          "intercept": 0.07066857128922538,
+          "train_ic": 0.1484654867585805,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.13887451363082004,
+            "r2": 0.009664879374419288,
+            "hit_rate": 0.5660374996923074,
+            "mean_abs_pred_ticks": 7.830163003551666,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.9717815528790991
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.1572837146902092,
+              "r2": 0.015878962041424916,
+              "hit_rate": 0.5721242795809024,
+              "mean_abs_pred_ticks": 7.825147112481986,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.9715383991941553
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.15291711792403725,
+              "r2": 0.015257920361624433,
+              "hit_rate": 0.5733082171385663,
+              "mean_abs_pred_ticks": 7.6035362286809205,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.970932891508653
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.11215567413897487,
+              "r2": 0.006111047484345211,
+              "hit_rate": 0.5535644810071121,
+              "mean_abs_pred_ticks": 8.061805931885745,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.9728733689170883
+            }
+          ],
+          "test_ic_min": 0.11215567413897487,
+          "test_ic_max": 0.1572837146902092,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 3.3083920761870655
+          },
+          "intercept": 0.01340523758162583,
+          "train_ic": 0.14821592573555661,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.13871406672866532,
+            "r2": 0.0018532948312129927,
+            "hit_rate": 0.5660425062153898,
+            "mean_abs_pred_ticks": 0.9404926221211599,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.7495765264633814
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.1572118088946869,
+              "r2": 0.0029376868202525275,
+              "hit_rate": 0.5721179434410815,
+              "mean_abs_pred_ticks": 0.9197949196831071,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.7485614051337864
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.15284655804021968,
+              "r2": 0.0031980521187551236,
+              "hit_rate": 0.5733470566150102,
+              "mean_abs_pred_ticks": 0.8958853964031823,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.7387236870593765
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.1118865460093182,
+              "r2": 0.0011394606454534495,
+              "hit_rate": 0.5535489184630431,
+              "mean_abs_pred_ticks": 1.0057976019244543,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.7614444997626463
+            }
+          ],
+          "test_ic_min": 0.1118865460093182,
+          "test_ic_max": 0.1572118088946869,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.0004154793625694352
+          },
+          "intercept": 0.01632328933503619,
+          "train_ic": 0.02008308809063411,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.021239072048272148,
+            "r2": -4.475303627282656e-05,
+            "hit_rate": 0.5049203691643237,
+            "mean_abs_pred_ticks": 0.1870890125674725,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.05445045697319757
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.019962802933507665,
+              "r2": 7.754927922887234e-05,
+              "hit_rate": 0.5151509775396516,
+              "mean_abs_pred_ticks": 0.15824947986528776,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.0464425893549769
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.02167489180647771,
+              "r2": 7.830134103170572e-05,
+              "hit_rate": 0.5005450473194288,
+              "mean_abs_pred_ticks": 0.13847975240736238,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.03943655775039916
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.02203734842673128,
+              "r2": -0.00011799373642018551,
+              "hit_rate": 0.49930148119505974,
+              "mean_abs_pred_ticks": 0.26453786171067856,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.07747224119765193
+            }
+          ],
+          "test_ic_min": 0.019962802933507665,
+          "test_ic_max": 0.02203734842673128,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": 0.17224736170863622
+          },
+          "intercept": 0.013191024139748136,
+          "train_ic": 0.03214842651691993,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.03476236312510426,
+            "r2": 0.0001537407886830211,
+            "hit_rate": 0.503077968670013,
+            "mean_abs_pred_ticks": 0.1389523532201257,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.04464022792119552
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.03776828126898102,
+              "r2": 0.00018690074824756486,
+              "hit_rate": 0.514179013691131,
+              "mean_abs_pred_ticks": 0.10255453687525563,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.034608482210052215
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.034486668532087233,
+              "r2": 0.00016452996545579524,
+              "hit_rate": 0.4978832485338098,
+              "mean_abs_pred_ticks": 0.08578934479609338,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.02826010691323633
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.033802763476004465,
+              "r2": 0.00013961758208036468,
+              "hit_rate": 0.49739447098722794,
+              "mean_abs_pred_ticks": 0.2285132395423729,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.07105211360557608
+            }
+          ],
+          "test_ic_min": 0.033802763476004465,
+          "test_ic_max": 0.03776828126898102,
+          "test_ic_days_positive": 3
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 9.07596366559879e-05
+          },
+          "intercept": 0.00033120741584144985,
+          "train_ic": 0.07557462687805183,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.07865677412752904,
+            "r2": 0.0023711302415098112,
+            "hit_rate": 0.5339982552267057,
+            "mean_abs_pred_ticks": 2.0208982813951493,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.40968850332545886
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.08804626642537579,
+              "r2": 0.002780560972239221,
+              "hit_rate": 0.537036004480918,
+              "mean_abs_pred_ticks": 1.828950115741841,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.36588590813833666
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.08409488612351596,
+              "r2": 0.002721582940805267,
+              "hit_rate": 0.5361815616058829,
+              "mean_abs_pred_ticks": 1.5957025360582633,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.3464757650594947
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.0674247189695046,
+              "r2": 0.0021415644740478967,
+              "hit_rate": 0.5291097386809427,
+              "mean_abs_pred_ticks": 2.638042684686686,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.5167039099676968
+            }
+          ],
+          "test_ic_min": 0.0674247189695046,
+          "test_ic_max": 0.08804626642537579,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 0.0001039780276863786
+          },
+          "intercept": 0.01899266326895687,
+          "train_ic": 0.04164531894343837,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.035024768949364356,
+            "r2": -0.00029232911552390384,
+            "hit_rate": 0.5147410814006416,
+            "mean_abs_pred_ticks": 0.3428899776006936,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.1398657157600081
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.035447483672834006,
+              "r2": -4.1706388626661095e-05,
+              "hit_rate": 0.5209257353723876,
+              "mean_abs_pred_ticks": 0.29680018211408715,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.12390672579281918
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.038742268559885266,
+              "r2": 0.00013177930921237646,
+              "hit_rate": 0.5124351057081084,
+              "mean_abs_pred_ticks": 0.26374923664729266,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.10640032141124546
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.031698488149501554,
+              "r2": -0.000486093341683258,
+              "hit_rate": 0.5110308509479385,
+              "mean_abs_pred_ticks": 0.4681206056716577,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.1892901388229573
+            }
+          ],
+          "test_ic_min": 0.031698488149501554,
+          "test_ic_max": 0.038742268559885266,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.08168216967591341
+          },
+          "intercept": 0.013579435416352122,
+          "train_ic": 0.053751892671249094,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.04949912772564056,
+            "r2": 0.0003035311701360399,
+            "hit_rate": 0.5137018106507938,
+            "mean_abs_pred_ticks": 0.49603386605071237,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.20388132938078501
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.05890952767008866,
+              "r2": 0.00038788305224379815,
+              "hit_rate": 0.525655030134681,
+              "mean_abs_pred_ticks": 0.3896487928238287,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.17334576063170815
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.049914184773602044,
+              "r2": 0.0003460832805046721,
+              "hit_rate": 0.5075581621159747,
+              "mean_abs_pred_ticks": 0.323735741962809,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.14959748335921064
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.04231566887096376,
+              "r2": 0.00026376718862053394,
+              "hit_rate": 0.5080907272376843,
+              "mean_abs_pred_ticks": 0.7747172628562011,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.2887008070025125
+            }
+          ],
+          "test_ic_min": 0.04231566887096376,
+          "test_ic_max": 0.05890952767008866,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.00011052090160168561,
+            "imbalance": 12.93640102752486,
+            "trade_flow": 0.00033199481272184594,
+            "past_ret": -0.1393302312978697,
+            "ofi_w": 3.631618388609514e-05,
+            "trade_flow_w": 7.458688358894712e-05,
+            "past_ret_w": -0.11839228420963786
+          },
+          "intercept": 0.061065062647434123,
+          "train_ic": 0.14790309762062373,
+          "test": {
+            "rows": 2591071,
+            "ic": 0.138719946338697,
+            "r2": 0.009568759448735253,
+            "hit_rate": 0.5665068612312792,
+            "mean_abs_pred_ticks": 7.774897483355391,
+            "mean_half_spread_ticks": 0.5106735786089999,
+            "share_pred_beats_half_spread": 0.9699135994343652
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863690,
+              "ic": 0.15684491800318542,
+              "r2": 0.015798848881882877,
+              "hit_rate": 0.5723739234898444,
+              "mean_abs_pred_ticks": 7.731519437556468,
+              "mean_half_spread_ticks": 0.5019636675195962,
+              "share_pred_beats_half_spread": 0.9694300038208153
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863691,
+              "ic": 0.15281593975415556,
+              "r2": 0.015456004527619527,
+              "hit_rate": 0.5739710775365414,
+              "mean_abs_pred_ticks": 7.462729930820997,
+              "mean_half_spread_ticks": 0.5026855669446596,
+              "share_pred_beats_half_spread": 0.9692540503490253
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863690,
+              "ic": 0.11232687749185653,
+              "r2": 0.005934696752499802,
+              "hit_rate": 0.554062482417318,
+              "mean_abs_pred_ticks": 8.130443443123426,
+              "mean_half_spread_ticks": 0.5273715106114463,
+              "share_pred_beats_half_spread": 0.9710567448968959
+            }
+          ],
+          "test_ic_min": 0.11232687749185653,
+          "test_ic_max": 0.15684491800318542,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.049249959768887464,
+        "imbalance": 0.13887451363082004,
+        "micro_offset": 0.13871406672866532,
+        "trade_flow": 0.021239072048272148,
+        "past_ret": 0.03476236312510426,
+        "ofi_w": 0.07865677412752904,
+        "trade_flow_w": 0.035024768949364356,
+        "past_ret_w": 0.04949912772564056
+      }
+    },
+    "60": {
+      "train_rows": 518035,
+      "train_mean_move_ticks": 0.03542810813941143,
+      "models": {
+        "ofi": {
+          "features": [
+            "ofi"
+          ],
+          "coef_raw": {
+            "ofi": 0.0003472638793170617
+          },
+          "intercept": 0.017145037439432423,
+          "train_ic": 0.03818882565205226,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.037891437518774405,
+            "r2": 0.00079542991359427,
+            "hit_rate": 0.512928390597462,
+            "mean_abs_pred_ticks": 1.0049149725245679,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.21595137927187047
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.03965213651504695,
+              "r2": 0.0010296527672623013,
+              "hit_rate": 0.5192354074778094,
+              "mean_abs_pred_ticks": 0.8888982821544947,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.186453398811661
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.03796013537164823,
+              "r2": 0.0008395009226931371,
+              "hit_rate": 0.5103963307351544,
+              "mean_abs_pred_ticks": 0.7831408521637211,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.17474585674393178
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.03676571837167616,
+              "r2": 0.0006962997554484929,
+              "hit_rate": 0.5092067317535434,
+              "mean_abs_pred_ticks": 1.3427060401198483,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.2866549299852905
+            }
+          ],
+          "test_ic_min": 0.03676571837167616,
+          "test_ic_max": 0.03965213651504695,
+          "test_ic_days_positive": 3
+        },
+        "imbalance": {
+          "features": [
+            "imbalance"
+          ],
+          "coef_raw": {
+            "imbalance": 15.994362391911672
+          },
+          "intercept": 0.09959650016916125,
+          "train_ic": 0.10782304665848802,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.10689220740602211,
+            "r2": 0.006211316096989883,
+            "hit_rate": 0.5451727439796835,
+            "mean_abs_pred_ticks": 8.85632721975646,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.9749143975436371
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.12249229962451663,
+              "r2": 0.010449799263093196,
+              "hit_rate": 0.5489840218359486,
+              "mean_abs_pred_ticks": 8.851968909781672,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.9746360277510743
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.12655151906587242,
+              "r2": 0.010999541251987544,
+              "hit_rate": 0.5571370382689091,
+              "mean_abs_pred_ticks": 8.600518644819097,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.9742468939333396
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.07886068239302263,
+              "r2": 0.00332948300510727,
+              "hit_rate": 0.5298231657024528,
+              "mean_abs_pred_ticks": 9.116494400952538,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.9758602717196169
+            }
+          ],
+          "test_ic_min": 0.07886068239302263,
+          "test_ic_max": 0.12655151906587242,
+          "test_ic_days_positive": 3
+        },
+        "micro_offset": {
+          "features": [
+            "micro_offset"
+          ],
+          "coef_raw": {
+            "micro_offset": 1.0825707573536372
+          },
+          "intercept": 0.03534340741452725,
+          "train_ic": 0.10763939657472785,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.10675839258695255,
+            "r2": 0.00037453149237864913,
+            "hit_rate": 0.5454007299516075,
+            "mean_abs_pred_ticks": 0.3077136701317159,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.11587497504990983
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.12245020988679618,
+              "r2": 0.0005709705996819192,
+              "hit_rate": 0.5497386324831227,
+              "mean_abs_pred_ticks": 0.3011876248257988,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.1155653876000417
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.1264952084514435,
+              "r2": 0.0006683228469199776,
+              "hit_rate": 0.5569092758359725,
+              "mean_abs_pred_ticks": 0.2932262976402473,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.09612794203321554
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.07862696935320919,
+              "r2": 0.00022137373053865428,
+              "hit_rate": 0.5299775959192985,
+              "mean_abs_pred_ticks": 0.3287271047087405,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.13593161838798226
+            }
+          ],
+          "test_ic_min": 0.07862696935320919,
+          "test_ic_max": 0.1264952084514435,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow": {
+          "features": [
+            "trade_flow"
+          ],
+          "coef_raw": {
+            "trade_flow": 0.0003052551274061019
+          },
+          "intercept": 0.037415003855382115,
+          "train_ic": 0.010449253139769934,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.016256314684133355,
+            "r2": -7.135159304505478e-06,
+            "hit_rate": 0.5025163703840275,
+            "mean_abs_pred_ticks": 0.15750130810819643,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.0443082715388289
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.01552837954941833,
+              "r2": 5.4521657064099394e-05,
+              "hit_rate": 0.5121573506479861,
+              "mean_abs_pred_ticks": 0.1367190054877072,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.037501013446993824
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.016594325225480183,
+              "r2": 1.4246996294597913e-05,
+              "hit_rate": 0.4993649163907005,
+              "mean_abs_pred_ticks": 0.12271922756924622,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.03168784478874577
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.016836674504403876,
+              "r2": -3.589672206261163e-05,
+              "hit_rate": 0.4961293002088318,
+              "mean_abs_pred_ticks": 0.21306573155311578,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.0637359709980426
+            }
+          ],
+          "test_ic_min": 0.01552837954941833,
+          "test_ic_max": 0.016836674504403876,
+          "test_ic_days_positive": 3
+        },
+        "past_ret": {
+          "features": [
+            "past_ret"
+          ],
+          "coef_raw": {
+            "past_ret": 0.24996685728200768
+          },
+          "intercept": 0.034792617581824406,
+          "train_ic": 0.024172977160184676,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.027366382979685456,
+            "r2": 0.00010014966994931207,
+            "hit_rate": 0.5020984621850572,
+            "mean_abs_pred_ticks": 0.21647579522654056,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.046736296561115075
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.030634234799467832,
+              "r2": 0.0001383805854803244,
+              "hit_rate": 0.5125836101433043,
+              "mean_abs_pred_ticks": 0.16382841397098308,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.03622928224788334
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.028520879848677332,
+              "r2": 9.375796745281217e-05,
+              "hit_rate": 0.49836830511007313,
+              "mean_abs_pred_ticks": 0.13962121938571556,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.02962968110624271
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.025444735524949476,
+              "r2": 8.767288733046996e-05,
+              "hit_rate": 0.4954460634918778,
+              "mean_abs_pred_ticks": 0.34597784133782467,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.07434994614253118
+            }
+          ],
+          "test_ic_min": 0.025444735524949476,
+          "test_ic_max": 0.030634234799467832,
+          "test_ic_days_positive": 3
+        },
+        "ofi_w": {
+          "features": [
+            "ofi_w"
+          ],
+          "coef_raw": {
+            "ofi_w": 9.63458388166495e-05
+          },
+          "intercept": 0.021355825827269363,
+          "train_ic": 0.0532133257657702,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.05920580841441977,
+            "r2": 0.0015156096049492307,
+            "hit_rate": 0.5236841740068238,
+            "mean_abs_pred_ticks": 2.1465905334807878,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.4210517375107667
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.06821729305501815,
+              "r2": 0.0021019366007752893,
+              "hit_rate": 0.5276507489988275,
+              "mean_abs_pred_ticks": 1.942985943157538,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.37724898365744336
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.06136377365314755,
+              "r2": 0.0018756541567146456,
+              "hit_rate": 0.5233956607038702,
+              "mean_abs_pred_ticks": 1.6951567154803286,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.3575761155722031
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.05041237453357216,
+              "r2": 0.0011993772597362895,
+              "hit_rate": 0.520077683078777,
+              "mean_abs_pred_ticks": 2.801629464666493,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.5283301868217144
+            }
+          ],
+          "test_ic_min": 0.05041237453357216,
+          "test_ic_max": 0.06821729305501815,
+          "test_ic_days_positive": 3
+        },
+        "trade_flow_w": {
+          "features": [
+            "trade_flow_w"
+          ],
+          "coef_raw": {
+            "trade_flow_w": 9.28660495956943e-05
+          },
+          "intercept": 0.040236632360341154,
+          "train_ic": 0.021884852217403515,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.02406865986154855,
+            "r2": -0.00016753586159845568,
+            "hit_rate": 0.5071799721262368,
+            "mean_abs_pred_ticks": 0.3161076195052917,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.12723947569484795
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.0247087598801873,
+              "r2": 9.144192475996071e-06,
+              "hit_rate": 0.5135220974355178,
+              "mean_abs_pred_ticks": 0.27531639713414363,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.11213240829752487
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.027261810007427438,
+              "r2": -0.00010048136601836788,
+              "hit_rate": 0.5053421738899896,
+              "mean_abs_pred_ticks": 0.24658051960263094,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.09605149926279055
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.020886458956871974,
+              "r2": -0.00025152988749832517,
+              "hit_rate": 0.5027499107931512,
+              "mean_abs_pred_ticks": 0.42642602230713533,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.17353455564692666
+            }
+          ],
+          "test_ic_min": 0.020886458956871974,
+          "test_ic_max": 0.027261810007427438,
+          "test_ic_days_positive": 3
+        },
+        "past_ret_w": {
+          "features": [
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "past_ret_w": 0.09925742676553337
+          },
+          "intercept": 0.035359514011966166,
+          "train_ic": 0.037513914597302286,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.039989891708789777,
+            "r2": 0.00017062011515112108,
+            "hit_rate": 0.509612879819673,
+            "mean_abs_pred_ticks": 0.6168723986506182,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.21196013699481617
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.049244765262002076,
+              "r2": 0.00029655048411447726,
+              "hit_rate": 0.5205034399260673,
+              "mean_abs_pred_ticks": 0.48813545880208825,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.18097846859472544
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.04479502138415066,
+              "r2": 0.00015679262617707135,
+              "hit_rate": 0.5061748926262816,
+              "mean_abs_pred_ticks": 0.40863061462881006,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.15641117407987806
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.03072907307397983,
+              "r2": 0.0001275522179000621,
+              "hit_rate": 0.5022796005873028,
+              "mean_abs_pred_ticks": 0.9538513637118247,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.29849083264805015
+            }
+          ],
+          "test_ic_min": 0.03072907307397983,
+          "test_ic_max": 0.049244765262002076,
+          "test_ic_days_positive": 3
+        },
+        "combined": {
+          "features": [
+            "ofi",
+            "imbalance",
+            "trade_flow",
+            "past_ret",
+            "ofi_w",
+            "trade_flow_w",
+            "past_ret_w"
+          ],
+          "coef_raw": {
+            "ofi": 0.00010244679801943818,
+            "imbalance": 14.902420856123124,
+            "trade_flow": 0.00014754953677802252,
+            "past_ret": -0.006707214052928929,
+            "ofi_w": 3.0005798147001194e-05,
+            "trade_flow_w": 6.469383164628165e-05,
+            "past_ret_w": -0.10108780920216172
+          },
+          "intercept": 0.0898364315257483,
+          "train_ic": 0.10685524122588193,
+          "test": {
+            "rows": 2590171,
+            "ic": 0.10678255352846878,
+            "r2": 0.006223118416582962,
+            "hit_rate": 0.5454629800343763,
+            "mean_abs_pred_ticks": 8.784686495626458,
+            "mean_half_spread_ticks": 0.5106772873296782,
+            "share_pred_beats_half_spread": 0.973677027501273
+          },
+          "test_by_day": [
+            {
+              "day": "2023-06-08",
+              "rows": 863390,
+              "ic": 0.12219712535781994,
+              "r2": 0.010517135482658424,
+              "hit_rate": 0.5494222213731526,
+              "mean_abs_pred_ticks": 8.746822315737239,
+              "mean_half_spread_ticks": 0.50196434983032,
+              "share_pred_beats_half_spread": 0.973134967975075
+            },
+            {
+              "day": "2023-06-09",
+              "rows": 863391,
+              "ic": 0.12596842926528426,
+              "r2": 0.011003178394660806,
+              "hit_rate": 0.5572117539876502,
+              "mean_abs_pred_ticks": 8.452980399618296,
+              "mean_half_spread_ticks": 0.5026865000909205,
+              "share_pred_beats_half_spread": 0.9731720622522125
+            },
+            {
+              "day": "2023-06-10",
+              "rows": 863390,
+              "ic": 0.0794165690076956,
+              "r2": 0.003322856490298398,
+              "hit_rate": 0.5301776532456669,
+              "mean_abs_pred_ticks": 9.154257155714175,
+              "mean_half_spread_ticks": 0.5273810213229247,
+              "share_pred_beats_half_spread": 0.9747240528613952
+            }
+          ],
+          "test_ic_min": 0.0794165690076956,
+          "test_ic_max": 0.12596842926528426,
+          "test_ic_days_positive": 3
+        }
+      },
+      "raw_feature_ic": {
+        "ofi": 0.037891437518774405,
+        "imbalance": 0.10689220740602211,
+        "micro_offset": 0.10675839258695255,
+        "trade_flow": 0.016256314684133355,
+        "past_ret": 0.027366382979685456,
+        "ofi_w": 0.05920580841441977,
+        "trade_flow_w": 0.02406865986154855,
+        "past_ret_w": 0.039989891708789777
+      }
+    }
+  },
+  "selected": {
+    "horizon_s": 1.0,
+    "chosen_by": "fixed in advance (typical quote lifetime), not by score"
+  },
+  "imbalance_profile": {
+    "horizon_s": 1.0,
+    "buckets": [
+      {
+        "lo": -1.0,
+        "hi": -0.8,
+        "rows": 374215,
+        "mean_move_ticks": -6.532259529949361,
+        "sem": 0.03182781439882736
+      },
+      {
+        "lo": -0.8,
+        "hi": -0.6,
+        "rows": 259770,
+        "mean_move_ticks": -2.6610289871809676,
+        "sem": 0.03137559845508585
+      },
+      {
+        "lo": -0.6,
+        "hi": -0.3999999999999999,
+        "rows": 254101,
+        "mean_move_ticks": -1.6033348943923873,
+        "sem": 0.030693772047718924
+      },
+      {
+        "lo": -0.3999999999999999,
+        "hi": -0.19999999999999996,
+        "rows": 242636,
+        "mean_move_ticks": -0.7927141891557724,
+        "sem": 0.03126993334492807
+      },
+      {
+        "lo": -0.19999999999999996,
+        "hi": 0.0,
+        "rows": 205290,
+        "mean_move_ticks": -0.24723805348531347,
+        "sem": 0.03404901393649536
+      },
+      {
+        "lo": 0.0,
+        "hi": 0.20000000000000018,
+        "rows": 202668,
+        "mean_move_ticks": 0.34516549233228727,
+        "sem": 0.035236686638708534
+      },
+      {
+        "lo": 0.20000000000000018,
+        "hi": 0.40000000000000013,
+        "rows": 231682,
+        "mean_move_ticks": 0.8152187049490249,
+        "sem": 0.03063222351367933
+      },
+      {
+        "lo": 0.40000000000000013,
+        "hi": 0.6000000000000001,
+        "rows": 237465,
+        "mean_move_ticks": 1.7305960878445246,
+        "sem": 0.03242066216934518
+      },
+      {
+        "lo": 0.6000000000000001,
+        "hi": 0.8,
+        "rows": 245336,
+        "mean_move_ticks": 2.881348436430039,
+        "sem": 0.034304221199621385
+      },
+      {
+        "lo": 0.8,
+        "hi": 1.0,
+        "rows": 338778,
+        "mean_move_ticks": 6.965093660155028,
+        "sem": 0.0349761845412696
+      }
+    ]
+  },
+  "meta": {
+    "symbol": "BTCUSDT (USD-M perpetual futures)",
+    "source": "Binance public data (data.binance.vision), bookTicker and aggTrades",
+    "train_days": [
+      "2023-06-01",
+      "2023-06-02",
+      "2023-06-03",
+      "2023-06-04",
+      "2023-06-05",
+      "2023-06-06"
+    ],
+    "gap_days": 1,
+    "test_days": [
+      "2023-06-08",
+      "2023-06-09",
+      "2023-06-10"
+    ],
+    "grid_ms": 100,
+    "horizons_s": [
+      0.1,
+      0.5,
+      1,
+      5,
+      10,
+      30,
+      60
+    ],
+    "features": [
+      "ofi",
+      "imbalance",
+      "micro_offset",
+      "trade_flow",
+      "past_ret",
+      "ofi_w",
+      "trade_flow_w",
+      "past_ret_w"
+    ],
+    "long_window_s": 1.0,
+    "combined_features": [
+      "ofi",
+      "imbalance",
+      "trade_flow",
+      "past_ret",
+      "ofi_w",
+      "trade_flow_w",
+      "past_ret_w"
+    ],
+    "tick_usd": 0.1,
+    "lot_btc": 0.001,
+    "one_bp_in_ticks_test": 26.260175704956055,
+    "malformed_rows_dropped": {
+      "2023-06-01": {
+        "quotes": 1,
+        "trades": 9
+      },
+      "2023-06-02": {
+        "quotes": 0,
+        "trades": 10
+      },
+      "2023-06-03": {
+        "quotes": 0,
+        "trades": 0
+      },
+      "2023-06-04": {
+        "quotes": 0,
+        "trades": 4
+      },
+      "2023-06-05": {
+        "quotes": 0,
+        "trades": 26
+      },
+      "2023-06-06": {
+        "quotes": 0,
+        "trades": 28
+      },
+      "2023-06-08": {
+        "quotes": 0,
+        "trades": 10
+      },
+      "2023-06-09": {
+        "quotes": 0,
+        "trades": 5
+      },
+      "2023-06-10": {
+        "quotes": 0,
+        "trades": 31
+      }
+    },
+    "mean_spread_ticks_test": 1.021339774131775,
+    "generated": "2026-12-19"
+  }
+}
