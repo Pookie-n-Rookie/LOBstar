@@ -20,6 +20,7 @@ claiming it is fast or profitable. Where a result is disappointing, the README s
 [Highlights](#highlights) ·
 [What is in it](#what-is-in-it) ·
 [What I used](#what-i-used) ·
+[Done and measured](#what-is-done-and-what-i-measured) ·
 [Quick start](#quick-start) ·
 [The demo](#the-demo) ·
 [Detailed results](#detailed-results) ·
@@ -70,6 +71,26 @@ from a plain-language start). Click a name to see its diagram.
 | **Engine techniques** | Limit order book with price-time priority, preallocated order pool, tick-indexed ladder, bitmap for the best price, deterministic replay, cycle-counter timing, lock-free SPSC queue, thread pinning |
 | **Research and strategy** | Imbalance, microprice and order-flow features, train / gap / test split, least squares, rank correlation, passive market maker with inventory skew and risk limits, queue-aware fill simulator, markouts |
 | **Testing** | Unit tests, differential fuzzing against a `std::map` reference book, ASan, UBSan, TSan, mutation checks |
+
+## What is done and what I measured
+
+Everything below is built and tested. Numbers are from one machine (AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2).
+
+| Concept | Done | What I measured |
+|---|---|---|
+| **00 Toolchain** | Shared build options; GCC, Clang, ASan + UBSan and TSan builds | All 18 tests pass in each build |
+| **01 Order book** | Matching engine, 15 unit tests, differential fuzzer | Add 30 ns, cancel 20 ns (p50). Fuzzer: 5 seeds x 300,000 operations per run, plus 1M and 2M runs, always agrees with the reference book. 5 of 5 deliberate bugs caught |
+| **02 Replay and latency** | Recorder, converter, deterministic replay, per-stage timing, SPSC queue, two-thread variant | About 21M events/s, whole pipeline 60 ns p50. Real data replay matches an independent Python rebuild. Queue 23M vs 6M items/s against a mutex. TSan caught 4 of 4 broken memory orderings |
+| **03 Signal research** | Data download, features, train / gap / test fit, evaluation | Rank correlation 0.38 on 3 held-out days (0.37 to 0.40 each), about 5% of variance. Python and C++ features match on 300,000 updates. 20 of 20 deliberate bugs caught |
+| **04 Market making** | Strategy, risk limits, queue-aware simulator, PnL and markouts | Test days: -$3,571 no signal, +$59 strict signal, -$96 with a 1 bp fee. Strategy step 31 ns median. 35 of 35 deliberate bugs caught |
+| **05 Showcase** | Live view and results dashboard | About 30 snapshots per second to the browser; frames dropped and counted if it falls behind |
+
+How to read these:
+
+- **Rank correlation** is a score for predictions made on days the model never trained on (fitted on 1 to 6 June,
+  scored on 8 to 10 June). It is a backtest, not a forecast.
+- **Latency** numbers are internal call times with the data already in memory. They are not exchange tick-to-trade.
+- **Fills** in the market-making result are simulated, and fee levels are my assumptions.
 
 ## Quick start
 
