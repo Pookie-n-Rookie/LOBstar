@@ -6,28 +6,28 @@
 </p>
 
 <p align="center">
-  C++20 &nbsp;·&nbsp; Python (offline research) &nbsp;·&nbsp; Next.js (visualizer) &nbsp;·&nbsp; paper trading only &nbsp;·&nbsp; free public data
+  <img src="https://img.shields.io/badge/C++-20-00599C?style=for-the-badge&logo=cplusplus&logoColor=white" />
+  <img src="https://img.shields.io/badge/Python-Offline_Research-3776AB?style=for-the-badge&logo=python&logoColor=white" />
+  <img src="https://img.shields.io/badge/Next.js-Visualizer-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" />
+  <img src="https://img.shields.io/badge/Paper_Trading-Only-16A34A?style=for-the-badge&logoColor=white" />
+  <img src="https://img.shields.io/badge/Data-Free_Public_Data-64748B?style=for-the-badge&logoColor=white" />
 </p>
 
-<p align="center">
-  <img src="docs/images/home.png" alt="LOBstar home page" width="880">
-</p>
+https://github.com/user-attachments/assets/c51948b7-9de9-45e2-a405-91f405c0637c
 
 I built this to learn how low-latency trading systems actually work, and to **measure** each part instead of just
 claiming it is fast or profitable. Where a result is disappointing, the README says so.
 
-**Contents:**
-[Highlights](#highlights) ·
-[What is in it](#what-is-in-it) ·
-[What I used](#what-i-used) ·
-[Done and measured](#what-is-done-and-what-i-measured) ·
-[Quick start](#quick-start) ·
-[The demo](#the-demo) ·
-[Detailed results](#detailed-results) ·
-[Layout](#layout) ·
-[Data](#data) ·
-[Limits](#limits-i-want-to-be-upfront-about) ·
-[Docs](#docs)
+
+
+## Contents
+
+| Section | Section | Section |
+|:---|:---|:---|
+| [Highlights](#highlights) | [What is in it](#what-is-in-it) | [What I used](#what-i-used) |
+| [Done and measured](#what-is-done-and-what-i-measured) | [Quick start](#quick-start) | [The demo](#the-demo) |
+| [Detailed results](#detailed-results) | [Layout](#layout) | [Data](#data) |
+| [Limits](#limits-i-want-to-be-upfront-about) | [Docs](#docs) | |
 
 ## Highlights
 
@@ -122,6 +122,10 @@ python demo/run.py --results             # results dashboard only
 python demo/run.py                       # live engine view and results
 python demo/run.py --preset permissive   # busier: more fills, loses money
 ```
+
+<p align="center">
+  <img src="docs/images/home.png" alt="LOBstar home page" width="880">
+</p>
 
 <p align="center">
   <img src="docs/images/results.png" alt="LOBstar results dashboard" width="760">
@@ -305,8 +309,3 @@ them, and do not build a commercial product on them.
 - Per concept: `architecture.png` and `learn.md`, in each `concepts/` folder
 - [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
   [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
-
-## What I would do next
-
-Deeper book levels (needs paid depth data), a second instrument to test whether the result holds, and a
-continuous-integration job that runs the sanitizer builds on every change.
