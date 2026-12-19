@@ -45,8 +45,6 @@ export function CanvasPanel({ store, draw, label }: { store: EngineStore; draw: 
       dirty = false;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = theme.panel;
-      ctx.fillRect(0, 0, w, h);
       draw(ctx, w, h, store, theme);
     };
     raf = requestAnimationFrame(loop);

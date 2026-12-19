@@ -3,7 +3,6 @@ import type { EngineStore } from "./engine";
 
 export type Theme = {
   bg: string;
-  panel: string;
   ink: string;
   muted: string;
   buy: string;
@@ -18,7 +17,6 @@ export function readTheme(): Theme {
   const v = (n: string, d: string) => cs.getPropertyValue(n).trim() || d;
   return {
     bg: v("--bg", "#0d1117"),
-    panel: v("--panel", "#151b23"),
     ink: v("--ink", "#e6edf3"),
     muted: v("--muted", "#8b98a8"),
     buy: v("--buy", "#3fb27f"),
@@ -380,5 +378,5 @@ export function drawLatency(ctx: CanvasRenderingContext2D, w: number, h: number,
   }
   ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
   ctx.fillStyle = th.muted;
-  ctx.fillText(`log scale 10 ns to 1 ms · ${t.nlat.toLocaleString()} updates timed`, pad, h - 8);
+  ctx.fillText(`log scale 10 ns to 1 ms · ${t.nlat.toLocaleString("en-US")} updates timed`, pad, h - 8);
 }

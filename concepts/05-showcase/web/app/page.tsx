@@ -1,38 +1,74 @@
 import Link from "next/link";
+import { loadExperiments, loadSignal } from "@/lib/findings";
 
 const parts = [
-  ["Order book", "A matching engine with price-time priority, tested against a simple reference book."],
-  ["Replay and latency", "Deterministic replay of recorded data with cycle-level timing, and a lock-free queue between threads."],
-  ["Signal research", "Order-book imbalance and flow features, scored only on days the model never saw."],
-  ["Market making", "A passive quoting strategy against a queue-aware exchange simulator, reported with its fees and limits."],
+  ["01", "Order book", "A matching engine with price-time priority, tested against a simple reference book."],
+  ["02", "Replay and latency", "Deterministic replay of recorded data with cycle-level timing, and a lock-free queue between threads."],
+  ["03", "Signal research", "Order-book imbalance and flow features, scored only on days the model never saw."],
+  ["04", "Market making", "A passive quoting strategy against a queue-aware exchange simulator, reported with its fees and limits."],
 ];
 
+const usd = (v: number) => (v < 0 ? "−$" : "+$") + Math.abs(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+
 export default function Home() {
+  const sig = loadSignal();
+  const exp = loadExperiments();
+  const ic = sig?.horizons["1"]?.models["combined"]?.test?.ic;
+  const rows = exp?.signal;
+  const eq = (key: string) => rows?.find((r) => r.label === key)?.totals.equity_usd;
+  const off = eq("signal off: always join the touch");
+  const strict = eq("signal on: strict entry (chosen)");
+
+  const tiles: [string, string, string][] = [];
+  if (ic !== undefined) tiles.push([ic.toFixed(2), "rank correlation", "predicted vs real move after 1 s, on days never used for fitting"]);
+  if (off !== undefined) tiles.push([usd(off), "signal off", "market maker over three test days, zero fees"]);
+  if (strict !== undefined) tiles.push([usd(strict), "signal on, strict", "same days, same zero fees: small, and fees erase it"]);
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-14">
-      <h1 className="text-4xl font-bold tracking-tight">LOBSTAR</h1>
-      <p className="mt-3 max-w-2xl text-lg text-muted">
-        A small, honest, measured trading-engine lab. A C++ engine does the work; this page only displays it.
+    <main className="mx-auto max-w-5xl px-6 pt-20 pb-16">
+      <p className="eyebrow text-accent">Low-latency trading engine lab</p>
+      <h1 className="mt-4 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+        Built in C++.
+        <br />
+        <span className="bg-gradient-to-r from-accent to-buy bg-clip-text text-transparent">Measured, not claimed.</span>
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        An order book, a replay engine, a signal study and a market maker, each checked against real recorded data. A C++ engine does the work; this page
+        only displays it.
       </p>
-      <div className="mt-8 flex gap-4">
-        <Link href="/live" className="rounded-md bg-accent px-5 py-2.5 text-sm font-semibold text-white">
-          Live engine
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Link href="/live" className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110">
+          Open the live engine
         </Link>
-        <Link href="/results" className="rounded-md border border-line px-5 py-2.5 text-sm font-semibold">
-          Results
+        <Link href="/results" className="card px-6 py-3 text-sm font-semibold transition hover:border-line2">
+          See the results
         </Link>
       </div>
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2">
-        {parts.map(([t, d]) => (
-          <li key={t} className="rounded-lg border border-line bg-panel p-5">
-            <h2 className="font-semibold">{t}</h2>
-            <p className="mt-1 text-sm text-muted">{d}</p>
+
+      {tiles.length ? (
+        <div className="mt-14 grid gap-3 sm:grid-cols-3">
+          {tiles.map(([v, l, d]) => (
+            <div key={l} className="card p-5">
+              <div className="num mono text-3xl font-semibold">{v}</div>
+              <div className="eyebrow mt-2 !text-ink/90">{l}</div>
+              <p className="mt-1.5 text-xs leading-relaxed text-muted">{d}</p>
+            </div>
+          ))}
+        </div>
+      ) : null}
+
+      <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+        {parts.map(([n, t, d]) => (
+          <li key={t} className="card p-5">
+            <div className="mono text-xs text-accent">{n}</div>
+            <h2 className="mt-1.5 font-semibold">{t}</h2>
+            <p className="mt-1 text-sm leading-relaxed text-muted">{d}</p>
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-sm text-muted">
-        The live view needs the engine running locally (see the project README). The results page reads the saved results and works on its own.
-        Market data: Binance public data, used for research only; raw files are not redistributed.
+      <p className="mt-10 text-xs leading-relaxed text-muted">
+        The live view needs the engine running locally (see the project README); the results page reads the saved result files and works on its own. Market
+        data: Binance public data, used for research only; raw files are not redistributed.
       </p>
     </main>
   );

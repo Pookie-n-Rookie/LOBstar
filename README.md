@@ -10,8 +10,7 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagrams.
 > research on real data) and 04 (market making with a queue-aware simulator) are implemented,
 > tested and measured. The lock-free queue (part of 02) is built and checked with
 > ThreadSanitizer. Concept 05 (local demo: a live engine view and a results dashboard in
-> Next.js) is built; the live engine stream was tested, the full browser launch has not been
-> run end to end yet.
+> Next.js) is built and runs end to end (Windows + WSL2 tested).
 
 ## Results so far
 

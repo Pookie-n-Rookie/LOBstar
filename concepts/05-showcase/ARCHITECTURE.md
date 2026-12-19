@@ -4,9 +4,9 @@
 of the engine working, and a dashboard of the research and strategy results. It must be
 good to look at and must not slow the engine down.
 
-Status: **built; the engine side and the dashboard are tested, the full launch chain (Windows, WSL, browser) has not
-been run end to end by me.** The engine streamed correctly to a test client (frames every 33 ms, none dropped);
-the web app typechecks and builds; the browser rendering of the live canvases has not been looked at yet.
+Status: **built and run end to end on the author's machine** (Windows host, engine inside WSL2): the engine streams
+frames every 33 ms with none dropped, the bridge relays them, and the browser draws them. The live view and the
+results page were checked by screenshot after the design pass. Not tested on macOS or native Linux.
 
 ## 1. Two views
 
@@ -107,3 +107,8 @@ include/lobstar/snapshot.hpp   fixed-size snapshot struct (engine side)
   `/results` (server-rendered SVG charts from `results.json` and `experiments.json`).
 - `demo/run.py`: starts engine (through WSL on Windows), bridge and web app, stops them on Ctrl-C.
 - The live panels show the best level only: the public history has no deeper book.
+- Design: one set of CSS variables in `app/globals.css` colours the page, the SVG charts and the canvases (`lib/draw.ts`
+  reads them by name), so a restyle is one file. Dark by default, light through `prefers-color-scheme`. Chart colours
+  are those variables, never fixed hex values. The home page's headline numbers are read from the result files like the
+  charts, not typed in.
+- `components/Nav.tsx` is the only client component outside the live view; every results chart is server-rendered SVG.

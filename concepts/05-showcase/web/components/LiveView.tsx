@@ -15,9 +15,7 @@ const STATUS_TEXT: Record<Status, string> = {
 };
 
 type Stats = {
-  status: Status;
   events: string;
-  speed: string;
   drops: number;
   fills: number;
   pos: string;
@@ -25,7 +23,6 @@ type Stats = {
   sp: number;
   inv: number;
   fee: number;
-  quotes: string;
 };
 
 export default function LiveView() {
@@ -47,9 +44,7 @@ export default function LiveView() {
       if (!t || !h) return;
       const wall = Math.max(t.wall / 1e9, 1e-9);
       setStats({
-        status: store.status,
-        events: Math.round((t.qu + t.tr) / wall).toLocaleString() + " /s",
-        speed: "×" + h.speed,
+        events: Math.round((t.qu + t.tr) / wall).toLocaleString("en-US") + " /s",
         drops: t.drop,
         fills: t.nf,
         pos: (t.pos * h.lot_btc).toFixed(3) + " BTC",
@@ -57,7 +52,6 @@ export default function LiveView() {
         sp: t.sp,
         inv: t.inv,
         fee: t.fee,
-        quotes: t.qu.toLocaleString(),
       });
     }, 250);
     return () => {
@@ -71,30 +65,42 @@ export default function LiveView() {
 
   return (
     <div className="mx-auto flex h-[calc(100vh-56px)] max-w-[1500px] flex-col gap-3 p-3">
-      <div className="flex flex-wrap items-center gap-x-8 gap-y-2 rounded-lg border border-line bg-panel px-4 py-3">
-        <div className="flex items-center gap-2">
-          <span
-            className={`inline-block h-2.5 w-2.5 rounded-full ${status === "running" ? "bg-buy" : status === "finished" ? "bg-accent" : "bg-muted"}`}
-            aria-hidden
-          />
-          <span className="text-sm font-medium">{STATUS_TEXT[status]}</span>
+      <div className="card flex flex-wrap items-center gap-x-10 gap-y-2.5 px-5 py-3">
+        <div className="min-w-[260px] max-w-[520px]">
+          <div className="flex items-center gap-2.5">
+            <span
+              className={`inline-block h-2.5 w-2.5 rounded-full ${status === "running" ? "live-dot bg-buy" : status === "finished" ? "bg-accent" : "bg-muted"}`}
+              aria-hidden
+            />
+            <span className="text-sm font-semibold">{STATUS_TEXT[status]}</span>
+          </div>
         </div>
-        {hello ? (
-          <span className="text-xs text-muted">
-            {hello.file} · {hello.cpu.replace(/\(R\)|\(TM\)| with Radeon Graphics/g, "")} · replay ×{hello.speed} · signal weight β {hello.config.beta}, entry
-            tolerance {hello.config.tolerance} ticks · {hello.config.fee_bps} bp fee · {hello.config.latency_ms} ms latency
-          </span>
-        ) : null}
-        <div className="ml-auto grid grid-cols-4 gap-x-8 gap-y-1 sm:grid-cols-8">
-          <Stat label="Equity" value={stats ? usd(stats.eq) : "–"} tone={stats ? (stats.eq >= 0 ? "buy" : "sell") : undefined} />
+        <Stat big label="Equity" value={stats ? usd(stats.eq) : "–"} tone={stats ? (stats.eq >= 0 ? "buy" : "sell") : undefined} />
+        <div className="ml-auto grid grid-cols-3 gap-x-9 gap-y-1 sm:grid-cols-6">
           <Stat label="Spread" value={stats ? usd(stats.sp) : "–"} />
           <Stat label="Inventory" value={stats ? usd(stats.inv) : "–"} />
           <Stat label="Fees" value={stats ? usd(-stats.fee) : "–"} />
           <Stat label="Position" value={stats?.pos ?? "–"} />
           <Stat label="Fills" value={stats ? String(stats.fills) : "–"} />
           <Stat label="Events" value={stats?.events ?? "–"} />
-          <Stat label="Frames dropped" value={stats ? String(stats.drops) : "–"} />
         </div>
+          {hello ? (
+
+            <div className="flex w-full flex-wrap gap-1.5">
+              {[
+                hello.file,
+                `replay ×${hello.speed}`,
+                `β ${hello.config.beta}`,
+                `entry tolerance ${hello.config.tolerance} ticks`,
+                `${hello.config.fee_bps} bp fee`,
+                `${hello.config.latency_ms} ms latency`,
+              ].map((c) => (
+                <span key={c} className="mono rounded-md border border-line bg-bg/40 px-2 py-0.5 text-[11px] text-muted">
+                  {c}
+                </span>
+              ))}
+            </div>
+          ) : null}
       </div>
 
       <div className="grid min-h-0 flex-1 grid-cols-12 grid-rows-[1fr_1fr] gap-3">
@@ -114,9 +120,9 @@ export default function LiveView() {
           <CanvasPanel store={store} draw={drawLatency} label="Latency of the strategy step" />
         </Panel>
       </div>
-      <p className="px-1 text-xs text-muted">
+      <p className="px-1 text-[11px] leading-relaxed text-muted">
         Replayed recorded Binance USD-M BTCUSDT data through the C++ engine; paper trading only. The display never slows the engine: if it falls behind,
-        frames are dropped and counted. Latency is the strategy step alone, data already in memory, not a full tick-to-trade.
+        frames are dropped and counted (so far: {stats?.drops ?? 0}). Latency is the strategy step alone, data already in memory, not a full tick-to-trade.
       </p>
     </div>
   );

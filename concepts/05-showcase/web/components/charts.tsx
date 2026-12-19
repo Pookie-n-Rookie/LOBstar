@@ -1,7 +1,7 @@
 // Small SVG charts, rendered on the server. Thin marks, one axis, direct labels, native hover tooltips.
 import type { ReactNode } from "react";
 
-export const COLORS = { gray: "#8a94a0", orange: "#d9822b", blue: "#4c8dff", green: "#3fb27f", red: "#e5604d" };
+export const COLORS = { gray: "var(--muted)", orange: "var(--warn)", blue: "var(--accent)", green: "var(--buy)", red: "var(--sell)" };
 
 function niceTicks(lo: number, hi: number, n = 5): number[] {
   if (hi === lo) return [lo];
@@ -55,7 +55,7 @@ export function Bars({ items, fmt = (v) => String(v), height = 260, yLabel, aria
         const top = Math.min(y(it.value), y(0)), hgt = Math.max(2, Math.abs(y(it.value) - y(0)));
         return (
           <g key={it.label}>
-            <rect x={cx - bw / 2} y={top} width={bw} height={hgt} rx={3} fill={it.color ?? COLORS.blue}>
+            <rect x={cx - bw / 2} y={top} width={bw} height={hgt} rx={5} fill={it.color ?? COLORS.blue}>
               <title>{it.tip ?? `${it.label}: ${fmt(it.value)}`}</title>
             </rect>
             <text x={cx} y={it.value >= 0 ? top - 6 : top + hgt + 14} fontSize={12} fill="var(--ink)" textAnchor="middle" className="num">
@@ -91,6 +91,16 @@ export function Lines({ series, xLabels, fmt = (v) => String(v), height = 260, y
   const xmin = numeric ? Math.min(...xsAll) : 0, xmax = numeric ? Math.max(...xsAll) : (xLabels?.length ?? 1) - 1;
   const x = (v: number) => f.L + ((v - xmin) / (xmax - xmin || 1)) * (f.w - f.L - f.R);
   const xticks = numeric ? niceTicks(xmin, xmax, 6) : (xLabels ?? []).map((_, i) => i);
+  // End-of-line labels: keep them at least 13 px apart so close series stay readable.
+  const ends = series
+    .map((s) => {
+      const pts = s.ys.map((v, i) => (v === null ? null : { x: x(numeric ? s.xs![i] : i), y: y(v) }));
+      return { name: s.name, last: [...pts].reverse().find(Boolean) ?? null };
+    })
+    .filter((e) => e.last)
+    .sort((a, b) => a.last!.y - b.last!.y);
+  const labelY = new Map<string, number>();
+  ends.forEach((e, i) => labelY.set(e.name, i && e.last!.y < labelY.get(ends[i - 1].name)! + 13 ? labelY.get(ends[i - 1].name)! + 13 : e.last!.y));
   return (
     <svg viewBox={`0 0 ${f.w} ${f.h}`} role="img" aria-label={ariaLabel} className="w-full">
       <Axes f={f} y={y} ticks={niceTicks(lo, hi)} fmt={fmt} yLabel={yLabel} />
@@ -121,7 +131,7 @@ export function Lines({ series, xLabels, fmt = (v) => String(v), height = 260, y
                 )
               : null}
             {last ? (
-              <text x={last[0] + 8} y={last[1]} fontSize={11} fill="var(--ink)" dominantBaseline="middle">
+              <text x={last[0] + 8} y={labelY.get(s.name) ?? last[1]} fontSize={11} fill="var(--ink)" dominantBaseline="middle">
                 {s.name}
               </text>
             ) : null}
@@ -132,11 +142,11 @@ export function Lines({ series, xLabels, fmt = (v) => String(v), height = 260, y
   );
 }
 
-export function Card({ title, note, children }: { title: string; note?: ReactNode; children: ReactNode }) {
+export function Card({ title, note, children, wide }: { title: string; note?: ReactNode; children: ReactNode; wide?: boolean }) {
   return (
-    <section className="rounded-lg border border-line bg-panel p-5">
-      <h3 className="text-sm font-semibold">{title}</h3>
-      {note ? <p className="mt-1 mb-3 text-xs text-muted">{note}</p> : <div className="mb-3" />}
+    <section className={`card p-5 ${wide ? "lg:col-span-2" : ""}`}>
+      <h3 className="text-[15px] font-semibold">{title}</h3>
+      {note ? <p className="mt-1.5 mb-4 text-xs leading-relaxed text-muted">{note}</p> : <div className="mb-4" />}
       {children}
     </section>
   );

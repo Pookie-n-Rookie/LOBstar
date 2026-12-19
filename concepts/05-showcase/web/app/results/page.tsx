@@ -9,8 +9,9 @@ const fix = (d: number) => (v: number) => v.toFixed(d);
 
 function Section({ title, lead, children }: { title: string; lead: string; children: React.ReactNode }) {
   return (
-    <section className="mt-14">
-      <h2 className="text-2xl font-bold tracking-tight">{title}</h2>
+    <section className="mt-16">
+      <p className="eyebrow text-accent">{title === "Signal research" ? "Part 1" : "Part 2"}</p>
+      <h2 className="mt-1 text-2xl font-bold tracking-tight">{title}</h2>
       <p className="mt-2 max-w-3xl text-muted">{lead}</p>
       <div className="mt-6 grid gap-4 lg:grid-cols-2">{children}</div>
     </section>
@@ -59,7 +60,7 @@ export default function Results() {
   });
   const betas = [...new Set(tune.map((t) => t.beta))].sort();
   const tuneSeries: Series[] = betas.map((b, i) => {
-    const pts = tune.filter((t) => t.beta === b).sort((p, q) => q.tol - p.tol);
+    const pts = tune.filter((t) => t.beta === b).sort((p, q) => p.tol - q.tol);
     return { name: `β ${b}`, color: [COLORS.blue, COLORS.orange, COLORS.gray][i % 3], xs: pts.map((p) => p.tol), ys: pts.map((p) => p.eq) };
   });
 
@@ -73,7 +74,8 @@ export default function Results() {
 
   return (
     <main className="mx-auto max-w-6xl px-6 py-12">
-      <h1 className="text-4xl font-bold tracking-tight">Results</h1>
+      <p className="eyebrow text-accent">Measured results</p>
+      <h1 className="mt-2 text-4xl font-bold tracking-tight">Results</h1>
       <p className="mt-3 max-w-3xl text-lg text-muted">
         Everything here is read from the saved result files, nothing is typed in by hand. Data: Binance USD-M futures BTCUSDT, June 2023 (public history, used for research only).
         Parameters were chosen on earlier days; the numbers below are from three later days that were not used to choose anything.
@@ -102,7 +104,7 @@ export default function Results() {
                 label: b.lo.toFixed(1),
                 value: b.mean_move_ticks,
                 color: b.mean_move_ticks >= 0 ? COLORS.green : COLORS.red,
-                tip: `imbalance ${b.lo} to ${b.hi}: ${b.mean_move_ticks.toFixed(2)} ticks (${b.rows.toLocaleString()} samples)`,
+                tip: `imbalance ${b.lo} to ${b.hi}: ${b.mean_move_ticks.toFixed(2)} ticks (${b.rows.toLocaleString("en-US")} samples)`,
               }))}
             />
           </Card>
@@ -182,7 +184,7 @@ export default function Results() {
             </Card>
           ) : null}
           {headline ? (
-            <Card title="Speed of the strategy step" note="Signal update, decision and order handling per quote update, data already in memory. Not a tick-to-trade figure.">
+            <Card wide title="Speed of the strategy step" note="Signal update, decision and order handling per quote update, data already in memory. Not a tick-to-trade figure.">
               <table className="num w-full text-sm">
                 <thead className="text-left text-xs text-muted">
                   <tr><th className="pb-2 font-normal">Day</th><th className="pb-2 text-right font-normal">median</th><th className="pb-2 text-right font-normal">p99</th><th className="pb-2 text-right font-normal">p99.9</th><th className="pb-2 text-right font-normal">updates</th></tr>
@@ -195,7 +197,7 @@ export default function Results() {
                         <td className="text-right">{d.decision_ns.p50.toFixed(0)} ns</td>
                         <td className="text-right">{d.decision_ns.p99.toFixed(0)} ns</td>
                         <td className="text-right">{d.decision_ns.p999.toFixed(0)} ns</td>
-                        <td className="text-right">{d.decision_ns.samples.toLocaleString()}</td>
+                        <td className="text-right">{d.decision_ns.samples.toLocaleString("en-US")}</td>
                       </tr>
                     ) : null,
                   )}
@@ -206,7 +208,7 @@ export default function Results() {
         </Section>
       ) : null}
 
-      <section className="mt-14 rounded-lg border border-line bg-panel p-6">
+      <section className="card mt-16 p-6">
         <h2 className="text-lg font-bold">Limits, stated plainly</h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-muted">
           <li>Three test days, one instrument, one quiet month. Nothing here is statistically significant.</li>
