@@ -47,21 +47,28 @@ sequenceDiagram
   the hot path is unchanged. The lock-free queue is the one planned in concept 02.
 - **Transport:** a WebSocket on localhost, one JSON or binary frame per snapshot. Frames
   are for display only; nothing is read back by the engine.
-- **Browser:** plain JavaScript modules and Canvas, no build step, no external services,
-  works offline. Rendering is driven by `requestAnimationFrame` and interpolates between
-  frames, so the display stays smooth at a lower update rate.
-- **Results dashboard:** reads the JSON files that concepts 03 and 04 write
-  (`results.json`, and later the strategy results). It needs no engine running.
+- **Frontend:** a Next.js app (App Router, React, TypeScript, Tailwind) that lives in this
+  repository at `concepts/05-showcase/web/`, separate from any other site. It has two kinds of page:
+  - *Live view* (local only): the book ladder, price chart and latency histogram are drawn on
+    `<canvas>` from a `requestAnimationFrame` loop that reads the latest frame from a ref.
+    **Frames never go through React state**, because dozens of updates a second would
+    re-render the tree and stutter. React only lays out the panels, controls and labels.
+    Rendering interpolates between frames so the display stays smooth at a lower rate.
+  - *Results dashboard*: server-rendered pages that read the JSON files that concepts 03 and 04
+    write (`results.json`, and later the strategy results). It needs no engine running and can
+    be built as a static export.
+- **Bridge:** a small separate process (not part of Next.js) that reads frames from the engine
+  and serves them on a localhost WebSocket.
 
 ## 3. One command
 
 ```
-python demo/run.py            # starts the engine on a recorded day, the bridge, and opens the browser
+python demo/run.py            # starts the engine on a recorded day, the bridge and the web app, opens the browser
 python demo/run.py --results  # dashboard only
 ```
 
-The launcher checks that the data and the built binaries exist and says exactly what to
-do if not.
+Needs Node.js (LTS) for the web app. The launcher checks that the data, the built binaries and
+Node exist, and says exactly what to do if not.
 
 ## 4. Design rules
 
@@ -77,9 +84,11 @@ do if not.
 
 ```
 demo/run.py                 launcher
-demo/bridge/                WebSocket side thread or process
-demo/web/index.html         live view
-demo/web/dashboard.html     results dashboard
-demo/web/js/*.js            book ladder, charts, histogram, signal gauge
+demo/bridge/                WebSocket bridge process
+concepts/05-showcase/web/   Next.js app
+  app/live/                 live view (local only)
+  app/results/              results dashboard (static-exportable)
+  components/canvas/        book ladder, price chart, latency histogram (canvas, ref-driven)
+  lib/                      frame decoding, loading the findings JSON
 include/lobstar/snapshot.hpp   fixed-size snapshot struct (engine side)
 ```

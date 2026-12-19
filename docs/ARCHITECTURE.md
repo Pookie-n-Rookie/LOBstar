@@ -125,7 +125,7 @@ flowchart LR
     subgraph SIDE[Side thread]
         Q --> S[Frame encoder]
     end
-    S -->|local WebSocket| UI[Browser<br/>Canvas, no build step]
+    S -->|local WebSocket| UI[Browser<br/>Next.js app, canvas drawing]
     RESJ[(results JSON<br/>from concepts 03 and 04)] --> UI
 ```
 
