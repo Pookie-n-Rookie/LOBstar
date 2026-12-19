@@ -1,0 +1,3 @@
+add_executable(toolchain_check main.cpp)
+target_link_libraries(toolchain_check PRIVATE lobstar_options)
+add_test(NAME toolchain_check COMMAND toolchain_check)

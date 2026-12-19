@@ -1,0 +1,32 @@
+# Build output
+build/
+cmake-build-*/
+.cache/
+compile_commands.json
+
+# Learning docs (personal study material, not committed)
+**/learn.md
+docs/learn/
+learn/
+
+# Recorded market data and generated results (large / reproducible)
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+
+# graphify: keep the graph, ignore local-only files
+graphify-out/manifest.json
+graphify-out/cost.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
