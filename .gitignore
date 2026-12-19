@@ -30,3 +30,6 @@ graphify-out/cache/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Excalidraw sources (the exported architecture.png files are committed)
+*.excalidraw

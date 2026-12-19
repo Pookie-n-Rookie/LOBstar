@@ -43,13 +43,12 @@ fee, so **the market maker does not make a meaningful profit**. Numbers are from
 
 ## What is in it
 
-Five steps, each building on the one before. Each folder has an `architecture.png` (with its editable `.excalidraw`)
+Five steps, each building on the one before. Each folder has an `architecture.png`
 and a `learn.md` (the same ideas from a plain-language start). Click a step name to see its diagram.
 
 <p align="center">
   <img src="docs/images/architecture.png" alt="LOBstar architecture" width="100%">
 </p>
-<p align="center"><sub>Architecture. Editable source: <a href="docs/lobstar-architecture.excalidraw"><code>docs/lobstar-architecture.excalidraw</code></a></sub></p>
 
 | Step | What it does |
 |---|---|
@@ -273,8 +272,8 @@ them, and do not build a commercial product on them.
 
 ## Docs
 
-- [Architecture diagram](docs/images/architecture.png) (editable: `docs/lobstar-architecture.excalidraw`)
-- Per concept: `architecture.png` (editable `architecture.excalidraw`) for how it is built and `learn.md` for the ideas
+- [Architecture diagram](docs/images/architecture.png)
+- Per concept: `architecture.png` for how it is built and `learn.md` for the ideas
   from the ground up, in each `concepts/` folder
 - [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
   [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
