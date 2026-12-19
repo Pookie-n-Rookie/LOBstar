@@ -2,7 +2,9 @@
 
 A small, honest, measured trading-engine lab: a fast C++ limit order book, a deterministic
 replay engine with cycle-level latency measurement, a signal-research layer, and a
-market-making backtest. Built to show both quant-developer and quant-researcher skills.
+market-making backtest, with every stage measured.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagrams.
 
 > Status: scaffolding. Numbers and results will be added as each concept is finished.
 

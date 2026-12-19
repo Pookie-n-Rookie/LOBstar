@@ -24,6 +24,7 @@ __pycache__/
 # graphify: keep the graph, ignore local-only files
 graphify-out/manifest.json
 graphify-out/cost.json
+graphify-out/cache/
 
 # Editors / OS
 .vscode/
