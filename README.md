@@ -6,7 +6,26 @@ market-making backtest, with every stage measured.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagrams.
 
-> Status: scaffolding. Numbers and results will be added as each concept is finished.
+> Status: concept 01 (order book) is implemented, tested and benchmarked. Concepts 02 to 04
+> are designed (see each folder's `ARCHITECTURE.md`) but not built yet.
+
+## Results so far
+
+Order book, AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache,
+timing overhead subtracted (details and caveats in
+[concepts/01-order-book/ARCHITECTURE.md](concepts/01-order-book/ARCHITECTURE.md)):
+
+| Operation | p50 | p99 | p99.9 |
+|---|---|---|---|
+| add (rests) | 30 ns | 150 ns | 430 ns |
+| add (matches) | 39 ns | 180 ns | 450 ns |
+| cancel | 20 ns | 39 ns | 110 ns |
+
+About 40 million operations per second in an untimed pass. These are internal call times,
+not exchange tick-to-trade.
+
+Correctness: unit tests, differential fuzzing against a simple reference book, ASan and
+UBSan, GCC and Clang builds.
 
 ## Layout
 

@@ -1,17 +1,27 @@
-# LOBSTAR Architecture
+# LOBSTAR Architecture: System Overview
 
-Status legend: every box below is **planned** unless the README says otherwise.
+Status: every box below is **planned** unless the README says otherwise.
 Diagrams are Mermaid and render on GitHub and in VS Code.
+
+Each concept has its own detailed architecture next to its code:
+
+| Folder | Detailed architecture |
+|---|---|
+| `concepts/00-toolchain` | [build and flags smoke test](../concepts/00-toolchain/ARCHITECTURE.md) |
+| `concepts/01-order-book` | [order book, pool, matching, reference book](../concepts/01-order-book/ARCHITECTURE.md) |
+| `concepts/02-replay-latency` | [replay, parser, timing, histograms, later the queue](../concepts/02-replay-latency/ARCHITECTURE.md) |
+| `concepts/03-signal-research` | [signal research pipeline (Python)](../concepts/03-signal-research/ARCHITECTURE.md) |
+| `concepts/04-market-making` | [strategy, risk, exchange simulator, PnL](../concepts/04-market-making/ARCHITECTURE.md) |
 
 ## 1. Hot path: from market data to orders
 
-One deterministic pipeline. Every arrow is timestamped with the CPU cycle counter,
+One deterministic pipeline. Every stage is timestamped with the CPU cycle counter,
 so latency can be reported per stage.
 
 ```mermaid
 flowchart LR
     subgraph SRC[Market data]
-        REC[(Recorded files<br/>Binance public feed)]
+        REC[(Recorded files<br/>public feed)]
         GEN[Synthetic generator]
     end
 
@@ -20,7 +30,7 @@ flowchart LR
 
     subgraph ENG[C++ engine]
         REP[Replay<br/>deterministic clock] --> PAR[Parser<br/>zero-copy, no allocation]
-        PAR --> BOOK[Order book<br/>tick-indexed levels,<br/>O1 add / cancel / modify]
+        PAR --> BOOK[Order book<br/>tick-indexed levels]
         BOOK --> FEAT[Feature calculator<br/>imbalance, microprice, OFI]
         FEAT --> STRAT[Market maker<br/>fair value + inventory skew]
         STRAT --> RISK[Risk checks<br/>position and loss limits]
@@ -42,7 +52,7 @@ flowchart LR
 ## 2. Research loop (offline, Python)
 
 Nothing here runs on the hot path. The engine writes data, Python analyses it,
-and the winning signal parameters are fed back into the strategy.
+and the fitted signal parameters are fed back into the strategy.
 
 ```mermaid
 flowchart TB
@@ -57,70 +67,25 @@ flowchart TB
     NOTE --> REPORT
 ```
 
-## 3. Threading model
-
-Single symbol first. The queue is the only thing the threads share.
+## 3. Which concept owns which part
 
 ```mermaid
 flowchart LR
-    subgraph T1[Thread 1 - pinned core A]
-        FH[Feed handler<br/>read + parse]
-    end
-    Q{{SPSC ring buffer<br/>lock-free, power-of-two size}}
-    subgraph T2[Thread 2 - pinned core B]
-        BK[Book update] --> ST[Strategy] --> OUT[Order out]
-    end
-    FH -->|release store tail| Q
-    Q -->|acquire load tail| BK
-    METR[(Per-thread metrics<br/>merged after the run)]
-    FH -.-> METR
-    OUT -.-> METR
+    C01[01 order book] --> C02[02 replay and latency]
+    C02 --> C03[03 signal research]
+    C01 --> C04[04 market making]
+    C03 --> C04
+    C02 --> C04
+    C00[00 toolchain] -.shared build flags.-> C01
+    C00 -.-> C02
+    C00 -.-> C04
 ```
 
-The queue and threading are a later phase. Version one runs single-threaded so the
-order book can be verified first.
-
-## 4. Order book internals
-
-```mermaid
-flowchart TB
-    subgraph SIDE[Each side: bids and asks]
-        LV[Price levels array<br/>index = price - base / tick]
-        BM[Bitmap of non-empty levels<br/>best price in a few instructions]
-        FIFO[Per-level FIFO<br/>intrusive list, oldest first]
-    end
-    POOL[Order pool<br/>preallocated slots, free list]
-    IDX[Order ID table<br/>id to slot, O1 cancel]
-
-    LV --> FIFO
-    BM --> LV
-    FIFO --> POOL
-    IDX --> POOL
-```
-
-## 5. Concept folders to components
-
-| Folder | Components |
-|---|---|
-| `concepts/00-toolchain` | Build and flags smoke test |
-| `concepts/01-order-book` | Order book, order pool, reference book, fuzz tests |
-| `concepts/02-replay-latency` | Replay, parser, timing, histograms |
-| `concepts/03-signal-research` | Feature analysis, regression, plots (Python) |
-| `concepts/04-market-making` | Strategy, risk checks, exchange simulator, PnL and markout |
-
-## 6. Correctness and honesty rules
-
-```mermaid
-flowchart LR
-    FAST[Fast order book] --> DIFF{Same book state<br/>and fills?}
-    REFB[Tiny reference book<br/>std::map] --> DIFF
-    OPS[Millions of random<br/>operations] --> FAST
-    OPS --> REFB
-    DIFF -->|yes| OK[Pass]
-    DIFF -->|no| FAIL[Fail with seed to reproduce]
-```
+## 4. Rules shared by every concept
 
 - Signals are fitted on earlier data and reported on later data only.
 - Fills are conservative: a fill needs real traded volume past your queue position.
 - Fees and latency are always applied.
+- The fast order book is always checked against a simple reference implementation.
 - Reported latency is internal (parse to decision) on one machine, not exchange tick-to-trade.
+- Only measured numbers go in the README, together with the CPU and flags used.
