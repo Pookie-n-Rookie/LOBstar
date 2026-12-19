@@ -1,7 +1,8 @@
 # LOBSTAR Architecture: System Overview
 
-Status: every box below is **planned** unless the README says otherwise.
-Diagrams are Mermaid and render on GitHub and in VS Code.
+Status: concepts 01 (order book) and 02 (replay and latency) are implemented; the lock-free
+queue in 02 and concepts 03 and 04 are still planned. Each concept's own document says
+exactly what is built. Diagrams are Mermaid and render on GitHub and in VS Code.
 
 Each concept has its own detailed architecture next to its code:
 
@@ -9,7 +10,7 @@ Each concept has its own detailed architecture next to its code:
 |---|---|
 | `concepts/00-toolchain` | [build and flags smoke test](../concepts/00-toolchain/ARCHITECTURE.md) |
 | `concepts/01-order-book` | [order book, pool, matching, reference book](../concepts/01-order-book/ARCHITECTURE.md) |
-| `concepts/02-replay-latency` | [replay, parser, timing, histograms, later the queue](../concepts/02-replay-latency/ARCHITECTURE.md) |
+| `concepts/02-replay-latency` | [event files, replay, timing, histograms, level-2 adapter; queue still planned](../concepts/02-replay-latency/ARCHITECTURE.md) |
 | `concepts/03-signal-research` | [signal research pipeline (Python)](../concepts/03-signal-research/ARCHITECTURE.md) |
 | `concepts/04-market-making` | [strategy, risk, exchange simulator, PnL](../concepts/04-market-making/ARCHITECTURE.md) |
 

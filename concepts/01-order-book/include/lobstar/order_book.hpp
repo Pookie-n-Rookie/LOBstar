@@ -59,6 +59,7 @@ class OrderBook {
   std::uint64_t qty_at(Side side, Price price) const noexcept;
   std::size_t order_count() const noexcept { return pool_.used(); }
   bool contains(OrderId id) const noexcept { return index_.find(id) != kNil; }
+  bool price_in_window(Price p) const noexcept { return in_range(p); }
 
   // Trades produced since the last clear_trades(), in execution order.
   const std::vector<Trade>& trades() const noexcept { return trades_; }

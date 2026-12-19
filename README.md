@@ -6,7 +6,8 @@ market-making backtest, with every stage measured.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagrams.
 
-> Status: concept 01 (order book) is implemented, tested and benchmarked. Concepts 02 to 04
+> Status: concept 01 (order book) and concept 02 (replay and latency measurement) are
+> implemented, tested and measured. The lock-free queue (part of 02) and concepts 03 and 04
 > are designed (see each folder's `ARCHITECTURE.md`) but not built yet.
 
 ## Results so far
@@ -24,8 +25,38 @@ timing overhead subtracted (details and caveats in
 About 40 million operations per second in an untimed pass. These are internal call times,
 not exchange tick-to-trade.
 
-Correctness: unit tests, differential fuzzing against a simple reference book, ASan and
-UBSan, GCC and Clang builds.
+Replay engine, 2,000,000 synthetic order-level events, same machine, thread pinned (full
+table, method and caveats in
+[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md)):
+
+| Stage | p50 | p99 | p99.9 |
+|---|---|---|---|
+| apply to book | 30 ns | 341 ns | 620 ns |
+| whole pipeline (decode, apply, touch, features) | 60 ns | 370 ns | 692 ns |
+
+About 21 million events per second. Timer resolution is about 10 ns, and worst-case values
+(a millisecond or more) come from the virtual machine pausing the thread.
+
+Real data: 45 seconds of live public Binance.US depth and trades were recorded, converted,
+and replayed. The final best bid and ask (price and size) match an independent Python
+reconstruction exactly.
+
+Correctness: unit tests, differential fuzzing against a simple reference book, replay
+checked against that reference book, deliberate-breakage checks on the tests themselves,
+ASan and UBSan, GCC and Clang builds.
+
+## Try it
+
+```bash
+# build (see above), then:
+build/concepts/02-replay-latency/gen_events data/l3.lobev 2000000 1        # synthetic stream
+build/concepts/02-replay-latency/replay_tool data/l3.lobev --repeat 3 --pin 2
+
+pip install websockets
+python scripts/record_feed.py --symbol BTCUSDT --seconds 300 --out data/btc.jsonl   # public feed
+python scripts/convert_feed.py data/btc.jsonl data/btc.lobev --tick 0.1 --window 20000
+build/concepts/02-replay-latency/replay_tool data/btc.lobev --repeat 200
+```
 
 ## Layout
 
