@@ -4,8 +4,7 @@ cmake-build-*/
 .cache/
 compile_commands.json
 
-# Learning docs (personal study material, not committed)
-**/learn.md
+# Scratch learning folders (the per-concept learn.md files ARE committed)
 docs/learn/
 learn/
 

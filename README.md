@@ -1,4 +1,4 @@
-# LOBSTAR
+# LOBstar
 
 I built a small trading-engine lab to learn how these systems actually work and to measure them honestly:
 a fast C++ limit order book, a deterministic replay engine with cycle-level latency timing, a signal study
@@ -147,6 +147,9 @@ do not redistribute them, and do not build a commercial product on them.
 | `demo/` | `run.py`: one command to start the engine, the bridge and the web app |
 | `scripts/` | Data download, recorder and converters |
 | `data/`, `results/` | Recorded market data and outputs (not committed) |
+
+Each concept folder has an `ARCHITECTURE.md` (how it is built, with diagrams and measured results) and a `learn.md`
+(the same ideas from a plain-language start to the details, with a quiz and a code map).
 
 ## Build (WSL2 Ubuntu)
 

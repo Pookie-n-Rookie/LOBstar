@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Ladder, Wordmark } from "@/components/Logo";
 import { loadExperiments, loadSignal } from "@/lib/findings";
 
 const parts = [
@@ -25,28 +26,34 @@ export default function Home() {
   if (strict !== undefined) tiles.push([usd(strict), "signal on, strict", "same days, same zero fees: small, and fees erase it"]);
 
   return (
-    <main className="mx-auto max-w-5xl px-6 pt-20 pb-16">
-      <p className="eyebrow text-accent">Low-latency trading engine lab</p>
-      <h1 className="mt-4 text-5xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
-        Built in C++.
-        <br />
-        <span className="bg-gradient-to-r from-accent to-buy bg-clip-text text-transparent">Measured, not claimed.</span>
-      </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-        An order book, a replay engine, a signal study and a market maker, each checked against real recorded data. A C++ engine does the work; this page
-        only displays it.
-      </p>
-      <div className="mt-9 flex flex-wrap gap-3">
-        <Link href="/live" className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110">
-          Open the live engine
-        </Link>
-        <Link href="/results" className="card px-6 py-3 text-sm font-semibold transition hover:border-line2">
-          See the results
-        </Link>
-      </div>
+    <main className="mx-auto max-w-6xl px-6 pt-16 pb-16">
+      <section className="grid items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
+        <div>
+          <p className="eyebrow text-accent">A low-latency trading engine lab</p>
+          <h1 className="mt-5 text-[84px] leading-[0.95] sm:text-[112px]">
+            <Wordmark />
+          </h1>
+          <p className="mt-6 text-2xl font-medium leading-snug tracking-tight">
+            Built in C++. <span className="text-muted">Measured, not claimed.</span>
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
+            An order book, a replay engine, a signal study and a market maker, each checked against real recorded data. The C++ engine does the work; this
+            page only displays it.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/live" className="rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-bg shadow-lg shadow-accent/20 transition hover:brightness-110">
+              Open the live engine
+            </Link>
+            <Link href="/results" className="card px-6 py-3 text-sm font-semibold transition hover:border-line2">
+              See the results
+            </Link>
+          </div>
+        </div>
+        <Ladder />
+      </section>
 
       {tiles.length ? (
-        <div className="mt-14 grid gap-3 sm:grid-cols-3">
+        <div className="mt-16 grid gap-3 sm:grid-cols-3">
           {tiles.map(([v, l, d]) => (
             <div key={l} className="card p-5">
               <div className="num mono text-3xl font-semibold">{v}</div>

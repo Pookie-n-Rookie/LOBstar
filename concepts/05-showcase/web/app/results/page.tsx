@@ -1,7 +1,7 @@
 import ResultsView from "@/components/ResultsView";
 import { loadExperiments, loadSignal, slimExperiments } from "@/lib/findings";
 
-export const metadata = { title: "LOBSTAR · Results" };
+export const metadata = { title: "LOBstar · Results" };
 
 export default function Results() {
   const exp = loadExperiments();

@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LOBSTAR",
+  title: "LOBstar",
   description: "A small, honest, measured trading-engine lab: live engine view and results.",
 };
 

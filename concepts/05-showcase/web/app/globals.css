@@ -103,3 +103,15 @@ canvas {
 @media (prefers-reduced-motion: reduce) {
   .live-dot { animation: none; }
 }
+
+@keyframes ladder {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.62); opacity: 0.7; }
+}
+.ladder-bar {
+  transform-origin: right center;
+  animation: ladder 2.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ladder-bar { animation: none; }
+}

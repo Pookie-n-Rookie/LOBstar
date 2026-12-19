@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Mark, Wordmark } from "./Logo";
 
 const links = [
   ["/live", "Live engine"],
@@ -13,10 +14,8 @@ export default function Nav() {
     <nav className="sticky top-0 z-20 border-b border-line/80 bg-bg/70 backdrop-blur-xl">
       <div className="mx-auto flex h-14 max-w-[1500px] items-center gap-6 px-5">
         <Link href="/" className="flex items-center gap-2.5">
-          <span aria-hidden className="grid h-7 w-7 place-items-center rounded-lg bg-accent/15 text-[13px] font-black text-accent ring-1 ring-accent/30">
-            L
-          </span>
-          <span className="text-[15px] font-bold tracking-[0.18em]">LOBSTAR</span>
+          <Mark size={30} />
+          <Wordmark className="text-[19px]" />
         </Link>
         <div className="flex items-center gap-1">
           {links.map(([href, label]) => {
