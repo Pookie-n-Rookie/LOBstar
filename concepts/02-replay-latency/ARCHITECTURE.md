@@ -1,7 +1,11 @@
 # 02 Replay and Latency: Architecture
 
+[← System overview](../../docs/ARCHITECTURE.md)
+
 **Job:** feed recorded market data into the engine deterministically, and measure how
 long each stage takes in CPU cycles.
+
+**In plain words:** it plays a recorded day of market activity back through the order book exactly the same way every time, and times each step in CPU cycles. It also holds the lock-free handoff between two threads and the checks that it is correct.
 
 Status: **implemented and tested** (file format, replay engine, timing, histogram, level-2
 adapter, synthetic generators, live recorder and converter, lock-free SPSC queue and a

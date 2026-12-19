@@ -1,8 +1,12 @@
 # 01 Order Book: Architecture
 
+[← System overview](../../docs/ARCHITECTURE.md)
+
 **Job:** hold every resting order, match incoming orders by price-time priority, and
 answer "what is the best bid and ask?" in a few nanoseconds, with no heap allocation
 after startup.
+
+**In plain words:** the order book is the list of everyone waiting to buy or sell at each price. This is the fast data structure that keeps that list, matches a new order against it, and answers "what is the best price right now?" in a few nanoseconds. A deliberately simple second version is used to check it is right.
 
 Status: **implemented and tested** (unit tests, differential fuzzing, sanitizers, first benchmark).
 Version one limits: fixed price window (out-of-window prices are rejected), single product,

@@ -1,7 +1,11 @@
 # 03 Signal Research: Architecture
 
+[← System overview](../../docs/ARCHITECTURE.md)
+
 **Job:** test, with honest statistics, whether the shape of the order book predicts
 short-term price moves, and by how much. Python, offline, never on the hot path.
+
+**In plain words:** it asks one question on real data: when the book is lopsided, does the price tend to move that way next? The answer is yes, a little (rank correlation 0.38 on days never used for fitting), and far too little to pay trading fees on its own.
 
 Status: **implemented, tested and run on real data** (9 days of BTCUSDT futures). The
 features are checked against the C++ engine. The result is a measured finding, written up in

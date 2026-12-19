@@ -1,7 +1,11 @@
 # 04 Market Making: Architecture
 
+[← System overview](../../docs/ARCHITECTURE.md)
+
 **Job:** quote both sides of the book around a fair value, manage inventory and risk,
 and score the result honestly against a queue-aware simulated exchange.
+
+**In plain words:** a pretend market maker keeps a buy and a sell price in the book and tries to earn the gap, against a pretend exchange that models where its orders sit in the queue. The signal from step 3 helps it avoid bad trades. The honest result is that fees remove the small profit.
 
 Status: **implemented and measured.** Results and their limits are in `findings/FINDINGS.md`
 (short version: a measured negative result; fees decide everything).

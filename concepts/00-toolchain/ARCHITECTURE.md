@@ -1,7 +1,11 @@
 # 00 Toolchain: Architecture
 
+[← System overview](../../docs/ARCHITECTURE.md)
+
 **Job:** prove the build setup works and define the shared compile settings every other
 folder uses.
+
+**In plain words:** a one-time setup of the compiler and its settings, so that every later measurement in the project is made the same way and can be compared.
 
 ```mermaid
 flowchart LR

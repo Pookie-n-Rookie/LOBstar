@@ -1,91 +1,96 @@
-# LOBstar
+<h1 align="center">LOBstar</h1>
 
-I built a small trading-engine lab to learn how these systems actually work and to measure them honestly:
-a fast C++ limit order book, a deterministic replay engine with cycle-level latency timing, a signal study
-on real market data, a market-making backtest with a queue-aware simulator, and a local visualizer that
-shows the engine running. Every stage is measured, and where a result is disappointing I say so.
+<p align="center">
+  <b>A small, honest, measured trading-engine lab.</b><br>
+  A fast C++ limit order book, a deterministic replay engine, a signal study and a market maker, each checked against real data.
+</p>
 
-The engine is C++20. Python is used only offline, for research. System diagrams are in
-[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+<p align="center">
+  C++20 &nbsp;·&nbsp; Python (offline research) &nbsp;·&nbsp; Next.js (visualizer) &nbsp;·&nbsp; paper trading only &nbsp;·&nbsp; free public data
+</p>
 
-> Status: all five concepts are built, tested and measured: the order book (01), replay and latency
-> (02, including a lock-free queue checked with ThreadSanitizer), signal research on real data (03),
-> market making (04) and the local demo (05: a live engine view and a results dashboard in Next.js). I have
-> run the demo end to end on Windows with the engine inside WSL2; I have not tried macOS or native Linux.
+<p align="center">
+  <img src="docs/images/home.png" alt="LOBstar home page" width="880">
+</p>
 
-## What I measured
+I built this to learn how low-latency trading systems actually work, and to **measure** each part instead of just
+claiming it is fast or profitable. Where a result is disappointing, the README says so.
 
-Order book on an AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache, timing
-overhead subtracted (details and caveats in
-[concepts/01-order-book/ARCHITECTURE.md](concepts/01-order-book/ARCHITECTURE.md)):
+**Contents:**
+[Highlights](#highlights) ·
+[What is in it](#what-is-in-it) ·
+[Quick start](#quick-start) ·
+[The demo](#the-demo) ·
+[Detailed results](#detailed-results) ·
+[Layout](#layout) ·
+[Data](#data) ·
+[Limits](#limits-i-want-to-be-upfront-about) ·
+[Docs](#docs)
 
-| Operation | p50 | p99 | p99.9 |
-|---|---|---|---|
-| add (rests) | 30 ns | 150 ns | 430 ns |
-| add (matches) | 39 ns | 180 ns | 450 ns |
-| cancel | 20 ns | 39 ns | 110 ns |
+## Highlights
 
-That is about 40 million operations per second in an untimed pass. These are internal call times, not
-exchange tick-to-trade.
-
-Replay engine on 2,000,000 synthetic order-level events, same machine, thread pinned (full table, method
-and caveats in [concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md)):
-
-| Stage | p50 | p99 | p99.9 |
-|---|---|---|---|
-| apply to book | 30 ns | 341 ns | 620 ns |
-| whole pipeline (decode, apply, touch, features) | 60 ns | 370 ns | 692 ns |
-
-About 21 million events per second. The timer resolves about 10 ns, and the worst cases (a millisecond or
-more) come from the virtual machine pausing the thread, not from my code.
-
-I recorded 45 seconds of live public Binance.US depth and trades, converted them and replayed them. The
-final best bid and ask (price and size) match an independent Python reconstruction exactly.
-
-**Signal research, real data.** I used 9 days of BTCUSDT perpetual futures (about 86 million best bid/ask
-updates), fitted on 6 days, left a gap day, and scored only on 3 later days (full write-up and limits in
-[concepts/03-signal-research/findings/FINDINGS.md](concepts/03-signal-research/findings/FINDINGS.md)):
-
-| 1 second horizon, held-out days | Result |
+| | Result |
 |---|---|
-| Book imbalance vs the next second's mid move, rank correlation | **0.38** (0.37 to 0.40 on each day) |
-| Share of variance explained (out of sample) | about 5% |
-| Expected move when the book is almost all bids / all asks | +7.0 / -6.5 ticks |
-| Typical predicted move | 2.5 ticks, about a tenth of a basis point |
+| Order book, add an order | **30 ns** median, 150 ns at p99 |
+| Replay engine, whole pipeline | about **21 million events per second** |
+| Signal on real data (held-out days) | rank correlation **0.38**, real and stable, but small |
+| Lock-free queue vs a mutex queue | about **4×** the throughput, about 5× faster handoff |
+| Market maker, three held-out days | **−$3,571** with no signal, **+$59** with the strict signal rule, **−$96** once a 1 bp fee applies |
 
-The signal is real and stable, but far smaller than a trading fee, so it is useful for choosing where to
-quote, not as a strategy on its own. The research features equal the C++ engine's features exactly on
-300,000 real updates.
+The last row is the honest one: the signal is real, but its edge (about 0.4 basis points) is smaller than a trading
+fee, so **the market maker does not make a meaningful profit**. Numbers are from an AMD Ryzen 5 5600H, GCC 13.3
+`-O3 -march=native`, WSL2.
 
-**Lock-free queue** (single producer, single consumer, two pinned threads, same machine): about 4 times
-the throughput of a mutex queue (23 against 6 million items/s) and about 5 times faster handoff at the
-median (about 133 against 665 ns). It passes ThreadSanitizer, and I checked that the sanitizer catches each
-memory ordering I deliberately weakened. A two-thread replay pipeline gives results identical to the
-single-thread replay, but it is **not** faster, because the book thread does nearly all the work. Tail
-latencies are dominated by the virtual machine's scheduler. Details in
-[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md).
+## What is in it
 
-**Market making, real data.** A passive maker on BTCUSDT perpetuals, using that signal and a simulator that
-models queue position at the best level. I chose parameters on 2 days and scored them on 3 later days (full
-write-up, charts and limits in
-[concepts/04-market-making/findings/FINDINGS.md](concepts/04-market-making/findings/FINDINGS.md)).
-**It does not make a meaningful profit**, and I report it as it is:
+Five steps, each building on the one before. Each folder has an `ARCHITECTURE.md` (how it is built) and a `learn.md`
+(the same ideas from a plain-language start).
 
-| Three held-out days, zero fees | Equity |
+| Step | What it does |
 |---|---|
-| No signal, always join the best price | -$3,571 |
-| Signal on, join unless it says no | -$404 |
-| Signal on, strict entry (chosen on the train days) | +$59 |
-| Same, with a 1 basis point maker fee | -$96 |
+| **00 Toolchain** | One set of compiler flags and sanitizer switches for everything |
+| **01 Order book** | Matches orders by price-time priority in nanoseconds, tested against a simple reference book |
+| **02 Replay and latency** | Plays recorded data back deterministically, times every stage in CPU cycles, adds a lock-free queue |
+| **03 Signal research** | Asks whether book imbalance predicts the next price move, scored only on days the model never saw |
+| **04 Market making** | A passive quoting strategy against a queue-aware simulated exchange, with fees and latency applied |
+| **05 Showcase** | A live view of the engine and a results dashboard in Next.js |
 
-The signal's value is mostly in telling the maker when not to quote. The gross edge is about 0.4 basis
-points of traded notional, so any realistic fee removes it. The fee levels are my assumptions and I have not
-verified them. The strategy step (signal, decision, order handling) takes a median of about 31 ns per
-update on this machine, with the data already in memory.
+```mermaid
+flowchart LR
+    DATA[(Recorded public<br/>market data)] --> ENG
+    subgraph ENG[C++ engine]
+        REP[Replay] --> BOOK[Order book] --> FEAT[Features] --> STRAT[Market maker] --> SIM[Simulated exchange]
+    end
+    DATA --> PY[Python research] -->|fitted signal| STRAT
+    ENG -->|snapshots, never blocking| WEB[Browser: live view]
+    ENG --> DASH[Results dashboard]
+    PY --> DASH
+```
 
-**Correctness.** Unit tests, differential fuzzing against a simple reference book, replay checked against
-that reference book, deliberate-breakage checks on the tests themselves (research code: 20 of 20 caught;
-market-making code: 35 of 35 caught), ASan and UBSan, and GCC and Clang builds.
+More diagrams and a glossary are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Quick start
+
+Build (WSL2 Ubuntu, or any Linux with GCC 13 or Clang 18, CMake and Ninja):
+
+```bash
+cmake -S . -B build -G Ninja
+cmake --build build
+ctest --test-dir build --output-on-failure
+```
+
+With sanitizers (`-DLOBSTAR_SANITIZE=ON` for ASan and UBSan, `-DLOBSTAR_TSAN=ON` for ThreadSanitizer):
+
+```bash
+cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DLOBSTAR_SANITIZE=ON
+```
+
+Try the replay engine on a synthetic stream:
+
+```bash
+build/concepts/02-replay-latency/gen_events data/l3.lobev 2000000 1
+build/concepts/02-replay-latency/replay_tool data/l3.lobev --repeat 3 --pin 2
+```
 
 ## The demo
 
@@ -95,21 +100,114 @@ python demo/run.py                       # live engine view + results (needs the
 python demo/run.py --preset permissive   # busier variant: more fills, loses money
 ```
 
-The live page shows the C++ engine replaying a recorded day: the price with my quotes and fills, my queue
-position at the best bid and ask, the signal, equity and position, and the latency of the strategy step. The
-engine never waits for the display; if the browser falls behind, frames are dropped and counted. The results
-page draws every chart from the saved result files, so nothing on it is typed in by hand.
+<p align="center">
+  <img src="docs/images/results.png" alt="LOBstar results dashboard" width="760">
+</p>
+
+The live page shows the C++ engine replaying a recorded day: the price with my quotes and fills, my queue position at
+the best bid and ask, the signal, equity and position, and the latency of the strategy step. The engine never waits
+for the display; if the browser falls behind, frames are dropped and counted. The results page draws every chart from
+the saved result files, so nothing on it is typed in by hand.
 
 It needs Node.js. On Windows the engine runs inside WSL2, and the launcher checks everything and says what is
-missing.
+missing. I have run it end to end on Windows with WSL2, and have not tried macOS or native Linux.
 
-## Try the rest
+## Detailed results
+
+<details>
+<summary><b>Order book</b>: add, match and cancel latency</summary>
+
+AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache, timing overhead subtracted (details
+and caveats in [concepts/01-order-book/ARCHITECTURE.md](concepts/01-order-book/ARCHITECTURE.md)):
+
+| Operation | p50 | p99 | p99.9 |
+|---|---|---|---|
+| add (rests) | 30 ns | 150 ns | 430 ns |
+| add (matches) | 39 ns | 180 ns | 450 ns |
+| cancel | 20 ns | 39 ns | 110 ns |
+
+About 40 million operations per second in an untimed pass. These are internal call times, not exchange tick-to-trade.
+</details>
+
+<details>
+<summary><b>Replay engine</b>: 2 million synthetic events, then real data</summary>
+
+Same machine, thread pinned (full table, method and caveats in
+[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md)):
+
+| Stage | p50 | p99 | p99.9 |
+|---|---|---|---|
+| apply to book | 30 ns | 341 ns | 620 ns |
+| whole pipeline (decode, apply, touch, features) | 60 ns | 370 ns | 692 ns |
+
+About 21 million events per second. The timer resolves about 10 ns, and the worst cases (a millisecond or more) come
+from the virtual machine pausing the thread, not from my code.
+
+I also recorded 45 seconds of live public Binance.US depth and trades, converted them and replayed them. The final
+best bid and ask (price and size) match an independent Python reconstruction exactly.
+</details>
+
+<details>
+<summary><b>Signal research</b>: does book imbalance predict the next move?</summary>
+
+9 days of BTCUSDT perpetual futures (about 86 million best bid/ask updates), fitted on 6 days, a gap day, then scored
+only on 3 later days (full write-up and limits in
+[concepts/03-signal-research/findings/FINDINGS.md](concepts/03-signal-research/findings/FINDINGS.md)):
+
+| 1 second horizon, held-out days | Result |
+|---|---|
+| Book imbalance vs the next second's mid move, rank correlation | **0.38** (0.37 to 0.40 on each day) |
+| Share of variance explained (out of sample) | about 5% |
+| Expected move when the book is almost all bids / all asks | +7.0 / −6.5 ticks |
+| Typical predicted move | 2.5 ticks, about a tenth of a basis point |
+
+The signal is real and stable, but far smaller than a trading fee, so it is useful for choosing where to quote, not as
+a strategy on its own. The research features equal the C++ engine's features exactly on 300,000 real updates.
+</details>
+
+<details>
+<summary><b>Lock-free queue</b>: against a mutex queue, and in a two-thread pipeline</summary>
+
+Single producer, single consumer, two pinned threads, same machine: about 4 times the throughput of a mutex queue (23
+against 6 million items/s) and about 5 times faster handoff at the median (about 133 against 665 ns). It passes
+ThreadSanitizer, and I checked that the sanitizer catches each memory ordering I deliberately weakened.
+
+A two-thread replay pipeline gives results identical to the single-thread replay, but it is **not** faster, because
+the book thread does nearly all the work. Tail latencies are dominated by the virtual machine's scheduler. Details in
+[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md).
+</details>
+
+<details open>
+<summary><b>Market making</b>: the honest negative result</summary>
+
+A passive maker on BTCUSDT perpetuals, using that signal and a simulator that models queue position at the best level.
+I chose parameters on 2 days and scored them on 3 later days (full write-up, charts and limits in
+[concepts/04-market-making/findings/FINDINGS.md](concepts/04-market-making/findings/FINDINGS.md)):
+
+| Three held-out days, zero fees | Equity |
+|---|---|
+| No signal, always join the best price | −$3,571 |
+| Signal on, join unless it says no | −$404 |
+| Signal on, strict entry (chosen on the train days) | +$59 |
+| Same, with a 1 basis point maker fee | −$96 |
+
+The signal's value is mostly in telling the maker when not to quote. The gross edge is about 0.4 basis points of
+traded notional, so any realistic fee removes it. The fee levels are my assumptions and I have not verified them. The
+strategy step (signal, decision, order handling) takes a median of about 31 ns per update on this machine, with the
+data already in memory.
+</details>
+
+<details>
+<summary><b>Correctness checks</b></summary>
+
+Unit tests, differential fuzzing against a simple reference book, replay checked against that reference book,
+deliberate-breakage checks on the tests themselves (research code: 20 of 20 caught; market-making code: 35 of 35
+caught), ASan and UBSan, ThreadSanitizer on the queue, and GCC and Clang builds.
+</details>
+
+## Reproduce the research
 
 ```bash
-# build (see below), then:
-build/concepts/02-replay-latency/gen_events data/l3.lobev 2000000 1        # synthetic stream
-build/concepts/02-replay-latency/replay_tool data/l3.lobev --repeat 3 --pin 2
-
 pip install websockets
 python scripts/record_feed.py --symbol BTCUSDT --seconds 300 --out data/btc.jsonl   # public feed
 python scripts/convert_feed.py data/btc.jsonl data/btc.lobev --tick 0.1 --window 20000
@@ -128,51 +226,46 @@ build/concepts/04-market-making/mm_backtest concepts/03-signal-research/findings
     data/events/2023-06-08.lobev --beta 1 --tolerance -10
 ```
 
-## Data
-
-Free, no accounts. I never commit raw data; only code and aggregate results, with the source credited.
-Binance public data files are under Binance's non-commercial data terms: use them for research and learning,
-do not redistribute them, and do not build a commercial product on them.
-
 ## Layout
 
-| Folder | Concept |
+| Folder | What is in it |
 |---|---|
 | `concepts/00-toolchain` | Build smoke test (compiler, flags, sanitizers) |
 | `concepts/01-order-book` | Order book and matching engine, tested against a reference book |
 | `concepts/02-replay-latency` | Deterministic replay, `rdtsc` timing, latency histograms, lock-free queue |
-| `concepts/03-signal-research` | Order-flow-imbalance / microprice signals, out-of-sample tests (Python) |
+| `concepts/03-signal-research` | Order-flow-imbalance and microprice signals, out-of-sample tests (Python) |
 | `concepts/04-market-making` | Market maker, queue-aware fill simulator, PnL and markout, with measured results |
 | `concepts/05-showcase` | Live engine stream and the Next.js app (live view and results dashboard) |
 | `demo/` | `run.py`: one command to start the engine, the bridge and the web app |
+| `docs/` | System overview and diagrams |
 | `scripts/` | Data download, recorder and converters |
 | `data/`, `results/` | Recorded market data and outputs (not committed) |
 
-Each concept folder has an `ARCHITECTURE.md` (how it is built, with diagrams and measured results) and a `learn.md`
-(the same ideas from a plain-language start to the details, with a quiz and a code map).
+## Data
 
-## Build (WSL2 Ubuntu)
-
-```bash
-cmake -S . -B build -G Ninja
-cmake --build build
-ctest --test-dir build --output-on-failure
-
-# with sanitizers
-cmake -S . -B build-asan -G Ninja -DCMAKE_BUILD_TYPE=Debug -DLOBSTAR_SANITIZE=ON
-```
+Free, no accounts. I never commit raw data; only code and aggregate results, with the source credited. Binance public
+data files are under Binance's non-commercial data terms: use them for research and learning, do not redistribute
+them, and do not build a commercial product on them.
 
 ## Limits I want to be upfront about
 
 - Three test days, one instrument, one quiet month. Nothing here is statistically significant.
-- The public history has only the best price level, so queue position is an approximation, and it is the
-  biggest assumption in the market-making result.
+- The public history has only the best price level, so queue position is an approximation, and it is the biggest
+  assumption in the market-making result.
 - In the replay my orders never move the market.
 - Simulated fills are conservative, and fees and latency are always applied. Fee levels are assumptions.
 - I fit signals on earlier data and report them on later data only.
 - Latency numbers are internal (parse to decision) on one machine, not exchange tick-to-trade.
-- The pipeline with two threads is exact but not faster; the lock-free queue's win shows up in the
-  micro-benchmark, not in this workload.
+- The two-thread pipeline is exact but not faster; the lock-free queue's win shows up in the micro-benchmark, not in
+  this workload.
+
+## Docs
+
+- [System overview and diagrams](docs/ARCHITECTURE.md)
+- Per concept: `ARCHITECTURE.md` for how it is built and `learn.md` for the ideas from the ground up, in each
+  `concepts/` folder
+- [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
+  [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
 
 ## What I would do next
 
