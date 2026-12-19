@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/jetbrains-mono";
 
 /* One set of tokens drives the page, the SVG charts and the canvases (draw.ts reads these by name). */
 :root {
@@ -56,7 +58,8 @@ html,
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, sans-serif;
+  font-family: "Inter Variable", ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+  font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased;
 }
 body {
@@ -71,7 +74,7 @@ body {
   font-feature-settings: "tnum";
 }
 .mono {
-  font-family: ui-monospace, SFMono-Regular, "Cascadia Code", Menlo, Consolas, monospace;
+  font-family: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 .card {
   background: linear-gradient(180deg, var(--panel-2), var(--panel));

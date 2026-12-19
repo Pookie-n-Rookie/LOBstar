@@ -4,7 +4,7 @@
 of the engine working, and a dashboard of the research and strategy results. It must be
 good to look at and must not slow the engine down.
 
-Status: **built and run end to end on the author's machine** (Windows host, engine inside WSL2): the engine streams
+Status: **built and run end to end on my machine** (Windows host, engine inside WSL2): the engine streams
 frames every 33 ms with none dropped, the bridge relays them, and the browser draws them. The live view and the
 results page were checked by screenshot after the design pass. Not tested on macOS or native Linux.
 

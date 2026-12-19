@@ -27,8 +27,20 @@ export function readTheme(): Theme {
   };
 }
 
-const FONT = "12px ui-sans-serif, system-ui, sans-serif";
-const MONO = "12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+const SANS = '"Inter Variable", ui-sans-serif, system-ui, sans-serif';
+const MONOF = '"JetBrains Mono Variable", ui-monospace, Consolas, monospace';
+const FONT = `12px ${SANS}`;
+const MONO = `11.5px ${MONOF}`;
+
+// A colour at a given opacity, usable in canvas gradients (CSS color-mix).
+const alpha = (c: string, pct: number) => `color-mix(in srgb, ${c} ${pct}%, transparent)`;
+
+function areaUnder(ctx: CanvasRenderingContext2D, color: string, top: number, bottom: number, topPct = 26) {
+  const g = ctx.createLinearGradient(0, top, 0, bottom);
+  g.addColorStop(0, alpha(color, topPct));
+  g.addColorStop(1, alpha(color, 0));
+  return g;
+}
 
 export function fmtNs(ns: number): string {
   if (ns >= 1e6) return (ns / 1e6).toFixed(1) + " ms";
@@ -57,10 +69,10 @@ export function drawBook(ctx: CanvasRenderingContext2D, w: number, h: number, s:
   const maxSize = Math.max(t.bq, t.aq, 1) * 1.15 + Math.max(t.b[3], t.a[3]);
 
   const side = (label: string, y: number, price: number, size: number, q: typeof t.b, color: string) => {
-    ctx.font = "600 13px ui-sans-serif, system-ui, sans-serif";
+    ctx.font = `600 13px ${SANS}`;
     ctx.fillStyle = color;
     ctx.fillText(label, pad, y);
-    ctx.font = "600 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+    ctx.font = `600 22px ${MONOF}`;
     ctx.fillStyle = th.ink;
     ctx.fillText(px(price), pad + 44, y + 1);
     ctx.font = FONT;
@@ -121,7 +133,7 @@ export function drawBook(ctx: CanvasRenderingContext2D, w: number, h: number, s:
   ctx.fillText(`spread ${((t.ask - t.bid) * hello.tick_usd).toFixed(1)}  ·  mid ${px(t.mid)}`, w / 2, spreadY - 6);
   ctx.textAlign = "left";
   side("BID", h * 0.67, t.bid, t.bq, t.b, th.buy);
-  ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+  ctx.font = `11px ${SANS}`;
   ctx.fillStyle = th.muted;
   ctx.fillText("Only the best level exists in the public history; queue position is an approximation.", pad, h - 8);
 }
@@ -176,9 +188,19 @@ export function drawPrice(ctx: CanvasRenderingContext2D, w: number, h: number, s
     ctx.stroke();
     ctx.setLineDash([]);
   };
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) (i ? ctx.lineTo(X(s.ts[i]), Y(s.mid[i])) : ctx.moveTo(X(s.ts[0]), Y(s.mid[0])));
+  ctx.lineTo(X(t1), T + ch);
+  ctx.lineTo(X(t0), T + ch);
+  ctx.closePath();
+  ctx.fillStyle = areaUnder(ctx, th.accent, T, T + ch, 16);
+  ctx.fill();
   line(s.ask, th.sell, 1);
   line(s.bid, th.buy, 1);
-  line(s.mid, th.ink, 1.2);
+  ctx.shadowColor = th.accent;
+  ctx.shadowBlur = 8;
+  line(s.mid, th.ink, 1.4);
+  ctx.shadowBlur = 0;
 
   // our resting quotes, drawn as thick segments only while they exist
   const segs = (arr: number[], color: string) => {
@@ -269,7 +291,7 @@ export function drawSignal(ctx: CanvasRenderingContext2D, w: number, h: number, 
     ctx.lineTo(x + 7, gy + gh + 13);
     ctx.closePath();
     ctx.fill();
-    ctx.font = "600 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
+    ctx.font = `600 20px ${MONOF}`;
     ctx.fillText((t.sig >= 0 ? "+" : "") + t.sig.toFixed(2) + " ticks", pad, gy + gh + 46);
   } else {
     ctx.fillStyle = th.muted;
@@ -286,7 +308,7 @@ export function drawSignal(ctx: CanvasRenderingContext2D, w: number, h: number, 
     ctx.lineTo(w - pad, sy + sh / 2 + 0.5);
     ctx.stroke();
     ctx.strokeStyle = th.accent;
-    ctx.lineWidth = 1.2;
+    ctx.lineWidth = 1.6;
     ctx.beginPath();
     for (let i = 0; i < n; i++) {
       const x = pad + (i / (n - 1)) * gw;
@@ -327,11 +349,28 @@ export function drawPnl(ctx: CanvasRenderingContext2D, w: number, h: number, s: 
   ctx.fillText((t.eq >= 0 ? "+$" : "−$") + Math.abs(t.eq).toFixed(2), L + cw + 6, Math.max(T + 6, Math.min(T + ch - 6, Y(t.eq))));
   ctx.textBaseline = "alphabetic";
 
-  ctx.strokeStyle = th.accent;
-  ctx.lineWidth = 1.6;
+  const lineCol = t.eq >= 0 ? th.buy : th.sell;
+  ctx.beginPath();
+  for (let i = 0; i < n; i++) (i ? ctx.lineTo(X(i), Y(s.eq[i])) : ctx.moveTo(X(i), Y(s.eq[i])));
+  ctx.lineTo(X(n - 1), Y(0));
+  ctx.lineTo(X(0), Y(0));
+  ctx.closePath();
+  const far = t.eq >= 0 ? Math.max(...s.eq) : Math.min(...s.eq);
+  const gr = ctx.createLinearGradient(0, Y(0), 0, Y(far) + (t.eq >= 0 ? -1 : 1));
+  gr.addColorStop(0, alpha(lineCol, 0));
+  gr.addColorStop(1, alpha(lineCol, 24));
+  ctx.fillStyle = gr;
+  ctx.fill();
+  ctx.strokeStyle = lineCol;
+  ctx.lineWidth = 2;
+  ctx.lineJoin = "round";
   ctx.beginPath();
   for (let i = 0; i < n; i++) (i ? ctx.lineTo(X(i), Y(s.eq[i])) : ctx.moveTo(X(i), Y(s.eq[i])));
   ctx.stroke();
+  ctx.fillStyle = lineCol;
+  ctx.beginPath();
+  ctx.arc(X(n - 1), Y(s.eq[n - 1]), 3.5, 0, Math.PI * 2);
+  ctx.fill();
 
   // position bar, centred on zero, limited by the position limit
   const maxPos = hello.config.max_pos_lots;
@@ -376,7 +415,7 @@ export function drawLatency(ctx: CanvasRenderingContext2D, w: number, h: number,
     ctx.font = MONO;
     ctx.fillText(fmtNs(v), lx + bw + 8, y + 14);
   }
-  ctx.font = "11px ui-sans-serif, system-ui, sans-serif";
+  ctx.font = `11px ${SANS}`;
   ctx.fillStyle = th.muted;
   ctx.fillText(`log scale 10 ns to 1 ms · ${t.nlat.toLocaleString("en-US")} updates timed`, pad, h - 8);
 }

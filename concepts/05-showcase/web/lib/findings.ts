@@ -33,3 +33,22 @@ export type Experiments = Record<string, Row[]>;
 
 export const loadSignal = () => readJson<SignalResults>("03-signal-research", "findings", "results.json");
 export const loadExperiments = () => readJson<Experiments>("04-market-making", "findings", "experiments.json");
+
+// The browser gets only what the charts draw: no equity curves except the chosen variant's, thinned to ~300 points.
+export function slimExperiments(e: Experiments): Experiments {
+  const out: Experiments = {};
+  for (const key of ["signal", "fee", "markouts", "tune", "latency", "headline"]) {
+    out[key] = (e[key] ?? []).map((row, i) => ({
+      ...row,
+      args: [],
+      result: {
+        days: row.result.days.map((d) => {
+          const c = key === "headline" && i === 0 ? (d.equity_curve ?? []) : [];
+          const step = Math.max(1, Math.floor(c.length / 300));
+          return { ...d, equity_curve: c.filter((_, k) => k % step === 0) };
+        }),
+      },
+    }));
+  }
+  return out;
+}

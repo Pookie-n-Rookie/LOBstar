@@ -1,17 +1,17 @@
 # Graph Report - quantc++  (2026-12-19)
 
 ## Corpus Check
-- 87 files · ~162,221 words
+- 88 files · ~163,655 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 4 file(s) not represented in the graph (top: (none) 4)
 
 ## Summary
-- 1592 nodes · 3348 edges · 88 communities (81 shown, 7 thin omitted)
+- 1606 nodes · 3380 edges · 87 communities (81 shown, 6 thin omitted)
 - Extraction: 89% EXTRACTED · 11% INFERRED · 0% AMBIGUOUS · INFERRED: 384 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7c3eebc5`
+- Built from commit: `51f166f8`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -44,7 +44,7 @@
 - DayResult
 - run_events
 - fuzz_book.cpp
-- argparse
+- test_simulator.cpp
 - Price
 - Record
 - LevelView
@@ -67,19 +67,19 @@
 - test_spsc.cpp
 - LiveTick
 - MarkoutTracker
-- quotes
+- bridge.mjs
 - compilerOptions
-- run_sweeps.py
+- layout.tsx
 - BacktestConfig
-- SpscQueue
+- ReplayOptions
 - TopQuote
-- json
+- plot_findings.py
 - run.py
 - SignalFeatures
 - SnapFill
 - MutexQueue
 - test_snapshot.cpp
-- Op
+- dependencies
 - SimStats
 - SimConfig
 - SideState
@@ -88,7 +88,7 @@
 - SimExchange
 - numpy
 - live_engine.cpp
-- order_book.cpp
+- BookConfig
 - MarkoutResult
 - signal.cpp
 - Quote
@@ -98,8 +98,7 @@
 - Fill
 - next.config.mjs
 - finish
-- Kind
-- .stats
+- scripts
 - SignalEngine::on_trade
 
 ## God Nodes (most connected - your core abstractions)
@@ -112,16 +111,16 @@
 7. `DayResult` - 41 edges
 8. `Snapshot` - 40 edges
 9. `Qty` - 35 edges
-10. `SignalEngine` - 34 edges
+10. `Side` - 34 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `convert()` --references--> `Trades`  [EXTRACTED]
-  scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
-- `trade_events()` --references--> `Trades`  [EXTRACTED]
-  scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
 - `convert()` --references--> `Quotes`  [EXTRACTED]
   scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
 - `quote_events()` --references--> `Quotes`  [EXTRACTED]
+  scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
+- `convert()` --references--> `Trades`  [EXTRACTED]
+  scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
+- `trade_events()` --references--> `Trades`  [EXTRACTED]
   scripts/convert_bookticker.py → concepts/03-signal-research/src/lobstar_research/load.py
 - `run_events()` --calls--> `replay`  [INFERRED]
   concepts/04-market-making/src/backtest.cpp → concepts/04-market-making/include/lobstar/backtest.hpp
@@ -129,27 +128,27 @@
 ## Import Cycles
 - None detected.
 
-## Communities (88 total, 7 thin omitted)
+## Communities (87 total, 6 thin omitted)
 
 ### Community 1 - ".deliver"
-Cohesion: 0.20
-Nodes (23): test_a_level_behind_the_best_keeps_its_queue_position(), test_arrival_exactly_at_an_event_time_is_processed_after_the_event(), test_arriving_behind_the_best_price_only_fills_on_a_trade_through(), test_ask_side_mirrors_the_bid_side(), test_ask_side_new_best_price_puts_us_first(), test_behind_order_goes_to_the_back_when_the_best_price_returns(), test_best_price_moving_through_us_fills_us(), test_conservative_queue_clamps_but_never_assumes_cancels_help() (+15 more)
+Cohesion: 0.26
+Nodes (14): test_arriving_behind_the_best_price_only_fills_on_a_trade_through(), test_ask_side_mirrors_the_bid_side(), test_best_price_moving_through_us_fills_us(), test_cancel_of_a_filled_order_is_counted_as_too_late(), test_improving_the_price_puts_us_first(), test_join_best_bid_queue_is_displayed_size(), test_order_before_any_quote_is_rejected(), test_partial_fill_then_cancel() (+6 more)
 
 ### Community 2 - "OrderId"
-Cohesion: 0.23
-Nodes (7): IdIndex, entries_, Entry, key, slot, mask_, shift_
+Cohesion: 0.15
+Nodes (13): IdIndex, entries_, Entry, key, slot, mask_, shift_, OrderId (+5 more)
 
 ### Community 3 - "ReferenceBook"
 Cohesion: 0.10
-Nodes (19): OrderId, Qty, Side, Buy, Sell, OrderBook::add_market(), ReferenceBook, asks_ (+11 more)
+Nodes (16): Qty, Side, Buy, Sell, ReferenceBook, asks_, bids_, cfg_ (+8 more)
 
 ### Community 4 - "replay"
-Cohesion: 0.07
-Nodes (25): ClockMode, Fast, Scaled, mix(), ReplayOptions, mode, overhead_cycles, speed (+17 more)
+Cohesion: 0.11
+Nodes (17): mix(), ReplayStats, applied_ok, apply, decode, events, features, malformed (+9 more)
 
 ### Community 5 - "Order"
-Cohesion: 0.12
-Nodes (11): Order, id, next, prev, price, qty, side, OrderPool (+3 more)
+Cohesion: 0.14
+Nodes (10): Order, id, next, prev, price, qty, side, OrderPool (+2 more)
 
 ### Community 6 - "test_book.cpp"
 Cohesion: 0.21
@@ -164,23 +163,23 @@ Cohesion: 0.12
 Nodes (11): EventFile::open(), EventFile::operator=(), set_err(), write_event_file(), slurp(), spit(), test_empty_file(), test_rejects_damaged_files() (+3 more)
 
 ### Community 9 - "Histogram"
-Cohesion: 0.10
-Nodes (26): Histogram, counts_, kBuckets, kSub, kSubBits, sum_, total_, test_bucket_arithmetic() (+18 more)
+Cohesion: 0.09
+Nodes (27): Histogram, counts_, kBuckets, kSub, kSubBits, sum_, total_, test_bucket_arithmetic() (+19 more)
 
 ### Community 10 - "test_convert_feed.py"
-Cohesion: 0.23
-Nodes (6): agg_trade(), ConvertTests, depth(), read_lobev(), snapshot(), write_jsonl()
+Cohesion: 0.11
+Nodes (14): agg_trade(), ConvertTests, depth(), read_lobev(), snapshot(), write_jsonl(), Book, convert() (+6 more)
 
 ### Community 11 - "test_research.py"
-Cohesion: 0.07
+Cohesion: 0.08
 Nodes (6): FeatureSetTests, FormulaTests, GridTests, MetricTests, SplitTests, trades()
 
 ### Community 12 - "TopOfBook"
-Cohesion: 0.12
-Nodes (15): compute_features(), Features, imbalance, microprice, mid, TopOfBook, ask, ask_qty (+7 more)
+Cohesion: 0.14
+Nodes (14): compute_features(), Features, imbalance, microprice, mid, TopOfBook, ask, ask_qty (+6 more)
 
 ### Community 13 - "FileHeader"
-Cohesion: 0.14
+Cohesion: 0.13
 Nodes (12): FileHeader, event_count, event_size, magic, max_orders, min_price, num_levels, qty_unit (+4 more)
 
 ### Community 14 - "generate_l3"
@@ -189,7 +188,7 @@ Nodes (8): GeneratedStream, events, header, generate_l2(), generate_l3(), make_e
 
 ### Community 15 - "test_replay.cpp"
 Cohesion: 0.17
-Nodes (14): book_config_of(), read_top(), keep(), replay(), apply_to_reference(), test_adapter_basic(), test_adapter_never_trades_on_crossing_update(), test_hand_built_stream() (+6 more)
+Nodes (15): book_config_of(), read_top(), keep(), replay(), apply_to_reference(), ev(), test_adapter_basic(), test_adapter_never_trades_on_crossing_update() (+7 more)
 
 ### Community 16 - "Event"
 Cohesion: 0.40
@@ -200,35 +199,35 @@ Cohesion: 0.29
 Nodes (7): EventType, Add, Cancel, LevelSet, Market, Modify, Trade
 
 ### Community 18 - "load.py"
-Cohesion: 0.18
-Nodes (12): load_day(), _on_grid(), Quotes, quotes_from_frame(), read_quotes(), read_trades(), _to_units(), Trades (+4 more)
+Cohesion: 0.12
+Nodes (13): DataError, load_day(), _on_grid(), quotes_from_frame(), read_quotes(), read_trades(), _to_units(), trades_from_frame() (+5 more)
 
 ### Community 19 - "study.py"
 Cohesion: 0.13
 Nodes (11): fit_ols(), LinearModel, split_days(), day_rows(), fmt(), main(), make_plots(), model_sets() (+3 more)
 
 ### Community 20 - "OrderBook"
-Cohesion: 0.09
-Nodes (14): OrderBook, asks_, bids_, BookSide, bm, levels, cfg_, index_ (+6 more)
+Cohesion: 0.07
+Nodes (19): OrderBook, asks_, bids_, BookSide, bm, levels, cfg_, index_ (+11 more)
 
 ### Community 21 - "Quotes"
-Cohesion: 0.21
-Nodes (7): build_day(), Dataset, imbalance(), _last_index_at_or_before(), micro_offset(), ofi_per_update(), _trailing()
+Cohesion: 0.16
+Nodes (11): build_day(), Dataset, imbalance(), _last_index_at_or_before(), micro_offset(), ofi_per_update(), _trailing(), Quotes (+3 more)
 
 ### Community 22 - "OrderBook::match"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (8): LevelBitmap, kNone, levels_, opposite(), OrderBook::best_ask(), OrderBook::best_bid(), OrderBook::match(), OrderBook::remove()
 
 ### Community 24 - "convert_bookticker.py"
-Cohesion: 0.23
+Cohesion: 0.21
 Nodes (5): convert(), main(), merge_sorted(), quote_events(), trade_events()
 
 ### Community 25 - "bench_book.cpp"
-Cohesion: 0.24
-Nodes (8): apply(), cpu_model(), cycles(), cycles_per_ns(), main(), make_ops(), Stats, samples
+Cohesion: 0.12
+Nodes (19): apply(), cpu_model(), cycles(), cycles_per_ns(), Kind, AddCross, AddRest, Cancel (+11 more)
 
 ### Community 26 - "fetch_binance.py"
-Cohesion: 0.22
+Cohesion: 0.24
 Nodes (6): download(), expected_checksum(), fetch_one(), fetch_text(), main(), sha256_of()
 
 ### Community 27 - "DayResult"
@@ -236,60 +235,60 @@ Cohesion: 0.07
 Nodes (28): DayResult, bought_lots, cycles_per_ns, decision_cycles, equity_after_liquidation_usd, equity_curve, equity_usd, error (+20 more)
 
 ### Community 28 - "run_events"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (7): PnlTracker, cfg_, have_mid_, max_abs_position_, max_drawdown_, peak_, run_events()
 
 ### Community 29 - "fuzz_book.cpp"
 Cohesion: 0.18
 Nodes (3): die(), main(), status_name()
 
-### Community 30 - "argparse"
-Cohesion: 0.20
-Nodes (8): Book, convert(), emit(), emit_level(), in_window(), ConvertError, load(), main()
+### Community 30 - "test_simulator.cpp"
+Cohesion: 0.22
+Nodes (13): Fixture, ex, test_a_level_behind_the_best_keeps_its_queue_position(), test_arrival_exactly_at_an_event_time_is_processed_after_the_event(), test_ask_side_new_best_price_puts_us_first(), test_behind_order_goes_to_the_back_when_the_best_price_returns(), test_conservative_queue_clamps_but_never_assumes_cancels_help(), test_latency_order_arrives_late_and_sees_the_later_book() (+5 more)
 
 ### Community 31 - "Price"
-Cohesion: 0.10
-Nodes (17): Price, Trade, aggressor_id, aggressor_side, price, qty, resting_id, LevelAdapter (+9 more)
+Cohesion: 0.14
+Nodes (10): Price, Trade, aggressor_id, aggressor_side, price, qty, resting_id, LevelAdapter (+2 more)
 
 ### Community 32 - "Record"
 Cohesion: 0.18
 Nodes (9): Record, ask, ask_qty, bid, bid_qty, imbalance, microprice, mid (+1 more)
 
 ### Community 33 - "LevelView"
-Cohesion: 0.17
-Nodes (9): LevelView, orders, price, side, total, OrderView, id, qty (+1 more)
+Cohesion: 0.15
+Nodes (8): LevelView, orders, price, side, total, OrderView, id, qty
 
 ### Community 34 - "Status"
 Cohesion: 0.25
 Nodes (8): Status, DuplicateId, InvalidId, NotFound, Ok, PoolFull, PriceOutOfRange, ZeroQty
 
 ### Community 35 - "Op"
-Cohesion: 0.25
-Nodes (8): Op, Add, Bad, Cancel, LevelSet, Market, Modify, Trade
+Cohesion: 0.13
+Nodes (15): decode(), Decoded, id, op, price, qty, side, Op (+7 more)
 
 ### Community 36 - "LiveView.tsx"
-Cohesion: 0.08
-Nodes (32): LivePage(), metadata, CanvasPanel(), DrawFn, LiveView(), Stats, STATUS_TEXT, Panel() (+24 more)
+Cohesion: 0.07
+Nodes (34): LivePage(), metadata, CanvasPanel(), DrawFn, LiveView(), Stats, STATUS_TEXT, Panel() (+26 more)
 
 ### Community 37 - "test_pnl.cpp"
-Cohesion: 0.23
-Nodes (16): fill(), test_adverse_selection_example(), test_buy_below_mid_earns_the_gap_immediately(), test_fees_and_rebates(), test_identity_cash_plus_position_times_mid_minus_fees_on_random_paths(), test_inventory_pnl_is_position_times_mid_change(), test_liquidation_cost_crosses_half_the_spread_plus_fee(), test_markout_buy_is_mid_after_minus_price() (+8 more)
+Cohesion: 0.20
+Nodes (16): PnlConfig, lot_btc, maker_fee_bps, taker_fee_bps, tick_usd, fill(), test_adverse_selection_example(), test_buy_below_mid_earns_the_gap_immediately() (+8 more)
 
 ### Community 38 - "SignalEngine"
 Cohesion: 0.11
 Nodes (15): SignalEngine, cur_, cur_mid_, first_ts_, flow_l_, flow_s_, have_first_, have_prev_ (+7 more)
 
 ### Community 39 - "results/page.tsx"
-Cohesion: 0.08
-Nodes (29): Home(), parts, usd(), fix(), metadata, pick(), Results(), Section() (+21 more)
+Cohesion: 0.07
+Nodes (36): Home(), parts, usd(), metadata, Results(), Axes(), BarItem, Bars() (+28 more)
 
 ### Community 41 - "SpscQueue"
-Cohesion: 0.12
-Nodes (13): Ctx, base_ts, fills_seen, seq, sh, t0, send_all(), Shared (+5 more)
+Cohesion: 0.07
+Nodes (20): SpscQueue, head_, head_cache_, mask_, slots_, tail_, tail_cache_, Ctx (+12 more)
 
 ### Community 42 - "test_strategy.cpp"
 Cohesion: 0.05
-Nodes (58): TopQuote, ask, ask_qty, bid, bid_qty, valid, decide_quotes(), QuoteDecision (+50 more)
+Nodes (59): TopQuote, ask, ask_qty, bid, bid_qty, valid, decide_quotes(), QuoteDecision (+51 more)
 
 ### Community 43 - "Snapshot"
 Cohesion: 0.07
@@ -301,15 +300,15 @@ Nodes (12): SignalModel, c_imbalance, c_ofi, c_ofi_w, c_past_ret, c_past_ret_w, 
 
 ### Community 45 - "queue_bench.cpp"
 Cohesion: 0.13
-Nodes (20): Cli, capacity, cpu_c, cpu_p, file, items, mode, Item (+12 more)
+Nodes (19): Cli, capacity, cpu_c, cpu_p, file, items, mode, Item (+11 more)
 
 ### Community 46 - "RiskManager"
 Cohesion: 0.18
 Nodes (6): RiskManager, p_, RiskParams, max_loss_usd, max_position_lots, stale_after_ns
 
 ### Community 47 - "package.json"
-Cohesion: 0.05
-Nodes (45): metadata, RootLayout(), broadcast(), connect(), ENGINE_PORT, status(), WS_PORT, wss (+37 more)
+Cohesion: 0.13
+Nodes (21): description, devDependencies, postcss@^8.5.35, tailwindcss@^4.3.5, @tailwindcss/postcss@^4.3.5, @types/node@^26.6.12, @types/react@^19.3.4, @types/react-dom@^19.3.0 (+13 more)
 
 ### Community 48 - "EventFile"
 Cohesion: 0.12
@@ -328,40 +327,40 @@ Cohesion: 0.10
 Nodes (20): LiveTick, ask, bid, cycles_per_ns, decision_cycles, equity_usd, fees_usd, fill_log (+12 more)
 
 ### Community 52 - "MarkoutTracker"
-Cohesion: 0.19
-Nodes (5): MarkoutTracker, fills_, next_, sum_, sum_lots_
+Cohesion: 0.15
+Nodes (10): MarkoutTracker, fills_, next_, sum_, sum_lots_, test_markout_buy_is_mid_after_minus_price(), test_markout_buys_and_sells_are_averaged_separately(), test_markout_sell_has_the_opposite_sign() (+2 more)
 
-### Community 53 - "quotes"
-Cohesion: 0.17
-Nodes (5): DataError, validate_quotes(), LoadTests, OfiTests, quotes()
+### Community 53 - "bridge.mjs"
+Cohesion: 0.24
+Nodes (8): broadcast(), connect(), ENGINE_PORT, status(), WS_PORT, wss, ws@^8.23.4, ws
 
 ### Community 54 - "compilerOptions"
 Cohesion: 0.11
 Nodes (18): compilerOptions, allowJs, esModuleInterop, incremental, isolatedModules, jsx, lib, module (+10 more)
 
-### Community 55 - "run_sweeps.py"
-Cohesion: 0.24
-Nodes (6): main(), experiments(), main(), job(), run_config(), totals()
+### Community 55 - "layout.tsx"
+Cohesion: 0.31
+Nodes (6): metadata, RootLayout(), links, Nav(), next@^16.5.3, next
 
 ### Community 56 - "BacktestConfig"
-Cohesion: 0.10
-Nodes (19): BacktestConfig, equity_sample_ns, keep_fills, markout_horizons_ns, on_tick, pnl, replay, risk (+11 more)
+Cohesion: 0.13
+Nodes (14): BacktestConfig, equity_sample_ns, keep_fills, markout_horizons_ns, on_tick, pnl, replay, risk (+6 more)
 
-### Community 57 - "SpscQueue"
-Cohesion: 0.15
-Nodes (7): SpscQueue, head_, head_cache_, mask_, slots_, tail_, tail_cache_
+### Community 57 - "ReplayOptions"
+Cohesion: 0.25
+Nodes (8): ClockMode, Fast, Scaled, ReplayOptions, mode, overhead_cycles, speed, warmup_events
 
 ### Community 58 - "TopQuote"
 Cohesion: 0.10
 Nodes (17): FillCause, QuoteThrough, TradeAtPrice, TradeThrough, Order, arrive_ts, behind, cancel_ts (+9 more)
 
-### Community 59 - "json"
-Cohesion: 0.25
-Nodes (6): main(), style(), usd(), fetch_snapshot(), main(), record()
+### Community 59 - "plot_findings.py"
+Cohesion: 0.43
+Nodes (3): main(), style(), usd()
 
 ### Community 60 - "run.py"
-Cohesion: 0.24
-Nodes (7): die(), main(), shutdown(), port_open(), serve(), wait_port(), wsl_path()
+Cohesion: 0.11
+Nodes (16): main(), experiments(), main(), job(), run_config(), totals(), die(), main() (+8 more)
 
 ### Community 61 - "SignalFeatures"
 Cohesion: 0.25
@@ -379,9 +378,9 @@ Nodes (6): MutexQueue, head_, m_, mask_, slots_, tail_
 Cohesion: 0.29
 Nodes (9): to_json(), has(), sample(), test_buffer_too_small_returns_zero_instead_of_overflowing(), test_fields_and_values(), test_kinds(), test_more_fills_than_capacity_are_clipped(), test_no_fills_gives_empty_list() (+1 more)
 
-### Community 65 - "Op"
-Cohesion: 0.33
-Nodes (6): Op, id, kind, price, qty, side
+### Community 65 - "dependencies"
+Cohesion: 0.25
+Nodes (8): dependencies, @fontsource-variable/inter@^5.3.2, @fontsource-variable/jetbrains-mono@^5.3.1, react@^19.3.1, react-dom@^19.3.1, @fontsource-variable/inter, @fontsource-variable/jetbrains-mono, react-dom
 
 ### Community 66 - "SimStats"
 Cohesion: 0.18
@@ -392,11 +391,11 @@ Cohesion: 0.33
 Nodes (6): FillModel, Conservative, Proportional, SimConfig, latency_ns, model
 
 ### Community 68 - "SideState"
-Cohesion: 0.24
-Nodes (7): Ns, SideState, ever_sent, has, id, last_send, price
+Cohesion: 0.33
+Nodes (6): SideState, ever_sent, has, id, last_send, price
 
 ### Community 69 - "Event"
-Cohesion: 0.20
+Cohesion: 0.22
 Nodes (8): Event, id, pad, price, qty, side, ts_ns, type
 
 ### Community 70 - "Window"
@@ -404,20 +403,20 @@ Cohesion: 0.16
 Nodes (11): Item, ts, v, Lag, mids, w, Window, items (+3 more)
 
 ### Community 71 - "SimExchange"
-Cohesion: 0.15
-Nodes (11): SimExchange, ask_traded_, bid_traded_, cfg_, kNever, kUnknownQueue, last_, next_id_ (+3 more)
+Cohesion: 0.18
+Nodes (10): Ns, SimExchange, ask_traded_, bid_traded_, cfg_, kNever, kUnknownQueue, last_ (+2 more)
 
 ### Community 72 - "numpy"
 Cohesion: 0.31
 Nodes (5): hit_rate(), r2_oos(), score(), spearman(), usable()
 
 ### Community 73 - "live_engine.cpp"
-Cohesion: 0.15
+Cohesion: 0.19
 Nodes (4): fill_common(), main(), push_blocking(), usage()
 
-### Community 74 - "order_book.cpp"
-Cohesion: 0.12
-Nodes (13): Level, head, tail, total, BookConfig, max_orders, min_price, num_levels (+5 more)
+### Community 74 - "BookConfig"
+Cohesion: 0.25
+Nodes (6): BookConfig, max_orders, min_price, num_levels, OrderBook::OrderBook(), cfg()
 
 ### Community 75 - "MarkoutResult"
 Cohesion: 0.25
@@ -451,29 +450,29 @@ Nodes (6): Fill, id, price, qty, side, ts
 Cohesion: 0.33
 Nodes (6): finish(), main(), main(), main(), main(), main()
 
-### Community 85 - "Kind"
-Cohesion: 0.40
-Nodes (5): Kind, AddCross, AddRest, Cancel, Market
+### Community 85 - "scripts"
+Cohesion: 0.33
+Nodes (6): scripts, bridge, build, dev, start, typecheck
 
 ## Knowledge Gaps
-- **446 isolated node(s):** `imbalance`, `microprice`, `mid`, `ask`, `ask_qty` (+441 more)
-  These have ≤1 connection - possible missing edges. (Counts symbols only; 716 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **7 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **446 isolated node(s):** `AddRest`, `AddCross`, `Cancel`, `Market`, `kind` (+441 more)
+  These have ≤1 connection - possible missing edges. (Counts symbols only; 715 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **6 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Ns` connect `SideState` to `replay.hpp`, `.deliver`, `test_pnl.cpp`, `SignalEngine`, `SpscQueue`, `test_strategy.cpp`, `SignalModel`, `RiskManager`, `LiveTick`, `MarkoutTracker`, `BacktestConfig`, `TopQuote`, `SimConfig`, `Window`, `SimExchange`, `live_engine.cpp`, `EquityPoint`, `Fill`, `.stats`, `SignalEngine::on_trade`?**
-  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+- **Why does `Price` connect `Price` to `replay.hpp`, `.deliver`, `OrderId`, `ReferenceBook`, `Order`, `TopOfBook`, `generate_l3`, `test_replay.cpp`, `Event`, `OrderBook`, `OrderBook::match`, `bench_book.cpp`, `run_events`, `test_simulator.cpp`, `LevelView`, `Op`, `test_pnl.cpp`, `test_strategy.cpp`, `EventFile`, `TopQuote`, `SideState`, `Event`, `BookConfig`, `Quote`, `test_signal.cpp`, `Fill`?**
+  _High betweenness centrality (0.086) - this node is a cross-community bridge._
 - **Are the 6 inferred relationships involving `OrderBook` (e.g. with `test_slots_are_reused()` and `test_wide_book_bitmap()`) actually correct?**
   _`OrderBook` has 6 INFERRED edges - model-reasoned connections that need verification._
-- **What connects `imbalance`, `microprice`, `mid` to the rest of the system?**
+- **What connects `AddRest`, `AddCross`, `Cancel` to the rest of the system?**
   _446 weakly-connected nodes found - possible missing edges._
 - **Should `ReferenceBook` be split into smaller, more focused modules?**
-  _Cohesion score 0.09523809523809523 - nodes in this community are weakly interconnected._
-- **Why does `run_events()` connect `run_events` to `.deliver`, `Histogram`, `TopOfBook`, `test_replay.cpp`, `Event`, `event_file.hpp`, `DayResult`, `test_pnl.cpp`, `test_strategy.cpp`, `SignalModel`, `RiskManager`, `EventFile`, `MarkoutTracker`, `BacktestConfig`, `SideState`, `Event`, `SimExchange`, `live_engine.cpp`, `order_book.cpp`, `.stats`?**
-  _High betweenness centrality (0.062) - this node is a cross-community bridge._
+  _Cohesion score 0.10160427807486631 - nodes in this community are weakly interconnected._
+- **Why does `run_events()` connect `run_events` to `.deliver`, `Event`, `SimExchange`, `Histogram`, `BookConfig`, `test_strategy.cpp`, `SignalModel`, `live_engine.cpp`, `RiskManager`, `test_replay.cpp`, `EventFile`, `Event`, `MarkoutTracker`, `event_file.hpp`, `BacktestConfig`, `DayResult`, `test_simulator.cpp`?**
+  _High betweenness centrality (0.072) - this node is a cross-community bridge._
 - **Are the 55 inferred relationships involving `run_events()` (e.g. with `read_top()` and `.record()`) actually correct?**
   _`run_events()` has 55 INFERRED edges - model-reasoned connections that need verification._
 - **Should `replay` be split into smaller, more focused modules?**
-  _Cohesion score 0.07407407407407407 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10526315789473684 - nodes in this community are weakly interconnected._

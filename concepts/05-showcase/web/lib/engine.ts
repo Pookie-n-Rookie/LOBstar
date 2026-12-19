@@ -110,7 +110,7 @@ export class EngineStore {
     }
     switch (m.t) {
       case "bridge":
-        this.setStatus((m as unknown as { engine: boolean }).engine ? (this.latest ? "running" : "running") : "no-engine");
+        this.setStatus((m as unknown as { engine: boolean }).engine ? "running" : "no-engine");
         break;
       case "hello":
         this.hello = m as Hello;
