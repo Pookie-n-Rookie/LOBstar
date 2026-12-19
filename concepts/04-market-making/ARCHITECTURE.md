@@ -1,126 +1,149 @@
 # 04 Market Making: Architecture
 
 **Job:** quote both sides of the book around a fair value, manage inventory and risk,
-and score the result honestly against a simulated exchange.
+and score the result honestly against a queue-aware simulated exchange.
 
-Status: planned. Nothing here is implemented yet.
+Status: **implemented and measured.** Results and their limits are in `findings/FINDINGS.md`
+(short version: a measured negative result; fees decide everything).
 
 ## 1. Components
 
 ```mermaid
 flowchart TB
-    BOOK[Order book<br/>from concept 01] --> FV[Fair value<br/>microprice + signal drift]
-    SIG[Signal config<br/>from concept 03] --> FV
-    FV --> QUO[Quote calculator<br/>half-spread + inventory skew]
-    INV[Inventory tracker] --> QUO
-    QUO --> RSK[Risk manager<br/>position limit, loss limit,<br/>stale-data guard]
-    RSK --> OM[Order manager<br/>live quotes, replace or cancel]
-    OM --> SIM[Exchange simulator]
-    SIM -->|fills| INV
-    SIM -->|fills, fees| PNL[PnL accounting]
-    BOOK --> PNL
-    PNL --> OUT[(Results)]
+    FILE[(Event file<br/>quotes + trades)] --> REP[Replay engine<br/>concept 02]
+    REP --> BOOK[Order book<br/>concept 01]
+    REP -->|hook: complete quote update or trade| BT[Backtest runner<br/>backtest.cpp]
+    BT --> SIM[Exchange simulator<br/>exchange_sim.hpp]
+    BT --> SIG[Signal engine<br/>signal.cpp]
+    SJ[signal.json<br/>concept 03] --> SIG
+    SIG -->|predicted move, ticks| STR[Strategy<br/>strategy.hpp]
+    RSK[Risk manager<br/>risk.hpp] --> STR
+    STR -->|submit / cancel| SIM
+    SIM -->|fills| PNL[PnL + markouts<br/>pnl.hpp]
+    PNL --> RSK
+    PNL --> OUT[(JSON result)]
 ```
 
-## 2. Quoting
+The runner is a hook on the replay engine, called outside the timed region. The matching engine from concept 01
+is not on the strategy's path; it supplies the best bid and ask, and the strategy sees only complete quote updates.
+
+## 2. Event rules
+
+- Every event file row marks the **last** event of a quote update with a non-zero `id`.
+  The runner acts only on those and on `Trade` events, so a half-applied update is never visible.
+- At equal timestamps, trades are ordered before quote updates (the converter enforces it, tested).
+- Pending orders and cancels due *strictly before* an event are delivered first, those due exactly at the
+  event time after it. An order arriving at the same instant as a trade therefore does not catch it.
+
+## 3. Quoting (`strategy.hpp`)
+
+Everything in ticks.
 
 ```
-reservation = fair_value - skew * inventory
-bid         = reservation - half_spread
-ask         = reservation + half_spread
+fair        = mid + beta * signal
+reservation = fair - skew * (position / max_position)
+want bid    = floor(reservation - half_spread)      want ask = ceil(reservation + half_spread)
+bid price   = clamp(want bid, best bid, best ask - 1)
+ask price   = clamp(want ask, best bid + 1, best ask)
 ```
 
-- `skew` leans quotes against the current position, so inventory drifts back to zero.
-- The Avellaneda-Stoikov model gives principled values for `skew` and `half_spread`
-  from volatility, risk aversion, and fill intensity. Version one may start with fixed
-  tuned values and add the model afterwards, stated plainly either way.
-- When the signal predicts an adverse move, the quote on the exposed side is pulled or
-  widened.
-- Quotes snap to the tick grid and are skipped if they would cross the book.
+- We quote at the touch or better, never behind it: depth behind the best price is unknown.
+- **Pull rule.** No bid if `want bid < best bid - tolerance`, no ask if `want ask > best ask + tolerance`.
+  A positive tolerance means "join unless the model says no". A **negative tolerance** means "join only if the
+  model expects at least that many ticks in our favour". The chosen setting is -10.
+- Risk (`risk.hpp`): position limit (the side that adds exposure is switched off), loss kill switch that latches,
+  and a stale-data guard that pulls everything after 2 s without a quote update.
+- A quote is replaced only when its price changes and new quotes are throttled to one per 100 ms per side.
+  Pulling is never throttled.
+- `decide_quotes()` is a pure function; the order manager (class `Strategy`) keeps one order per side in line with it.
 
-## 2b. Inputs from earlier concepts
+## 4. Exchange simulator (`exchange_sim.hpp`)
 
-- **Signal:** `concepts/03-signal-research/findings/signal.json`: a linear formula giving the
-  expected mid-price change in ticks over the next second, from book imbalance and flow
-  features. Out-of-sample IC about 0.38, typical size 2.5 ticks. Too small to cross a spread for,
-  so it is used to lean and pull quotes, not to trade on its own.
-- **Market data:** Binance futures `bookTicker` (best bid and ask changes) and `aggTrades`,
-  converted to event files. These have only the best level, so queue position is modelled at the
-  top of the book (volume ahead when we join, reduced by trades at that price) and is an
-  approximation; the simulator says so in its output.
-- **Fees** are parameters, swept over a range that includes zero and a rebate, because the
-  edge per fill is a few ticks.
+Top of book only, post-only passive orders, one latency parameter for orders and cancels.
 
-## 3. Exchange simulator
+| Situation | Rule |
+|---|---|
+| Arrive at the best price | queue ahead = displayed size |
+| Arrive one tick better | queue ahead = 0 |
+| Arrive worse than the best | "behind": queue unknown, fills only on a trade through our price; if the best price returns to our level, queue ahead = displayed size |
+| Would cross on arrival | rejected (post-only), counted |
+| Trade at our price | reduces queue ahead; only the excess fills us |
+| Trade through our price | fills us fully |
+| Best price on the other side moves to or through us | fills us fully, at our price |
+| Displayed size drops, conservative model | queue ahead = min(queue ahead, displayed). Cancels ahead of us never help beyond that |
+| Displayed size drops, proportional model | the unexplained part of the drop (drop minus trades) removes the same share of the queue ahead |
 
-```mermaid
-flowchart LR
-    ORD[Order from strategy] --> LAT[Latency delay<br/>configurable]
-    LAT --> Q[Join queue at price<br/>record volume ahead]
-    TR[Trades from the data] --> DEC[Reduce volume ahead]
-    Q --> DEC
-    DEC --> F{Volume ahead<br/>fully traded?}
-    F -- yes --> FILL[Fill, apply fee]
-    F -- no --> WAIT[Keep waiting]
-    CAN[Cancel from strategy] --> LAT2[Latency delay] --> RM[Remove if not yet filled]
+Fills are tagged by cause (trade at price, trade through, quote through) so the dependence on each assumption can be
+read off the output.
+
+Assumptions that always apply: our orders never move the market; fills are at our own price; queue position
+is an approximation because the public history has no deeper book.
+
+## 5. Signal engine (`signal.cpp`)
+
+Streams the same features the Python study used (order-flow imbalance, imbalance, signed trade flow, past
+return, over 100 ms and 1 s windows), with `(t - w, t]` windows, and reads the coefficients from `signal.json`
+with a small hand-written parser. Window sums, the lagged mid and the formula are checked against hand-worked
+values in `tests/test_signal.cpp`; the real `signal.json` is also parsed in a test.
+
+## 6. Scoring (`pnl.hpp`)
+
+```
+equity       = spread captured + inventory PnL - fees          (exact identity with cash + position * mid - fees)
+spread term  = side * (mid just before the fill - fill price) * lots
+inventory    = position * change in mid
+markout(h)   = side * (mid in force at fill time + h - fill price)     per fill and per lot
 ```
 
-Conservative assumptions, all stated in the README:
-- A fill needs real traded volume past our queue position.
-- Cancels placed ahead of us in the queue are assumed not to help us.
-- Our orders do not move the market in the replay.
-- Fees and latency are always applied.
+Markouts out to 30 minutes serve as an accounting cross-check: summed over fills, long-horizon markouts must
+approach equity, and for the losing variants they do.
 
-## 4. Event loop
+## 7. Event loop
 
 ```mermaid
 sequenceDiagram
     participant R as Replay
-    participant B as Book
-    participant S as Strategy
+    participant H as Hook
     participant X as Simulator
-    R->>B: market event
-    B->>S: book changed
-    S->>S: fair value, quotes, risk check
-    S->>X: place or cancel (arrives after latency)
-    R->>X: trade event
-    X->>S: fill
-    S->>S: update inventory
+    participant S as Strategy
+    R->>H: Trade event
+    H->>X: deliver due orders (strictly before), on_trade, deliver (inclusive)
+    X-->>H: fills
+    R->>H: complete quote update
+    H->>X: deliver, on_quote (market may move through us)
+    X-->>H: fills
+    H->>S: update PnL, signal, then decide
+    S->>X: submit / cancel (arrive after latency)
 ```
 
-## 5. Evaluation
+## 8. Files
 
 ```
-PnL           = spread captured + inventory PnL - fees
-markout(h)    = side * (mid(fill time + h) - fill price)   averaged over fills
-fill rate     = filled quotes / quotes placed
-max drawdown  = largest peak-to-trough fall in cumulative PnL
+include/lobstar/exchange_sim.hpp  queue model, latency, fill causes
+include/lobstar/pnl.hpp           PnL split, drawdown, liquidation cost, markouts
+include/lobstar/signal.hpp        signal model, streaming features, JSON parser
+include/lobstar/strategy.hpp      decide_quotes + order management
+include/lobstar/risk.hpp          position limit, kill switch, stale data
+include/lobstar/backtest.hpp      DayResult, run_events, run_day
+src/signal.cpp, src/backtest.cpp
+tools/mm_backtest.cpp             CLI: one configuration over one or more days -> JSON
+tools/run_sweeps.py               the experiments (tune, headline, signal, markouts, latency, fee, model)
+tools/plot_findings.py            the two findings charts
+tests/                            simulator, pnl and markout, strategy and risk, signal, end-to-end, converter
+findings/                         experiments.json, FINDINGS.md, charts
 ```
 
-- **Markout** shows adverse selection: persistently negative values mean fills happen
-  just before the price moves against us.
-- **Latency sweep:** the same run repeated with different order delays, showing how
-  much speed matters for this strategy.
-- **Out of sample:** parameters are set on earlier data and the headline numbers come
-  from later data.
-- Results are reported with the limits of the simulation, not as proof of real profit.
+## 9. Testing
 
-## 6. Optional extra, only if time allows
+- 78 test functions with hand-computed expectations across `test_simulator` (25), `test_pnl` (14),
+  `test_strategy` (21), `test_signal` (10) and `test_backtest` (8), plus the converter's 6 Python tests. The end-to-end test builds a tiny stream and checks fills, PnL, markout,
+  latency ordering, the kill switch, the stale guard and determinism.
+- **Mutation check:** 35 deliberate bugs (sign flips, off-by-one comparisons, removed clamps, wrong ordering of
+  delivery) were applied one at a time to a copy of the code; the tests caught all 35. Three escaped at first and
+  each led to a new test.
+- Also run under ASan + UBSan, Clang, and clang-tidy (bugprone and performance): clean.
+
+## 10. Optional extra, not built
 
 A triangular-arbitrage check across three books: opportunity if
-`rate1 * rate2 * rate3 * (1 - fee)^3 > 1`. It reuses the same engine and is a separate
-small module.
-
-## 7. Planned files
-
-```
-include/lobstar/strategy.hpp       fair value, quotes
-include/lobstar/risk.hpp
-include/lobstar/order_manager.hpp
-include/lobstar/simulator.hpp      queue model, latency, fees
-include/lobstar/pnl.hpp            PnL split, markout
-src/*.cpp
-tests/test_quotes.cpp              skew and tick-snapping cases
-tests/test_simulator.cpp           queue and fill cases with hand-computed answers
-tests/test_pnl.cpp
-```
+`rate1 * rate2 * rate3 * (1 - fee)^3 > 1`. It would reuse the same engine as a separate small module.

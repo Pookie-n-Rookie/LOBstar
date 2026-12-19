@@ -4,8 +4,9 @@
 of the engine working, and a dashboard of the research and strategy results. It must be
 good to look at and must not slow the engine down.
 
-Status: planned. Nothing here is implemented yet. It is built after concept 04, because it
-displays what 03 and 04 produce.
+Status: **built; the engine side and the dashboard are tested, the full launch chain (Windows, WSL, browser) has not
+been run end to end by me.** The engine streamed correctly to a test client (frames every 33 ms, none dropped);
+the web app typechecks and builds; the browser rendering of the live canvases has not been looked at yet.
 
 ## 1. Two views
 
@@ -44,7 +45,7 @@ sequenceDiagram
 
 - **Engine side:** a snapshot is a small fixed-size struct (top levels, mid, microprice,
   signal, quotes, position, PnL, latency histogram counters). Writing it costs a copy, so
-  the hot path is unchanged. The lock-free queue is the one planned in concept 02.
+  the hot path is unchanged. The lock-free queue is the one built in concept 02.
 - **Transport:** a WebSocket on localhost, one JSON or binary frame per snapshot. Frames
   are for display only; nothing is read back by the engine.
 - **Frontend:** a Next.js app (App Router, React, TypeScript, Tailwind) that lives in this
@@ -84,7 +85,7 @@ Node exist, and says exactly what to do if not.
 
 ```
 demo/run.py                 launcher
-demo/bridge/                WebSocket bridge process
+concepts/05-showcase/web/bridge/   WebSocket bridge process
 concepts/05-showcase/web/   Next.js app
   app/live/                 live view (local only)
   app/results/              results dashboard (static-exportable)
@@ -92,3 +93,17 @@ concepts/05-showcase/web/   Next.js app
   lib/                      frame decoding, loading the findings JSON
 include/lobstar/snapshot.hpp   fixed-size snapshot struct (engine side)
 ```
+
+## 6. As built
+
+- `tools/live_engine.cpp`: replays a slice of a day at a chosen speed (scaled clock), samples a `Snapshot` every
+  33 ms of wall time using EVENT time (no clock read on the hot path), pushes it through the SPSC queue (dropped and
+  counted if full), and a side thread formats JSON lines onto a TCP socket bound to 127.0.0.1. A slice that starts
+  mid-day is warm-started from the latest best bid and ask before it.
+- `include/lobstar/snapshot.hpp` + `tests/test_snapshot.cpp`: the fixed-size struct and its JSON encoder.
+- The strategy runner got an optional observer callback; with none set, nothing extra runs.
+- `web/bridge/bridge.mjs`: TCP to WebSocket relay, replays the engine's opening message to late browsers.
+- `web/`: `/live` (five canvas panels fed from a mutable store through requestAnimationFrame, never React state) and
+  `/results` (server-rendered SVG charts from `results.json` and `experiments.json`).
+- `demo/run.py`: starts engine (through WSL on Windows), bridge and web app, stops them on Ctrl-C.
+- The live panels show the best level only: the public history has no deeper book.

@@ -14,6 +14,16 @@ target_link_libraries(replay_tool PRIVATE lobstar_replay)
 add_executable(feature_dump tools/feature_dump.cpp)
 target_link_libraries(feature_dump PRIVATE lobstar_replay)
 
+# Threads: the lock-free queue, its benchmark and its tests.
+find_package(Threads REQUIRED)
+add_executable(queue_bench tools/queue_bench.cpp)
+target_link_libraries(queue_bench PRIVATE lobstar_replay Threads::Threads)
+
+add_executable(test_spsc tests/test_spsc.cpp)
+target_include_directories(test_spsc PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+target_link_libraries(test_spsc PRIVATE lobstar_options Threads::Threads)
+add_test(NAME test_spsc COMMAND test_spsc)
+
 add_executable(test_events tests/test_events.cpp)
 target_link_libraries(test_events PRIVATE lobstar_replay)
 add_test(NAME test_events COMMAND test_events)

@@ -6,10 +6,12 @@ market-making backtest, with every stage measured.
 
 See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the system diagrams.
 
-> Status: concept 01 (order book), 02 (replay and latency measurement) and 03 (signal
-> research on real data) are implemented, tested and measured. The lock-free queue (part of
-> 02), concept 04 (market making) and concept 05 (local demo and visualizer) are designed (see
-> each folder's `ARCHITECTURE.md`) but not built yet.
+> Status: concept 01 (order book), 02 (replay and latency measurement), 03 (signal
+> research on real data) and 04 (market making with a queue-aware simulator) are implemented,
+> tested and measured. The lock-free queue (part of 02) is built and checked with
+> ThreadSanitizer. Concept 05 (local demo: a live engine view and a results dashboard in
+> Next.js) is built; the live engine stream was tested, the full browser launch has not been
+> run end to end yet.
 
 ## Results so far
 
@@ -57,9 +59,35 @@ The signal is real and stable, but far smaller than a trading fee, so it is usef
 choosing where to quote, not as a standalone strategy. The research features equal the C++
 engine's features exactly on 300,000 real updates.
 
+Lock-free queue (single producer, single consumer), two pinned threads, same machine: about
+4 times the throughput of a mutex queue (23 against 6 million items/s) and about 5 times
+faster handoff at the median (about 133 against 665 ns). It passes ThreadSanitizer, which
+was shown to catch each weakened memory ordering. A two-thread replay pipeline gives results
+identical to the single-thread replay, but is **not** faster (the book thread does nearly
+all the work). Tail latencies are dominated by the virtual machine's scheduler. Details in
+[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md).
+
+Market making, real data: a passive maker on BTCUSDT perpetuals, using that signal and a
+simulator that models queue position at the best level. Parameters were chosen on 2 days and
+scored on 3 later days (full write-up, charts and limits in
+[concepts/04-market-making/findings/FINDINGS.md](concepts/04-market-making/findings/FINDINGS.md)).
+**It does not make a meaningful profit**, and the result is reported as it is:
+
+| Three held-out days, zero fees | Equity |
+|---|---|
+| No signal, always join the best price | -$3,571 |
+| Signal on, join unless it says no | -$404 |
+| Signal on, strict entry (chosen on the train days) | +$59 |
+| Same, with a 1 basis point maker fee | -$96 |
+
+The signal's value is mostly in telling the maker when not to quote. The gross edge is about
+0.4 basis points of traded notional, so any realistic fee removes it. Fee levels are
+assumptions, not verified. The strategy step (signal, decision, order handling) takes a median
+of about 31 ns per update on this machine, with the data already in memory.
+
 Correctness: unit tests, differential fuzzing against a simple reference book, replay
 checked against that reference book, deliberate-breakage checks on the tests themselves
-(including the research code: 20 of 20 caught), ASan and UBSan, GCC and Clang builds.
+(research code: 20 of 20 caught; market-making code: 35 of 35 caught), ASan and UBSan, GCC and Clang builds.
 
 ## Try it
 
@@ -78,7 +106,23 @@ pip install -r concepts/03-signal-research/requirements.txt
 python scripts/fetch_binance.py --symbol BTCUSDT --start 2023-06-01 --days 10
 python concepts/03-signal-research/src/lobstar_research/study.py
 python -m unittest discover -s concepts/03-signal-research/tests
+
+# market making: convert a day (quotes + trades) and backtest it
+python scripts/convert_bookticker.py data/raw/bookTicker/BTCUSDT-bookTicker-2023-06-08.zip data/events/2023-06-08.lobev \
+    --trades data/raw/aggTrades/BTCUSDT-aggTrades-2023-06-08.zip
+build/concepts/04-market-making/mm_backtest concepts/03-signal-research/findings/signal.json \
+    data/events/2023-06-08.lobev --beta 1 --tolerance -10
 ```
+
+## Demo (local)
+
+```bash
+python demo/run.py --results        # results dashboard only
+python demo/run.py                  # live engine view + results (needs the built engine and an event file)
+python demo/run.py --preset permissive   # busier variant: more fills, loses money
+```
+
+Needs Node.js. On Windows the C++ engine runs inside WSL; the launcher checks everything and says what is missing.
 
 ## Data
 
@@ -95,8 +139,9 @@ product on them.
 | `concepts/01-order-book` | Order book and matching engine, tested against a reference book |
 | `concepts/02-replay-latency` | Deterministic replay, `rdtsc` timing, latency histograms |
 | `concepts/03-signal-research` | Order-flow-imbalance / microprice signals, out-of-sample tests (Python) |
-| `concepts/04-market-making` | Market maker, queue-aware fill simulator, PnL and markout (planned) |
-| `concepts/05-showcase` | Local demo: live engine view and results dashboard (planned) |
+| `concepts/04-market-making` | Market maker, queue-aware fill simulator, PnL and markout, with measured results |
+| `concepts/05-showcase` | Local demo: live engine view and results dashboard (Next.js), engine stream |
+| `demo/` | `run.py`: one command to start engine, bridge and web app |
 | `scripts/` | Data download, recorder and converters |
 | `data/`, `results/` | Recorded market data and outputs (not committed) |
 

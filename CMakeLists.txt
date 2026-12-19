@@ -37,7 +37,8 @@ foreach(concept
     00-toolchain
     01-order-book
     02-replay-latency
-    04-market-making)
+    04-market-making
+    05-showcase)
   if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/concepts/${concept}/CMakeLists.txt")
     add_subdirectory(concepts/${concept})
   endif()

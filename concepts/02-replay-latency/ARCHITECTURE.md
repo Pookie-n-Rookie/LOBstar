@@ -4,8 +4,8 @@
 long each stage takes in CPU cycles.
 
 Status: **implemented and tested** (file format, replay engine, timing, histogram, level-2
-adapter, synthetic generators, live recorder and converter). **Not built yet:** the
-lock-free queue and two-thread pipeline (section 6), which is the next step for this concept.
+adapter, synthetic generators, live recorder and converter, lock-free SPSC queue and a
+two-thread pipeline, section 6).
 
 ## 1. Components
 
@@ -90,24 +90,57 @@ flowchart LR
 - Closed-loop: each event waits for the previous one, so this measures service time and
   does not model queueing delay during a stall (coordinated omission).
 
-## 6. Not built yet: threads and a lock-free queue
+## 6. Threads and the lock-free queue
 
 ```mermaid
 flowchart LR
     subgraph A[Thread 1, pinned core]
-        FH[Reader and decode]
+        FH[Reader]
     end
     Q{{SPSC ring buffer<br/>power-of-two size}}
     subgraph B[Thread 2, pinned core]
-        BK[Book and strategy]
+        BK[Decode, book, hash]
     end
     FH -->|write slot, then release-store tail| Q
-    Q -->|acquire-load tail, read slot, store head| BK
+    Q -->|acquire-load tail, read slot, release-store head| BK
 ```
 
-- One producer and one consumer, so `head` and `tail` each have a single writer.
-- `head` and `tail` on separate cache lines to avoid false sharing; wrap is `i & (capacity - 1)`.
-- To be verified with ThreadSanitizer and compared against a mutex-based queue.
+`include/lobstar/spsc_queue.hpp`, header only. One producer and one consumer, so `head` and `tail` each have a
+single writer and no lock or compare-and-swap is needed, only memory ordering (the reasons are in the header).
+
+- `head` and `tail` sit on separate cache lines; each side also keeps a cached copy of the other's index and
+  re-reads the shared atomic only when the queue looks full (producer) or empty (consumer).
+- Capacity is a power of two, wrap is `i & mask`, and indices count up forever so all slots are usable.
+- `include/lobstar/mutex_queue.hpp` is the same ring behind a `std::mutex`, for comparison only.
+
+**Checks**
+- `tests/test_spsc.cpp`: empty, full, FIFO, wrap-around, refresh of the cached index, and two-thread stress with
+  self-checking 32-byte items (sequence number plus redundant fields, so a lost, duplicated, reordered or torn item
+  is detected) on rings of 2, 64 and 65,536 slots.
+- **ThreadSanitizer** (`-DLOBSTAR_TSAN=ON`): all tests pass with no report. To check that TSan would notice a real
+  mistake, each of the four acquire/release orderings was weakened to `relaxed` in a scratch copy: TSan reported a data
+  race in all four.
+- `queue_bench pipeline`: a reader thread feeds events through the queue to a book thread; the trade checksum,
+  trade count and final best bid and ask are identical to the single-thread replay on 5 million synthetic events
+  and on a real 18.8-million-event BTCUSDT day (also identical under TSan on a smaller file).
+
+**Measured** (AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, threads pinned to two different cores,
+capacity 1024, 5 million 16-byte items; two stable runs of three, the first run was disturbed and is not used):
+
+| | SPSC | mutex queue |
+|---|---:|---:|
+| Throughput, producer flooding | 23 million items/s | 6 million items/s |
+| Handoff time, paced producer (p50) | about 133 ns | about 665 ns |
+
+So the lock-free queue is about 4 times the throughput and 5 times faster handoff at the median. Under a flood
+the push-to-pop time (about 46 microseconds for SPSC) is mostly the time an item waits behind others in a full ring,
+not the handoff. The tails (p99 and beyond, 60 microseconds to several milliseconds) are dominated by the virtual
+machine's scheduler and are not a property of either queue.
+
+**Not a speed-up for the pipeline.** Moving the reader to its own thread did not make the replay faster: throughput
+is about the same as one thread, within a noisy machine (the same synthetic file measured 7 to 17 million events/s
+across runs). The book thread does nearly all the work. The point of the queue here is decoupling and exactness: the
+feed side never blocks the book, and the result is bit-identical. Concept 05 uses it for exactly that.
 
 ## 7. Files
 
@@ -120,15 +153,19 @@ include/lobstar/level_adapter.hpp level-2 to order-level
 include/lobstar/features.hpp      top of book, mid, imbalance, microprice
 include/lobstar/replay.hpp        replay loop, stage timing, scaled pacing
 include/lobstar/event_gen.hpp     synthetic order-level and level-2 streams
+include/lobstar/spsc_queue.hpp    lock-free single-producer single-consumer ring
+include/lobstar/mutex_queue.hpp   mutex baseline for the benchmark
 src/event_file.cpp, src/timing.cpp, src/event_gen.cpp
 tools/gen_events.cpp              write a synthetic event file
 tools/replay_tool.cpp             replay a file and report latency per stage
+tools/queue_bench.cpp             SPSC vs mutex micro-benchmark, and the two-thread pipeline check
 tools/feature_dump.cpp            replay and write the engine's features at marked update
                                   boundaries (used to check the Python research code, concept 03)
 tests/test_events.cpp             layout, round trip, damaged files, generator determinism
 tests/test_histogram.cpp          exactness, error bound, percentiles vs sorted data, merge
 tests/test_replay.cpp             hand-checked stream, adapter, replay vs reference book,
                                   level-2 state, determinism, features, scaled pacing
+tests/test_spsc.cpp               queue semantics and two-thread stress (also run under TSan)
 tests/test_convert_feed.py        converter against a hand-written recording
 scripts/record_feed.py            record the public feed (websockets)
 scripts/convert_feed.py           recording to event file (standard library only)
