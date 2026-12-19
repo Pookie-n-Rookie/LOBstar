@@ -5,6 +5,11 @@
 This page is the map. Each concept folder has its own `ARCHITECTURE.md` (how it is built) and `learn.md` (the same
 ideas explained from the very beginning). Diagrams are Mermaid, so they render on GitHub and in VS Code.
 
+![LOBstar high-level design](images/architecture.png)
+
+<sub>Editable source: [`lobstar-architecture.excalidraw`](lobstar-architecture.excalidraw). Open it at excalidraw.com.
+The Mermaid diagrams below zoom into each part.</sub>
+
 ## 1. In one minute
 
 A stock or crypto exchange keeps a list of everyone who wants to buy and sell, at every price. That list is the

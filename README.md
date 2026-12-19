@@ -46,6 +46,11 @@ fee, so **the market maker does not make a meaningful profit**. Numbers are from
 Five steps, each building on the one before. Each folder has an `ARCHITECTURE.md` (how it is built) and a `learn.md`
 (the same ideas from a plain-language start).
 
+<p align="center">
+  <img src="docs/images/architecture.png" alt="LOBstar high-level design" width="100%">
+</p>
+<p align="center"><sub>High-level design. Editable source: <a href="docs/lobstar-architecture.excalidraw"><code>docs/lobstar-architecture.excalidraw</code></a></sub></p>
+
 | Step | What it does |
 |---|---|
 | **00 Toolchain** | One set of compiler flags and sanitizer switches for everything |
