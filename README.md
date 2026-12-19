@@ -305,7 +305,7 @@ them, and do not build a commercial product on them.
 </details>
 
 ## Docs
-
+### Learning Based Project
 - Per concept: `architecture.png` and `learn.md`, in each `concepts/` folder
 - [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
   [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
