@@ -26,7 +26,7 @@ quote*, not a standalone trading strategy.
 
 Features: order book imbalance, microprice offset, order flow imbalance (OFI), signed trade
 volume, and the past mid move, each over 100 ms and over 1 s. Definitions are in
-[../ARCHITECTURE.md](../ARCHITECTURE.md). The research features equal the C++ engine's
+[../learn.md](../learn.md) and the [diagram](../architecture.png). The research features equal the C++ engine's
 features exactly on 300,000 real updates.
 
 ## Result 1: it works, and it is stable

@@ -24,7 +24,7 @@ same numbers (the backtest is deterministic).
 
 The simulator models only the best level. A passive order joins the back of the displayed queue, loses queue
 ahead of it when trades print at its price, and fills fully when the market trades through it. See
-`ARCHITECTURE.md` for every rule.
+[`../learn.md`](../learn.md) for every rule.
 
 ## Results on the three test days
 

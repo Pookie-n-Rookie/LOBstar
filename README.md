@@ -43,36 +43,22 @@ fee, so **the market maker does not make a meaningful profit**. Numbers are from
 
 ## What is in it
 
-Five steps, each building on the one before. Each folder has an `ARCHITECTURE.md` (how it is built) and a `learn.md`
-(the same ideas from a plain-language start).
+Five steps, each building on the one before. Each folder has an `architecture.png` (with its editable `.excalidraw`)
+and a `learn.md` (the same ideas from a plain-language start). Click a step name to see its diagram.
 
 <p align="center">
-  <img src="docs/images/architecture.png" alt="LOBstar high-level design" width="100%">
+  <img src="docs/images/architecture.png" alt="LOBstar architecture" width="100%">
 </p>
-<p align="center"><sub>High-level design. Editable source: <a href="docs/lobstar-architecture.excalidraw"><code>docs/lobstar-architecture.excalidraw</code></a></sub></p>
+<p align="center"><sub>Architecture. Editable source: <a href="docs/lobstar-architecture.excalidraw"><code>docs/lobstar-architecture.excalidraw</code></a></sub></p>
 
 | Step | What it does |
 |---|---|
-| **00 Toolchain** | One set of compiler flags and sanitizer switches for everything |
-| **01 Order book** | Matches orders by price-time priority in nanoseconds, tested against a simple reference book |
-| **02 Replay and latency** | Plays recorded data back deterministically, times every stage in CPU cycles, adds a lock-free queue |
-| **03 Signal research** | Asks whether book imbalance predicts the next price move, scored only on days the model never saw |
-| **04 Market making** | A passive quoting strategy against a queue-aware simulated exchange, with fees and latency applied |
-| **05 Showcase** | A live view of the engine and a results dashboard in Next.js |
-
-```mermaid
-flowchart LR
-    DATA[(Recorded public<br/>market data)] --> ENG
-    subgraph ENG[C++ engine]
-        REP[Replay] --> BOOK[Order book] --> FEAT[Features] --> STRAT[Market maker] --> SIM[Simulated exchange]
-    end
-    DATA --> PY[Python research] -->|fitted signal| STRAT
-    ENG -->|snapshots, never blocking| WEB[Browser: live view]
-    ENG --> DASH[Results dashboard]
-    PY --> DASH
-```
-
-More diagrams and a glossary are in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+| **[00 Toolchain](concepts/00-toolchain/architecture.png)** | One set of compiler flags and sanitizer switches for everything |
+| **[01 Order book](concepts/01-order-book/architecture.png)** | Matches orders by price-time priority in nanoseconds, tested against a simple reference book |
+| **[02 Replay and latency](concepts/02-replay-latency/architecture.png)** | Plays recorded data back deterministically, times every stage in CPU cycles, adds a lock-free queue |
+| **[03 Signal research](concepts/03-signal-research/architecture.png)** | Asks whether book imbalance predicts the next price move, scored only on days the model never saw |
+| **[04 Market making](concepts/04-market-making/architecture.png)** | A passive quoting strategy against a queue-aware simulated exchange, with fees and latency applied |
+| **[05 Showcase](concepts/05-showcase/architecture.png)** | A live view of the engine and a results dashboard in Next.js |
 
 ## Quick start
 
@@ -122,8 +108,9 @@ missing. I have run it end to end on Windows with WSL2, and have not tried macOS
 <details>
 <summary><b>Order book</b>: add, match and cancel latency</summary>
 
-AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache, timing overhead subtracted (details
-and caveats in [concepts/01-order-book/ARCHITECTURE.md](concepts/01-order-book/ARCHITECTURE.md)):
+AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache, timing overhead subtracted. A warm
+cache and a shallow book flatter these numbers, and they are internal call times, not exchange tick-to-trade
+([diagram](concepts/01-order-book/architecture.png)):
 
 | Operation | p50 | p99 | p99.9 |
 |---|---|---|---|
@@ -137,8 +124,8 @@ About 40 million operations per second in an untimed pass. These are internal ca
 <details>
 <summary><b>Replay engine</b>: 2 million synthetic events, then real data</summary>
 
-Same machine, thread pinned (full table, method and caveats in
-[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md)):
+Same machine, thread pinned. Internal call times per stage, not tick-to-trade
+([diagram](concepts/02-replay-latency/architecture.png)):
 
 | Stage | p50 | p99 | p99.9 |
 |---|---|---|---|
@@ -179,7 +166,7 @@ ThreadSanitizer, and I checked that the sanitizer catches each memory ordering I
 
 A two-thread replay pipeline gives results identical to the single-thread replay, but it is **not** faster, because
 the book thread does nearly all the work. Tail latencies are dominated by the virtual machine's scheduler. Details in
-[concepts/02-replay-latency/ARCHITECTURE.md](concepts/02-replay-latency/ARCHITECTURE.md).
+[concepts/02-replay-latency/learn.md](concepts/02-replay-latency/learn.md).
 </details>
 
 <details open>
@@ -264,11 +251,31 @@ them, and do not build a commercial product on them.
 - The two-thread pipeline is exact but not faster; the lock-free queue's win shows up in the micro-benchmark, not in
   this workload.
 
+<details>
+<summary><b>Words used in these docs</b></summary>
+
+| Word | Meaning |
+|---|---|
+| Order book | The list of buy and sell orders waiting at each price |
+| Bid / ask | The best price someone will buy at / sell at. The ask is higher |
+| Spread | The gap between the ask and the bid |
+| Tick | The smallest price step (here $0.10) |
+| Mid price | The halfway point between bid and ask |
+| Imbalance | How lopsided the book is: more waiting buyers or more waiting sellers |
+| Market maker | A trader who keeps both a bid and an ask in the book and earns the spread |
+| Queue position | Orders at one price fill in arrival order, so late arrivals wait behind earlier ones |
+| Adverse selection | The fills a maker gets are biased towards the bad ones, because informed traders pick them off |
+| Markout | How far the price moved after a fill. Negative means it moved against the maker |
+| Latency percentile | p99 means 99 of every 100 timings were at or below this value |
+| Lock-free queue | A handoff between two threads that never makes either of them wait for a lock |
+
+</details>
+
 ## Docs
 
-- [System overview and diagrams](docs/ARCHITECTURE.md)
-- Per concept: `ARCHITECTURE.md` for how it is built and `learn.md` for the ideas from the ground up, in each
-  `concepts/` folder
+- [Architecture diagram](docs/images/architecture.png) (editable: `docs/lobstar-architecture.excalidraw`)
+- Per concept: `architecture.png` (editable `architecture.excalidraw`) for how it is built and `learn.md` for the ideas
+  from the ground up, in each `concepts/` folder
 - [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
   [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
 
