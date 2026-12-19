@@ -19,6 +19,7 @@ claiming it is fast or profitable. Where a result is disappointing, the README s
 **Contents:**
 [Highlights](#highlights) ·
 [What is in it](#what-is-in-it) ·
+[What I used](#what-i-used) ·
 [Quick start](#quick-start) ·
 [The demo](#the-demo) ·
 [Detailed results](#detailed-results) ·
@@ -43,14 +44,14 @@ fee, so **the market maker does not make a meaningful profit**. Numbers are from
 
 ## What is in it
 
-Five steps, each building on the one before. Each folder has an `architecture.png`
-and a `learn.md` (the same ideas from a plain-language start). Click a step name to see its diagram.
+Six concepts, each building on the one before. Each folder has an `architecture.png` and a `learn.md` (the same ideas
+from a plain-language start). Click a name to see its diagram.
 
 <p align="center">
   <img src="docs/images/architecture.png" alt="LOBstar architecture" width="100%">
 </p>
 
-| Step | What it does |
+| Concept | What it does |
 |---|---|
 | **[00 Toolchain](concepts/00-toolchain/architecture.png)** | One set of compiler flags and sanitizer switches for everything |
 | **[01 Order book](concepts/01-order-book/architecture.png)** | Matches orders by price-time priority in nanoseconds, tested against a simple reference book |
@@ -58,6 +59,17 @@ and a `learn.md` (the same ideas from a plain-language start). Click a step name
 | **[03 Signal research](concepts/03-signal-research/architecture.png)** | Asks whether book imbalance predicts the next price move, scored only on days the model never saw |
 | **[04 Market making](concepts/04-market-making/architecture.png)** | A passive quoting strategy against a queue-aware simulated exchange, with fees and latency applied |
 | **[05 Showcase](concepts/05-showcase/architecture.png)** | A live view of the engine and a results dashboard in Next.js |
+
+## What I used
+
+| | |
+|---|---|
+| **Languages** | C++20 (engine), Python (offline research and data conversion), TypeScript with Next.js (site), Node (bridge) |
+| **Build and tools** | CMake, CTest, Ninja, GCC 13, Clang 18, clang-tidy, WSL2 Ubuntu |
+| **Data** | Free public Binance BTCUSDT futures data (bookTicker and aggTrades), replayed from binary event files |
+| **Engine techniques** | Limit order book with price-time priority, preallocated order pool, tick-indexed ladder, bitmap for the best price, deterministic replay, cycle-counter timing, lock-free SPSC queue, thread pinning |
+| **Research and strategy** | Imbalance, microprice and order-flow features, train / gap / test split, least squares, rank correlation, passive market maker with inventory skew and risk limits, queue-aware fill simulator, markouts |
+| **Testing** | Unit tests, differential fuzzing against a `std::map` reference book, ASan, UBSan, TSan, mutation checks |
 
 ## Quick start
 
@@ -86,30 +98,28 @@ build/concepts/02-replay-latency/replay_tool data/l3.lobev --repeat 3 --pin 2
 
 ```bash
 python demo/run.py --results             # results dashboard only
-python demo/run.py                       # live engine view + results (needs the built engine and an event file)
-python demo/run.py --preset permissive   # busier variant: more fills, loses money
+python demo/run.py                       # live engine view and results
+python demo/run.py --preset permissive   # busier: more fills, loses money
 ```
 
 <p align="center">
   <img src="docs/images/results.png" alt="LOBstar results dashboard" width="760">
 </p>
 
-The live page shows the C++ engine replaying a recorded day: the price with my quotes and fills, my queue position at
-the best bid and ask, the signal, equity and position, and the latency of the strategy step. The engine never waits
-for the display; if the browser falls behind, frames are dropped and counted. The results page draws every chart from
-the saved result files, so nothing on it is typed in by hand.
+The live page shows the C++ engine replaying a recorded day: price with my quotes and fills, queue position, signal,
+equity and latency of the strategy step. The engine never waits for the display; if the browser falls behind, frames
+are dropped and counted. The results page draws every chart from the saved result files.
 
-It needs Node.js. On Windows the engine runs inside WSL2, and the launcher checks everything and says what is
-missing. I have run it end to end on Windows with WSL2, and have not tried macOS or native Linux.
+It needs the built engine, an event file and Node.js. I have run it end to end on Windows with WSL2 only, not on macOS
+or native Linux.
 
 ## Detailed results
 
 <details>
 <summary><b>Order book</b>: add, match and cancel latency</summary>
 
-AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, shallow book, warm cache, timing overhead subtracted. A warm
-cache and a shallow book flatter these numbers, and they are internal call times, not exchange tick-to-trade
-([diagram](concepts/01-order-book/architecture.png)):
+AMD Ryzen 5 5600H, GCC 13.3 `-O3 -march=native`, WSL2, timing overhead subtracted. A shallow book and warm cache
+flatter these numbers, and they are internal call times, not exchange tick-to-trade:
 
 | Operation | p50 | p99 | p99.9 |
 |---|---|---|---|
@@ -117,14 +127,13 @@ cache and a shallow book flatter these numbers, and they are internal call times
 | add (matches) | 39 ns | 180 ns | 450 ns |
 | cancel | 20 ns | 39 ns | 110 ns |
 
-About 40 million operations per second in an untimed pass. These are internal call times, not exchange tick-to-trade.
+About 40 million operations per second in an untimed pass.
 </details>
 
 <details>
 <summary><b>Replay engine</b>: 2 million synthetic events, then real data</summary>
 
-Same machine, thread pinned. Internal call times per stage, not tick-to-trade
-([diagram](concepts/02-replay-latency/architecture.png)):
+Same machine, thread pinned:
 
 | Stage | p50 | p99 | p99.9 |
 |---|---|---|---|
@@ -200,7 +209,7 @@ caught), ASan and UBSan, ThreadSanitizer on the queue, and GCC and Clang builds.
 
 ```bash
 pip install websockets
-python scripts/record_feed.py --symbol BTCUSDT --seconds 300 --out data/btc.jsonl   # public feed
+python scripts/record_feed.py --symbol BTCUSDT --seconds 300 --out data/btc.jsonl
 python scripts/convert_feed.py data/btc.jsonl data/btc.lobev --tick 0.1 --window 20000
 build/concepts/02-replay-latency/replay_tool data/btc.lobev --repeat 200
 
@@ -228,7 +237,7 @@ build/concepts/04-market-making/mm_backtest concepts/03-signal-research/findings
 | `concepts/04-market-making` | Market maker, queue-aware fill simulator, PnL and markout, with measured results |
 | `concepts/05-showcase` | Live engine stream and the Next.js app (live view and results dashboard) |
 | `demo/` | `run.py`: one command to start the engine, the bridge and the web app |
-| `docs/` | System overview and diagrams |
+| `docs/` | Architecture diagram |
 | `scripts/` | Data download, recorder and converters |
 | `data/`, `results/` | Recorded market data and outputs (not committed) |
 
@@ -272,9 +281,7 @@ them, and do not build a commercial product on them.
 
 ## Docs
 
-- [Architecture diagram](docs/images/architecture.png)
-- Per concept: `architecture.png` for how it is built and `learn.md` for the ideas
-  from the ground up, in each `concepts/` folder
+- Per concept: `architecture.png` and `learn.md`, in each `concepts/` folder
 - [Signal research findings](concepts/03-signal-research/findings/FINDINGS.md) and
   [market-making findings](concepts/04-market-making/findings/FINDINGS.md)
 
